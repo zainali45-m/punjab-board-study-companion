@@ -345,6 +345,11 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+  <meta name="theme-color" content="#1F6E5C" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/app-icon.svg" />
 </head>
 <body class="min-h-screen flex flex-col canvas-bg">
 
@@ -4758,6 +4763,16 @@ window.addEventListener('resize', () => {
 applyTheme();
 render();
 initCloudSync();
+</script>
+
+<script>
+  // Register the service worker for installability and basic offline shell support.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js')
+        .catch((error) => console.warn('Service worker registration failed:', error));
+    });
+  }
 </script>
 </body>
 </html>
