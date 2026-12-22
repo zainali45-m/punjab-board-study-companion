@@ -158,6 +158,19 @@
       border-color: var(--border-strong) !important;
     }
 
+    #bootSplash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      background: #F7F4EE;
+      opacity: 1; visibility: visible;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    #bootSplash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    #bootSplash img {
+      width: 112px; height: 112px; object-fit: contain;
+      border-radius: 25%; filter: drop-shadow(0 8px 18px rgba(27,42,56,.14));
+    }
+
     .fade-in { animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
@@ -365,6 +378,10 @@
   <link rel="apple-touch-icon" href="./icons/app-icon.svg" />
 </head>
 <body class="min-h-screen flex flex-col canvas-bg">
+
+  <div id="bootSplash" role="status" aria-label="Loading Study Companion">
+    <img src="./icons/app-icon.svg" alt="" />
+  </div>
 
   <!-- Minimal Sub-page Top Bar (hidden on Auth & Home Dashboard where integrated header lives) -->
   <header id="subHeader" class="hidden sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: var(--dock-bg); border-color: var(--border-soft);">
@@ -1689,6 +1706,9 @@ function loadStore() {
           if (typeof u.notificationsReadAt !== 'number') u.notificationsReadAt = 0;
         });
         if (!parsed.theme) parsed.theme = 'light';
+        if (!parsed.loggedOut && parsed.activeUserId !== 'u_guest' && !Number.isFinite(parsed.sessionExpiresAt)) {
+          parsed.sessionExpiresAt = Date.now() + 24 * 60 * 60 * 1000;
+        }
         return parsed;
       }
     }
@@ -1713,7 +1733,7 @@ function getActiveUser() {
 
 // App UI state
 const state = {
-  view: 'auth', // Account screen pops up first; user picks account or guest mode
+  view: (!store.loggedOut && Number.isFinite(store.sessionExpiresAt) && store.sessionExpiresAt > Date.now()) ? 'dashboard' : 'auth', // Restore a valid 24-hour local session
   selectedSubjectId: 'physics',
   selectedChapterId: null,
   chapterSearch: '',
@@ -1743,7 +1763,7 @@ const state = {
   leaderboardSort: 'xp'     // 'xp' | 'accuracy' | 'streak' | 'tests'
 };
 
-if (store.loggedOut) state.view = 'auth';
+if (store.loggedOut || !Number.isFinite(store.sessionExpiresAt) || store.sessionExpiresAt <= Date.now()) state.view = 'auth';
 
 // ============================================================================
 // 3. UTILITIES
@@ -4182,6 +4202,7 @@ function openAccountModal() {
       } else {
         store.activeUserId = target.id;
         store.loggedOut = false;
+      store.sessionExpiresAt = Date.now() + 24 * 60 * 60 * 1000;
         saveStore();
         closeModal();
         showToast(`Switched to ${target.name}`, 'success');
@@ -4256,6 +4277,7 @@ function openPasswordPrompt(target) {
     if (hashPassword(document.getElementById('pwPromptInput').value) === target.passwordHash) {
       store.activeUserId = target.id;
       store.loggedOut = false;
+      store.sessionExpiresAt = Date.now() + 24 * 60 * 60 * 1000;
       saveStore();
       closeModal();
       showToast(`Welcome back, ${target.name}!`, 'success');
@@ -4405,6 +4427,7 @@ function attachViewListeners() {
       if (found.passwordHash && hashPassword(pw) !== found.passwordHash) { showToast('Incorrect password.', 'error'); return; }
       store.activeUserId = found.id;
       store.loggedOut = false;
+      store.sessionExpiresAt = Date.now() + 24 * 60 * 60 * 1000;
       saveStore();
       ensureValidSubjectForUser(found);
       showToast(`Welcome back, ${found.name}!`, 'success');
@@ -4423,6 +4446,7 @@ function attachViewListeners() {
       store.users.push(nu);
       store.activeUserId = nu.id;
       store.loggedOut = false;
+      store.sessionExpiresAt = Date.now() + 24 * 60 * 60 * 1000;
       saveStore();
       ensureValidSubjectForUser(nu);
       showToast(`Account created! Welcome, ${nu.name}.`, 'success');
@@ -4437,6 +4461,7 @@ function attachViewListeners() {
         } else {
           store.activeUserId = target.id;
           store.loggedOut = false;
+      store.sessionExpiresAt = Date.now() + 24 * 60 * 60 * 1000;
           saveStore();
           showToast(`Welcome, ${target.name}!`, 'success');
           doNavigate('dashboard');
@@ -4449,6 +4474,7 @@ function attachViewListeners() {
       if (!guest) { guest = createUserObj('Guest Student', 'guest@punjab11.local', '', 'BISE Gujranwala', 'FSc Pre-Engineering', 0); guest.id = 'u_guest'; store.users.unshift(guest); }
       store.activeUserId = guest.id;
       store.loggedOut = false;
+      store.sessionExpiresAt = Date.now() + 24 * 60 * 60 * 1000;
       saveStore();
       doNavigate('dashboard');
     };
@@ -4578,6 +4604,7 @@ function attachViewListeners() {
   const pLogout = document.getElementById('profileLogoutBtn');
   if (pLogout) pLogout.onclick = () => {
     store.loggedOut = true;
+    store.sessionExpiresAt = 0;
     saveStore();
     doNavigate('auth');
   };
@@ -4805,6 +4832,15 @@ window.addEventListener('resize', () => {
 });
 applyTheme();
 render();
+requestAnimationFrame(() => {
+  const splash = document.getElementById('bootSplash');
+  if (splash) {
+    requestAnimationFrame(() => {
+      splash.classList.add('is-hidden');
+      setTimeout(() => splash.remove(), 300);
+    });
+  }
+});
 initCloudSync();
 </script>
 
