@@ -380,7 +380,7 @@
 <body class="min-h-screen flex flex-col canvas-bg">
 
   <div id="bootSplash" role="status" aria-label="Loading Study Companion">
-    <img src="./icons/app-icon.svg" alt="" />
+    <img src="./icons/icon-512.png" alt="" />
   </div>
 
   <!-- Minimal Sub-page Top Bar (hidden on Auth & Home Dashboard where integrated header lives) -->
@@ -1706,7 +1706,7 @@ function loadStore() {
           if (typeof u.notificationsReadAt !== 'number') u.notificationsReadAt = 0;
         });
         if (!parsed.theme) parsed.theme = 'light';
-        if (!parsed.loggedOut && parsed.activeUserId !== 'u_guest' && !Number.isFinite(parsed.sessionExpiresAt)) {
+        if (!parsed.loggedOut && !Number.isFinite(parsed.sessionExpiresAt)) {
           parsed.sessionExpiresAt = Date.now() + 24 * 60 * 60 * 1000;
         }
         return parsed;
