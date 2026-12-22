@@ -3,6 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <style>
+    html, body { touch-action: pan-x pan-y; }
+  </style>
+  <script>
+    // Block multi-finger pinch gestures while keeping one-finger scrolling and taps available.
+    document.addEventListener('touchstart', (event) => {
+      if (event.touches && event.touches.length > 1) event.preventDefault();
+    }, { passive: false, capture: true });
+    document.addEventListener('touchmove', (event) => {
+      if (event.touches && event.touches.length > 1) event.preventDefault();
+    }, { passive: false, capture: true });
+    document.addEventListener('gesturestart', (event) => event.preventDefault(), { passive: false });
+  </script>
   <title>11th Class Punjab Board — Cozy Study Companion</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
