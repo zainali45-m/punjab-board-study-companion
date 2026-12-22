@@ -883,7 +883,7 @@ const SUBJECTS = [
     lightBg: 'bg-amber-50',
     desc: 'ALP Smart Syllabus 2026–27 • 13 retained units (Unit 8 excluded). Note: The Class 11 Mathematics textbook has no exercise MCQs; these practice MCQs have been prepared from the definitions and concepts given in each chapter.',
     chapters: [
-      { id: 'mth-1', num: 1, title: Complex Numbers', items: [
+      { id: 'mth-1', num: 1, title: 'Complex Numbers', items: [
         M("The imaginary unit i is defined as:", ["i = √1","i = √−1","i = −1","i = ±1"], 1, "By definition, i² = −1.", "It is the defined solution to x² + 1 = 0."),
         M("Which gives the exact value of i⁴?", ["−1","−i","1","i"], 2, "i⁴ = (i²)² = (−1)² = 1.", "Write i⁴ as (i²)²."),
         M("A number z = a + ib, where a,b ∈ ℝ, is called a:", ["Rational number","Complex number","Real number","Surd"], 1, "Complex numbers have the form a + ib with real a and b.", "It combines a real part and an imaginary part."),
@@ -909,7 +909,7 @@ const SUBJECTS = [
         M("The plane with real and imaginary axes is called the:", ["Number line","Argand plane","Unit circle","Vector field"], 1, "It represents z = a + ib by point (a,b).", "Every complex number corresponds to point (a,b)."),
         M("The distance between z₁ and z₂ is:", ["|z₁ + z₂|","|z₁ − z₂|","|z₁| − |z₂|","√(|z₁|² + |z₂|²)"], 1, "Distance is the modulus of their difference.", "It is the length of the segment joining z₁ and z₂.")
       ]},
-      { id: 'mth-2', num: 2, title: Functions and Graphs', items: [
+      { id: 'mth-2', num: 2, title: 'Functions and Graphs', items: [
         M("Any subset of X × Y for non-empty X,Y is a:", ["Function","Binary relation","Domain","Polynomial"], 1, "A relation R from X to Y is a subset of X × Y.", "A function is a special type of this concept."),
         M("A relation is a function if each x ∈ X is associated with:", ["At least two outputs","Exactly one output","Zero outputs","Every element of Y"], 1, "A function assigns a unique output to each input.", "Each input must produce one unique output."),
         M("In y = f(x), x is the:", ["Dependent variable","Independent variable","Constant","Parameter"], 1, "x is the input; y depends on x.", "Its value can be chosen from the domain."),
@@ -929,7 +929,7 @@ const SUBJECTS = [
         M("f(x)=|x| is the:", ["Identity","Absolute value function","Greatest integer","Quadratic"], 1, "It returns the non-negative magnitude of x.", "Its graph is V-shaped with vertex at the origin."),
         M("A function using different formulas on different sub-intervals is:", ["Composite","Piecewise-defined","Bijective","Linear"], 1, "Its rule changes across parts of its domain.", "Each interval has its own formula.")
       ]},
-      { id: 'mth-3', num: 3, title: Theory of Quadratic Functions', items: [
+      { id: 'mth-3', num: 3, title: 'Theory of Quadratic Functions', items: [
         M("ax²+bx+c=0 is quadratic iff:", ["b≠0","c≠0","a≠0","a=b"], 2, "If a=0, the equation is no longer quadratic.", "The highest exponent must remain 2."),
         M("f(x)=ax²+bx+c, a≠0, is a:", ["Linear","Quadratic","Cubic","Constant"], 1, "It is a degree-2 polynomial.", "Its degree is 2 and its graph is a parabola."),
         M("The graph of a quadratic function is a:", ["Hyperbola","Parabola","Ellipse","Straight line"], 1, "A quadratic graph is a vertical parabola.", "It has a single turning point called the vertex."),
@@ -947,7 +947,7 @@ const SUBJECTS = [
         M("A root function unchanged when α,β are interchanged is:", ["Linear","Symmetric function of roots","Composite","Constant"], 1, "It satisfies f(α,β)=f(β,α).", "Example: α²+β²."),
         M("ax²+bx+c > 0, < 0, ≥ 0 or ≤ 0 is a:", ["Quadratic identity","Quadratic inequality","Quadratic formula","Rational equation"], 1, "It uses an inequality sign.", "It uses an inequality symbol instead of =.")
       ]},
-      { id: 'mth-4', num: 4, title: Matrices and Determinants', items: [
+      { id: 'mth-4', num: 4, title: 'Matrices and Determinants', items: [
         M("A rectangular array in rows and columns is a:", ["Determinant","Matrix","Vector","Progression"], 1, "A matrix is an m×n array.", "It stores entries in a grid."),
         M("For m rows and n columns, m×n is the:", ["Determinant","Order of matrix","Trace","Rank"], 1, "Order states rows then columns.", "Rows are stated before columns."),
         M("A matrix of order 1×n is a:", ["Column matrix","Row matrix","Square matrix","Scalar matrix"], 1, "It has one row.", "All elements lie in one horizontal line."),
@@ -975,7 +975,7 @@ const SUBJECTS = [
         M("Cofactor Aᵢⱼ is:", ["(−1)ⁱ⁺ʲMᵢⱼ","(−1)ⁱʲMᵢⱼ","Mᵢⱼ/(i+j)","aᵢⱼMᵢⱼ"], 0, "Cofactor is the signed minor.", "Even index sum keeps sign; odd sum reverses it."),
         M("A⁻¹=(1/|A|)adj(A) exists iff A is:", ["Singular","Non-singular","Symmetric","Skew-symmetric"], 1, "A square matrix is invertible iff determinant is non-zero.", "Division by |A| requires |A|≠0.")
       ]},
-      { id: 'mth-5', num: 5, title: Partial Fractions', items: [
+      { id: 'mth-5', num: 5, title: 'Partial Fractions', items: [
         M("N(x)/D(x), where N,D are polynomials and D≠0, is a:", ["Polynomial equation","Rational fraction","Irrational fraction","Trigonometric identity"], 1, "It is a quotient of polynomials.", "It is the quotient of two polynomials."),
         M("A rational fraction is proper if:", ["deg N>deg D","deg N=deg D","deg N<deg D","D=1"], 2, "The numerator degree is strictly smaller.", "The numerator must have a strictly lower degree."),
         M("A rational fraction is improper if:", ["deg N<deg D","deg N≥deg D","N is constant","D is quadratic"], 1, "Long division is done first.", "Long division must be performed before decomposition."),
@@ -983,9 +983,11 @@ const SUBJECTS = [
         M("An equation true only for particular values is a:", ["Identity","Conditional equation","Partial fraction","Constant expression"], 1, "It has a restricted solution set.", "For example, 2x+1=5 holds only for x=2."),
         M("Splitting one rational fraction into simpler fractions is:", ["Combining fractions","Resolution into partial fractions","Factorization","Rationalization"], 1, "It expresses a fraction as a sum.", "It reverses finding a common denominator."),
         M("A quadratic with negative discriminant that has no real linear factors is:", ["Linear","Irreducible over ℝ","Repeated","Proper"], 1, "It remains quadratic over the reals.", "Its discriminant is negative."),
+        M("For a repeated linear factor (ax+b)², the partial fraction terms are:", ["A/(ax+b)²","A/(ax+b) + B/(ax+b)²","(Ax+B)/(ax+b)²","A/(ax+b) + Bx/(ax+b)²"], 1, "A factor of multiplicity k contributes one term for each power from 1 through k.", "Include one term for every power up to the multiplicity."),
+        M("For a non-repeated irreducible quadratic factor (ax²+bx+c), the numerator is:", ["A","Ax+B","Ax²+B","A/x"], 1, "The numerator degree must be less than 2, so it is linear.", "The numerator degree is one less than the quadratic denominator."),
         M("A non-repeated linear factor (ax+b) gives term:", ["(Ax+B)/(ax+b)","A/(ax+b)","A/(ax+b)²","Ax/(ax+b)"], 1, "The numerator degree is less than one.", "Use a constant numerator.")
       ]},
-      { id: 'mth-6', num: 6, title: Sequences and Series', items: [
+      { id: 'mth-6', num: 6, title: 'Sequences and Series', items: [
         M("A function with natural-number domain and numerical range is a:", ["Series","Sequence","Matrix","Limit"], 1, "A sequence is an ordered list a₁,a₂,…", "Written as an ordered list."),
         M("The indicated sum of sequence terms is a:", ["Progression","Series","General term","Common ratio"], 1, "A series adds sequence terms.", "It joins sequence terms with addition signs."),
         M("A sequence with a fixed finite number of terms is:", ["Infinite sequence","Finite sequence","Divergent series","Convergent series"], 1, "It has a last term aₙ.", "It has a last term."),
@@ -1003,7 +1005,7 @@ const SUBJECTS = [
         M("For distinct positive a,b, A.M. A, G.M. G, H.M. H satisfy:", ["A²=GH","G²=AH","H²=AG","A<G<H"], 1, "AH=ab=G² and A>G>H.", "Multiply A=(a+b)/2 and H=2ab/(a+b)."),
         M("Σ is called:", ["Factorial notation","Summation notation","Limit notation","Determinant notation"], 1, "It denotes a sum compactly.", "Example: Σₖ₌₁ⁿ k.")
       ]},
-      { id: 'mth-7', num: 7, title: Permutations and Combinations', items: [
+      { id: 'mth-7', num: 7, title: 'Permutations and Combinations', items: [
         M("The product of positive integers from 1 to n is:", ["Combination","n-factorial (n!)","Permutation","Discriminant"], 1, "n!=n(n−1)…2·1.", "Denoted by n!."),
         M("By convention, 0! equals:", ["0","1","Undefined","−1"], 1, "This keeps n!=n(n−1)! valid at n=1.", "Needed so n!=n(n−1)! holds for n=1."),
         M("Sequential independent tasks with m and n choices have m×n ways by:", ["Addition rule","Fundamental Principle of Counting","Complement rule","Factor theorem"], 1, "Multiply choices across successive steps.", "Multiplies choices across sequential independent steps."),
@@ -1018,7 +1020,7 @@ const SUBJECTS = [
         M("For equally likely finite outcomes, P(E) is:", ["n(S)/n(E)","n(E)/n(S)","n(E)+n(S)","1−n(E)"], 1, "Favourable outcomes divided by total outcomes.", "Favourable outcomes divided by total outcomes."),
         M("Events A,B with A∩B=∅ are:", ["Independent","Mutually exclusive","Complementary","Equal"], 1, "They cannot occur together.", "They share no common outcomes.")
       ]},
-      { id: 'mth-9', num: 9, title: Division of Polynomials', items: [
+      { id: 'mth-9', num: 9, title: 'Division of Polynomials', items: [
         M("P(x)=aₙxⁿ+…+a₀ with non-negative integer exponents is a:", ["Rational fraction","Polynomial","Radical expression","Matrix"], 1, "Polynomial powers are non-negative integers.", "No negative or fractional powers are allowed."),
         M("The highest exponent with non-zero coefficient is the:", ["Constant term","Degree","Root","Leading coefficient"], 1, "It defines polynomial degree.", "Highest power with a non-zero coefficient."),
         M("The coefficient of the highest-degree term is the:", ["Remainder","Leading coefficient","Constant term","Degree"], 1, "It is aₙ.", "It sits in front of xⁿ."),
@@ -1029,7 +1031,7 @@ const SUBJECTS = [
         M("a is a zero of P(x) iff:", ["P(0)=a","P(a)=0","P(a)=1","a=0"], 1, "Zeros solve P(x)=0.", "Evaluating at a yields zero."),
         M("A non-zero polynomial of degree 0 is:", ["Linear","Constant polynomial","Quadratic","Zero polynomial"], 1, "It is a non-zero constant c.", "It has no variable term with positive exponent.")
       ]},
-      { id: 'mth-10', num: 10, title: Trigonometric Identities', items: [
+      { id: 'mth-10', num: 10, title: 'Trigonometric Identities', items: [
         M("An equation involving trig functions true for all permissible angles is:", ["Allied angle","Trigonometric identity","Trigonometric equation","Reference angle"], 1, "It holds wherever both sides are defined.", "Example: sin²θ+cos²θ=1."),
         M("The fundamental Pythagorean identity is:", ["sin²θ−cos²θ=1","sin²θ+cos²θ=1","sinθ+cosθ=1","sec²θ+tan²θ=1"], 1, "It follows from the unit circle.", "Derived from x²+y²=r²."),
         M("Angles n(90°)±θ are:", ["Coterminal","Allied angles","Obtuse","Reflex"], 1, "They differ from multiples of 90° by θ.", "Used to express ratios in terms of θ."),
@@ -1040,8 +1042,9 @@ const SUBJECTS = [
         M("A correct identity for cos(2α) is:", ["2sinαcosα","cos²α−sin²α","sin²α−cos²α","1+2sin²α"], 1, "Also equals 2cos²α−1 and 1−2sin²α.", "Put β=α in cosine addition."),
         M("sin(α/2) equals:", ["±√((1+cosα)/2)","±√((1−cosα)/2)","±√((1−sinα)/2)","(1−cosα)/2"], 1, "Sign depends on the quadrant of α/2.", "Solve cosα=1−2sin²(α/2)."),
         M("2sinαcosβ=sin(α+β)+sin(α−β) is a:", ["Sum-to-product identity","Product-to-sum identity","Double-angle identity","Half-angle identity"], 1, "It converts a product into a sum.", "A product of sine and cosine is expressed as a sum.")
+        M("For y=sin⁻¹(x), the principal domain of sin x is restricted to:", ["[0,π]","[−π/2,π/2]","(−π/2,π/2)","[0,2π]"], 1, "On [−π/2,π/2], sine is strictly increasing and maps onto [−1,1].", "Sine is one-to-one on this closed interval.")
       ]},
-      { id: 'mth-11', num: 11, title: Trigonometric Functions and Their Graphs', items: [
+{ id: 'mth-11', num: 11, title: 'Trigonometric Functions and Their Graphs', items: [
         M("A central angle subtending an arc equal to the radius is:", ["One degree","One radian","One minute","One second"], 1, "θ=l/r; when l=r, θ=1 radian.", "Use θ=l/r when l=r."),
         M("The exact conversion relation is:", ["π rad=90°","π rad=180°","π rad=360°","2π rad=180°"], 1, "A full circle is 2π radians=360°.", "A full circle is 360°=2π radians."),
         M("Angles sharing initial and terminal sides are:", ["Allied","Coterminal","Supplementary","Reference"], 1, "They differ by integer multiples of 2π.", "They differ by integer multiples of 360°."),
@@ -1052,7 +1055,7 @@ const SUBJECTS = [
         M("The fundamental period of sin, cos, sec and csc is:", ["π","2π","π/2","4π"], 1, "They repeat after one full revolution.", "One full revolution around the unit circle."),
         M("The fundamental period of tan and cot is:", ["2π","π","π/2","3π"], 1, "Both repeat after π radians.", "Half of 2π.")
       ]},
-      { id: 'mth-12', num: 12, title: Limit and Continuity', items: [
+      { id: 'mth-12', num: 12, title: 'Limit and Continuity', items: [
         M("If f(x) approaches L as x→a, L is the:", ["Value f(a)","Limit of f(x) as x→a","Derivative","Root"], 1, "The limit concerns nearby x, not necessarily f(a).", "Written lim(x→a)f(x)=L."),
         M("Approaching a through x<a gives the:", ["Right-hand limit","Left-hand limit","Infinite limit","Indeterminate form"], 1, "This is lim(x→a⁻)f(x).", "Approaching from the left side of the number line."),
         M("A two-sided limit exists iff:", ["f(a) is defined","Left and right limits are equal and finite","f(a)=0","x>a"], 1, "Both one-sided limits must agree.", "Both one-sided limits must agree."),
@@ -1064,7 +1067,7 @@ const SUBJECTS = [
         M("lim(x→∞)(1+1/x)^x defines:", ["π","e","√2","i"], 1, "Euler's number is approximately 2.71828.", "Approximately 2.71828."),
         M("The theorem trapping f between two functions with common limit is:", ["Remainder theorem","Sandwich theorem","Factor theorem","Fundamental theorem of algebra"], 1, "If both bounds approach L, so does f.", "f is trapped between two functions sharing the same limit.")
       ]},
-      { id: 'mth-13', num: 13, title: Differentiation', items: [
+      { id: 'mth-13', num: 13, title: 'Differentiation', items: [
         M("δx=x₂−x₁ is called the:", ["Derivative","Increment of x","Limit","Quotient"], 1, "It denotes change in x.", "It represents a change in the independent variable."),
         M("[f(x+δx)−f(x)]/δx is the:", ["Instantaneous rate","Average rate of change","Second derivative","Antiderivative"], 1, "It is the difference quotient or secant slope.", "Slope of the secant line connecting two points."),
         M("The derivative by first principles is:", ["lim δx→0 [f(x+δx)+f(x)]/δx","lim δx→0 [f(x+δx)−f(x)]/δx","[f(x+δx)−f(x)]δx","lim δx→∞ [f(x+δx)−f(x)]/δx"], 1, "This limit defines f′(x), if it exists.", "Instantaneous rate is the limit of the difference quotient."),
@@ -1078,7 +1081,7 @@ const SUBJECTS = [
         M("Differentiating an equation where y is not isolated is:", ["Explicit differentiation","Implicit differentiation","Partial differentiation","Logarithmic differentiation"], 1, "Apply the chain rule to y terms.", "Uses the chain rule on terms containing y."),
         M("The derivative of f′(x) is the:", ["Implicit derivative","Second-order derivative","Partial derivative","General derivative"], 1, "It is denoted f″(x) or d²y/dx².", "Found by differentiating twice in succession.")
       ]},
-      { id: 'mth-14', num: 14, title: Vectors in Space', items: [
+      { id: 'mth-14', num: 14, title: 'Vectors in Space', items: [
         M("A quantity specified by magnitude alone is a:", ["Vector","Scalar","Unit vector","Position vector"], 1, "Scalars have no direction.", "Examples include mass, temperature and distance."),
         M("A quantity requiring magnitude and direction is a:", ["Scalar","Vector","Determinant","Ratio"], 1, "Vectors have both length and orientation.", "Examples include velocity, force and displacement."),
         M("The magnitude of v=xî+yĵ+zk̂ is:", ["x+y+z","√(x²+y²+z²)","x²+y²+z²","|x|+|y|+|z|"], 1, "Use the 3D Pythagorean theorem.", "3D extension of the Pythagorean theorem."),
