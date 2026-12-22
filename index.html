@@ -3364,10 +3364,12 @@ function renderSubject() {
             <div class="h-full ${s.barBg} rounded-full" style="width:${cs.pct}%"></div>
           </div>
         </div>
-        <div class="grid grid-cols-3 gap-2">
+        <div class="${cs.blanks > 0 ? 'grid grid-cols-3' : 'grid grid-cols-1'} gap-2">
           <button data-practice-ch="${ch.id}" data-mode="mcq" class="px-2 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">MCQs</button>
-          <button data-practice-ch="${ch.id}" data-mode="blank" class="px-2 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition">Blanks</button>
-          <button data-practice-ch="${ch.id}" data-mode="mixed" class="px-2 py-2 rounded-xl text-xs font-semibold border border-slate-200 hover:bg-slate-50 text-slate-700 transition">All</button>
+          ${cs.blanks > 0 ? `
+            <button data-practice-ch="${ch.id}" data-mode="blank" class="px-2 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition">Blanks</button>
+            <button data-practice-ch="${ch.id}" data-mode="mixed" class="px-2 py-2 rounded-xl text-xs font-semibold border border-slate-200 hover:bg-slate-50 text-slate-700 transition">All</button>
+          ` : ''}
         </div>
       </div>
     `;
@@ -3462,6 +3464,7 @@ function renderPractice() {
   let bodyHtml = '';
   if (q.type === 'mcq') {
     const selected = p.answers[p.index];
+    const hintShown = !!p.showHint[p.index];
     bodyHtml = `
       <div class="space-y-2.5 mt-5">
         ${q.o.map((opt, oi) => {
@@ -3481,6 +3484,12 @@ function renderPractice() {
           return `<button data-prac-opt="${oi}" ${isChecked ? 'disabled' : ''} class="w-full text-left px-4 py-3.5 rounded-xl border-2 flex items-center gap-3 transition ${cls}">${badge}<span class="text-sm sm:text-[15px] leading-snug">${esc(opt)}</span></button>`;
         }).join('')}
       </div>
+      ${q.hint && !isChecked ? `
+        <div class="mt-4 space-y-2">
+          <button id="pracHintBtn" class="text-amber-700 hover:text-amber-800 text-xs font-semibold inline-flex items-center gap-1"><i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> ${hintShown ? 'Hide Hint' : 'Show Hint'}</button>
+          ${hintShown ? `<div class="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium">Hint: ${esc(q.hint)}</div>` : ''}
+        </div>
+      ` : ''}
     `;
   } else {
     const val = p.answers[p.index] || '';
