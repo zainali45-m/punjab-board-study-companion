@@ -4258,10 +4258,37 @@ function openModal(html) {
   refreshIcons();
 }
 
+let mathNoticeTimer = null;
+
 function closeModal() {
+  if (mathNoticeTimer) { clearTimeout(mathNoticeTimer); mathNoticeTimer = null; }
   const root = document.getElementById('modalRoot');
   root.classList.add('hidden');
   root.innerHTML = '';
+}
+
+function showMathNoticePopup() {
+  const key = 'mathPracticeNoticeDismissed';
+  try { if (localStorage.getItem(key) === 'yes') return; } catch (e) {}
+  openModal(`
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-emerald-200 fade-in space-y-4">
+      <div class="flex items-center gap-2 text-emerald-700"><span class="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center"><i data-lucide="info" class="w-5 h-5"></i></span><span class="text-xs font-bold uppercase tracking-wide">Mathematics notice</span></div>
+      <h3 class="text-lg font-extrabold text-slate-900">A quick note about these MCQs</h3>
+      <p class="text-sm text-slate-600 leading-relaxed">The Class 11 Mathematics textbook has no exercise MCQs. The MCQs in this app are practice questions prepared from chapter definitions and concepts.</p>
+      <div class="flex flex-col gap-2 pt-1">
+        <button id="mathNoticeKeepBtn" class="w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">Show this every time</button>
+        <button id="mathNoticeNeverBtn" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-semibold">Don't show again</button>
+      </div>
+      <p class="text-[11px] text-slate-400 text-center">This notice will close automatically in a few seconds.</p>
+    </div>
+  `);
+  document.getElementById('mathNoticeKeepBtn').onclick = () => closeModal();
+  document.getElementById('mathNoticeNeverBtn').onclick = () => {
+    try { localStorage.setItem(key, 'yes'); } catch (e) {}
+    closeModal();
+    showToast('Mathematics notice will not appear again.', 'success');
+  };
+  mathNoticeTimer = setTimeout(() => closeModal(), 5500);
 }
 
 function openConfirmModal(title, message, confirmLabel, onConfirm) {
@@ -4635,7 +4662,12 @@ function attachViewListeners() {
     el.onclick = () => navigate(el.getAttribute('data-nav'));
   });
   document.querySelectorAll('[data-open-subject]').forEach(el => {
-    el.onclick = () => { state.chapterSearch = ''; navigate('subject', { subjectId: el.getAttribute('data-open-subject') }); };
+    el.onclick = () => {
+      const subjectId = el.getAttribute('data-open-subject');
+      state.chapterSearch = '';
+      navigate('subject', { subjectId });
+      if (subjectId === 'math') showMathNoticePopup();
+    };
   });
   document.querySelectorAll('[data-back-dashboard]').forEach(el => { el.onclick = () => navigate('dashboard'); });
   document.querySelectorAll('[data-goto-randomizer]').forEach(el => { el.onclick = () => navigate('randomizer'); });
