@@ -151,6 +151,24 @@
     .ai-user-bubble { background: var(--accent-primary); color: #fff; border-bottom-right-radius: 6px; }
     .ai-assistant-bubble { background: var(--bg-card-subtle); color: var(--ink-primary); border: 1px solid var(--border-soft); border-bottom-left-radius: 6px; }
     .ai-assistant-label { color: var(--accent-primary); }
+    .ai-markdown { white-space: normal; overflow-wrap: anywhere; line-height: 1.7; }
+    .ai-markdown > :first-child { margin-top: 0; }
+    .ai-markdown > :last-child { margin-bottom: 0; }
+    .ai-markdown h1,.ai-markdown h2,.ai-markdown h3 { color: var(--ink-primary); font-weight: 800; line-height: 1.3; margin: 1.1em 0 .45em; }
+    .ai-markdown h1 { font-size: 1.25rem; } .ai-markdown h2 { font-size: 1.1rem; } .ai-markdown h3 { font-size: 1rem; }
+    .ai-markdown p { margin: .55em 0; }
+    .ai-markdown strong { color: var(--ink-primary); font-weight: 800; }
+    .ai-markdown ul,.ai-markdown ol { margin: .55em 0; padding-left: 1.35rem; }
+    .ai-markdown ul { list-style: disc; } .ai-markdown ol { list-style: decimal; }
+    .ai-markdown li { margin: .25em 0; padding-left: .15rem; }
+    .ai-markdown blockquote { margin: .8em 0; padding: .55em .85em; border-left: 3px solid var(--accent-primary); background: var(--bg-card); border-radius: 0 .65rem .65rem 0; color: var(--ink-secondary); }
+    .ai-markdown code { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: .35rem; padding: .08em .3em; font-size: .9em; }
+    .ai-markdown pre { overflow-x: auto; padding: .8rem; border-radius: .7rem; background: var(--bg-canvas); border: 1px solid var(--border-soft); }
+    .ai-markdown pre code { border: 0; padding: 0; background: transparent; }
+    .ai-markdown table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: .8em 0; font-size: .9em; }
+    .ai-markdown th,.ai-markdown td { border: 1px solid var(--border-soft); padding: .45rem .6rem; text-align: left; }
+    .ai-markdown th { background: var(--bg-card); font-weight: 800; }
+    .ai-markdown hr { border: 0; border-top: 1px solid var(--border-soft); margin: 1em 0; }
     .ai-prompt-chip { padding: 9px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--ink-secondary); background: var(--bg-card-subtle); border: 1px solid var(--border-soft); transition: transform .2s ease, border-color .2s ease; }
     .ai-prompt-chip:active { transform: scale(.96); }
     .ai-send-btn:disabled { opacity: .5; }
@@ -179,6 +197,8 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script>
     tailwind.config = {
@@ -3026,6 +3046,14 @@ function syncHeader() {
 // ============================================================================
 // 5. VIEWS RENDERER
 // ============================================================================
+function renderAIFormattedMessages(root) {
+  if (!root || !window.marked || !window.DOMPurify) return;
+  root.querySelectorAll('[data-ai-markdown]').forEach((node) => {
+    const html = window.marked.parse(node.textContent || '', { gfm: true, breaks: true });
+    node.innerHTML = window.DOMPurify.sanitize(html, { USE_PROFILES: { html: true } });
+  });
+}
+
 function render() {
   syncHeader();
   if (dashChart) { dashChart.destroy(); dashChart = null; }
@@ -3049,6 +3077,7 @@ function render() {
   else if (state.view === 'library') root.innerHTML = renderDigitalLibrary();
   else if (state.view === 'library_admin') root.innerHTML = renderLibraryAdminPanel();
   else if (state.view === 'ai_help') root.innerHTML = renderAIHelp();
+  if (state.view === 'ai_help') renderAIFormattedMessages(root);
   attachViewListeners();
   if (typeof attachLibraryListeners === 'function') attachLibraryListeners();
   refreshIcons();
@@ -4952,7 +4981,7 @@ function renderAIHelp() {
       </div>
       <div class="ai-chat-card rounded-3xl p-4 sm:p-5 flex flex-col gap-3">
         <div id="aiChatMessages" class="ai-chat-messages flex flex-col gap-3" aria-live="polite">
-          ${aiChatMessages.length ? aiChatMessages.map(m => `<div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}"><div class="max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-6 ${m.role === 'user' ? 'ai-user-bubble' : 'ai-assistant-bubble'} whitespace-pre-wrap">${esc(m.text)}</div></div>`).join('') : `
+          ${aiChatMessages.length ? aiChatMessages.map(m => `<div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}"><div class="max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-6 ${m.role === 'user' ? 'ai-user-bubble' : 'ai-assistant-bubble ai-markdown'} ${m.role === 'user' ? 'whitespace-pre-wrap' : ''}" ${m.role === 'assistant' ? 'data-ai-markdown' : ''}>${esc(m.text)}</div></div>`).join('') : `
             <div class="rounded-2xl p-4 text-center" style="background:var(--bg-card-subtle);"><div class="text-sm font-extrabold ink-primary mb-1">Assalamu Alaikum! 👋</div><p class="text-sm ink-secondary">Ask about any Class 11 Punjab Board topic. I can explain concepts, solve practice questions and help with revision in English or Urdu.</p></div>
             <div class="flex flex-wrap gap-2"><button data-ai-prompt="Explain a difficult FSc topic in simple words." class="ai-prompt-chip">Explain a topic</button><button data-ai-prompt="Create 5 Punjab Board-style practice MCQs with answers and explanations." class="ai-prompt-chip">Practice MCQs</button><button data-ai-prompt="Explain this concept in Urdu script: " class="ai-prompt-chip">Explain in Urdu</button></div>`}
           ${aiChatBusy ? '<div class="flex justify-start"><div class="ai-assistant-bubble rounded-2xl px-4 py-3 text-sm"><span class="ai-typing-dots"><i></i><i></i><i></i></span> <span class="ink-muted">Thinking…</span></div></div>' : ''}
