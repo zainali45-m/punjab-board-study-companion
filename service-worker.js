@@ -1,4 +1,4 @@
-const CACHE_NAME = "pb11-study-companion-v4";
+const CACHE_NAME = "pb11-study-companion-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
