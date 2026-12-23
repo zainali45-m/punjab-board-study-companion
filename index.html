@@ -2209,7 +2209,7 @@ let aiChatMessages = [];
 let aiChatBusy = false;
 let aiGeminiChat = null;
 let aiGeminiModelPromise = null;
-const AI_RECAPTCHA_ENTERPRISE_SITE_KEY = ''; // Add the public site key after enabling Web App Check in Firebase.
+const AI_RECAPTCHA_ENTERPRISE_SITE_KEY = '6LcwxU4uAAAAAA38wOeHC7P8uUlthE68SE-UCl-2'; // Public reCAPTCHA Enterprise site key registered for the Prep-11 Web App.
 
 // ============================================================================
 // 3. UTILITIES
@@ -4965,7 +4965,7 @@ async function sendGeminiStudyMessage(message) {
       const model = aiSdk.getGenerativeModel(ai, {
         model: 'gemini-4-hydrogen',
         systemInstruction: `You are the friendly, accurate AI Study Helper inside Punjab Board Study Companion for Class 11 students in Pakistan. Teach at FSc/Punjab Board level. Explain step by step in clear, simple English or Urdu script when requested. Prefer textbook-aligned definitions, formulas, units and examples. For MCQs, explain why the correct option is correct and why other options are wrong when useful. Do not invent textbook quotations, syllabus claims, or citations. If uncertain, say so and suggest checking the textbook or teacher. Keep content age-appropriate, respectful and focused on learning. Never ask for passwords, private information, or personal contact details. Do not claim to be a human teacher.`,
-        generationConfig: { temperature: 0.55, maxOutputTokens: 1200 }
+        generationConfig: { maxOutputTokens: 1200 }
       });
       return model.startChat({ history: [] });
     })();
