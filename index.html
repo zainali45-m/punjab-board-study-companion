@@ -158,6 +158,62 @@
       border-color: var(--border-strong) !important;
     }
 
+
+    /* Animated in-page launch screen: follows the Android native splash. */
+    #launchIntro {
+      position: fixed; inset: 0; z-index: 1000;
+      display: grid; place-items: center;
+      background: #F7F4EE;
+      opacity: 1; visibility: visible;
+      transition: opacity .48s ease, visibility .48s ease;
+    }
+    #launchIntro.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+    #launchIntro .launch-mark {
+      position: relative; width: min(66vw, 250px); aspect-ratio: 1;
+      display: grid; place-items: center; border-radius: 34%;
+      background: linear-gradient(145deg, #21806A, #155D50);
+      box-shadow: 0 22px 55px rgba(21, 93, 80, .22), inset 0 1px 0 rgba(255,255,255,.2);
+      animation: launchPop .8s cubic-bezier(.2,.85,.25,1.25) both;
+    }
+    #launchIntro .launch-halo {
+      position: absolute; inset: 13%; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,.22);
+      animation: haloBreathe 1.8s ease-in-out infinite;
+    }
+    #launchIntro .launch-orbit {
+      position: absolute; inset: 7%; border-radius: 50%;
+      border: 2px solid transparent; border-top-color: #F4C66B;
+      border-right-color: rgba(244,198,107,.35);
+      animation: launchOrbit 1.35s cubic-bezier(.5,.1,.3,.9) infinite;
+    }
+    #launchIntro .launch-book {
+      width: 54%; height: 54%; z-index: 1;
+      filter: drop-shadow(0 7px 8px rgba(0,0,0,.14));
+      animation: bookFloat 1.7s ease-in-out infinite;
+    }
+    #launchIntro .launch-star {
+      position: absolute; width: 13%; top: 15%; right: 17%;
+      color: #F4C66B; filter: drop-shadow(0 0 9px rgba(244,198,107,.55));
+      animation: starTwinkle 1.4s ease-in-out infinite;
+    }
+    #launchIntro .launch-caption {
+      position: absolute; top: calc(100% + 25px); left: 0; right: 0;
+      text-align: center; color: #1F6E5C;
+      font: 800 12px/1.4 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: .19em; text-transform: uppercase;
+      animation: captionIn .7s .25s ease both;
+    }
+    @keyframes launchPop { from { opacity:0; transform:scale(.78) rotate(-7deg); } to { opacity:1; transform:scale(1) rotate(0); } }
+    @keyframes launchOrbit { to { transform:rotate(360deg); } }
+    @keyframes haloBreathe { 50% { transform:scale(1.08); opacity:.55; } }
+    @keyframes bookFloat { 50% { transform:translateY(-5px) scale(1.025); } }
+    @keyframes starTwinkle { 50% { transform:scale(1.16) rotate(9deg); opacity:.78; } }
+    @keyframes captionIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      #launchIntro *, #launchIntro *::before { animation:none !important; }
+      #launchIntro { transition:none; }
+    }
+
     .fade-in { animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
@@ -365,6 +421,20 @@
   <link rel="apple-touch-icon" href="./icons/app-icon.svg" />
 </head>
 <body class="min-h-screen flex flex-col canvas-bg">
+  <div id="launchIntro" aria-label="Opening Punjab Board Study Companion" role="status">
+    <div class="launch-mark">
+      <div class="launch-halo"></div>
+      <div class="launch-orbit"></div>
+      <svg class="launch-book" viewBox="0 0 120 100" aria-hidden="true">
+        <path d="M8 17 Q34 12 58 27 L58 88 Q34 73 8 79 Z" fill="#FFFCF7"/>
+        <path d="M112 17 Q86 12 62 27 L62 88 Q86 73 112 79 Z" fill="#FFFCF7"/>
+        <path d="M60 27 V89" stroke="#D28A4D" stroke-width="4" stroke-linecap="round"/>
+        <path d="M20 38 L45 41 M20 53 L45 56 M20 68 L45 71 M75 41 L100 38 M75 56 L100 53 M75 71 L100 68" stroke="#1F6E5C" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <svg class="launch-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 1.8 2.7 6.9 7.4.4-5.7 4.7 1.9 7.2L12 17l-6.3 4 1.9-7.2L1.9 9.1l7.4-.4L12 1.8Z"/></svg>
+      <div class="launch-caption">Study • Learn • Succeed</div>
+    </div>
+  </div>
 
   <!-- Minimal Sub-page Top Bar (hidden on Auth & Home Dashboard where integrated header lives) -->
   <header id="subHeader" class="hidden sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: var(--dock-bg); border-color: var(--border-soft);">
@@ -5192,6 +5262,15 @@ document.querySelectorAll('#floatingDock .dock-btn').forEach(btn => {
 window.addEventListener('resize', () => {
   if (state.view !== 'auth' && state.view !== 'test') updateDockIndicator(getActiveDockKey());
 });
+// Dismiss the lightweight animated web intro after the app has rendered.
+const launchIntro = document.getElementById('launchIntro');
+if (launchIntro) {
+  window.setTimeout(() => {
+    launchIntro.classList.add('is-leaving');
+    window.setTimeout(() => launchIntro.remove(), 550);
+  }, 1350);
+}
+
 applyTheme();
 render();
 initCloudSync();
