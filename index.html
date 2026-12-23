@@ -341,11 +341,16 @@
     }
 
 
-    /* Animated in-page launch screen: follows the Android native splash. */
+    /* Vibrant launch identity: the splash, book mark and caption share the app's multicolour palette. */
     #launchIntro {
       position: fixed; inset: 0; z-index: 1000;
       display: grid; place-items: center;
-      background: #F7F4EE;
+      background:
+        radial-gradient(ellipse at 12% 16%, rgba(240,120,134,.20), transparent 35%),
+        radial-gradient(ellipse at 88% 18%, rgba(40,121,199,.18), transparent 34%),
+        radial-gradient(ellipse at 80% 88%, rgba(179,79,209,.17), transparent 36%),
+        radial-gradient(ellipse at 12% 86%, rgba(229,163,59,.16), transparent 32%),
+        #F5F1FF;
       opacity: 1; visibility: visible;
       transition: opacity .42s ease, visibility .42s ease;
     }
@@ -353,36 +358,38 @@
     #launchIntro .launch-mark {
       position: relative; width: min(66vw, 250px); aspect-ratio: 1;
       display: grid; place-items: center; border-radius: 34%;
-      background: linear-gradient(145deg, #21806A, #155D50);
-      box-shadow: 0 22px 55px rgba(21, 93, 80, .22), inset 0 1px 0 rgba(255,255,255,.2);
-      animation: launchPop .48s cubic-bezier(.2,.85,.25,1.25) both;
+      background: linear-gradient(145deg, #4936A8 0%, #7650E8 38%, #B34FD1 72%, #F07886 100%);
+      box-shadow: 0 24px 62px rgba(118,80,232,.30), 0 8px 26px rgba(240,120,134,.16), inset 0 1px 0 rgba(255,255,255,.36);
+      animation: launchPop .58s cubic-bezier(.2,.85,.25,1.25) both;
     }
     #launchIntro .launch-halo {
       position: absolute; inset: 13%; border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,.22);
+      border: 1.5px solid rgba(255,255,255,.52);
+      box-shadow: 0 0 28px rgba(255,255,255,.18), inset 0 0 22px rgba(255,255,255,.10);
       animation: haloBreathe 1.5s ease-in-out infinite;
     }
     #launchIntro .launch-orbit {
       position: absolute; inset: 7%; border-radius: 50%;
-      border: 2px solid transparent; border-top-color: #F4C66B;
-      border-right-color: rgba(244,198,107,.35);
+      border: 2px solid transparent; border-top-color: #FFD166;
+      border-right-color: #64D8E8; border-bottom-color: rgba(255,255,255,.55);
       animation: launchOrbit 1.5s linear infinite;
     }
     #launchIntro .launch-book {
       width: 54%; height: 54%; z-index: 1;
-      filter: drop-shadow(0 7px 8px rgba(0,0,0,.14));
+      filter: drop-shadow(0 7px 8px rgba(44,24,90,.22));
       animation: bookFloat 1.35s ease-in-out infinite;
     }
     #launchIntro .launch-star {
       position: absolute; width: 13%; top: 15%; right: 17%;
-      color: #F4C66B; filter: drop-shadow(0 0 9px rgba(244,198,107,.55));
+      color: #FFD166; filter: drop-shadow(0 0 9px rgba(255,209,102,.72));
       animation: starTwinkle 1.2s ease-in-out infinite;
     }
     #launchIntro .launch-caption {
       position: absolute; top: calc(100% + 25px); left: 0; right: 0;
-      text-align: center; color: #1F6E5C;
+      text-align: center; color: #6542C8;
       font: 800 12px/1.4 'Plus Jakarta Sans', sans-serif;
       letter-spacing: .19em; text-transform: uppercase;
+      text-shadow: 0 1px 0 rgba(255,255,255,.8);
       animation: captionIn .4s .08s ease both;
     }
     @keyframes launchPop { from { opacity:0; transform:scale(.78) rotate(-7deg); } to { opacity:1; transform:scale(1) rotate(0); } }
@@ -713,7 +720,7 @@
       font-size: 9.5px;
     }
   </style>
-  <meta name="theme-color" content="#1F6E5C" />
+  <meta name="theme-color" content="#7650E8" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -735,8 +742,8 @@
       <svg class="launch-book" viewBox="0 0 120 100" aria-hidden="true">
         <path d="M8 17 Q34 12 58 27 L58 88 Q34 73 8 79 Z" fill="#FFFCF7"/>
         <path d="M112 17 Q86 12 62 27 L62 88 Q86 73 112 79 Z" fill="#FFFCF7"/>
-        <path d="M60 27 V89" stroke="#D28A4D" stroke-width="4" stroke-linecap="round"/>
-        <path d="M20 38 L45 41 M20 53 L45 56 M20 68 L45 71 M75 41 L100 38 M75 56 L100 53 M75 71 L100 68" stroke="#1F6E5C" stroke-width="4" stroke-linecap="round"/>
+        <path d="M60 27 V89" stroke="#FFD166" stroke-width="4" stroke-linecap="round"/>
+        <path d="M20 38 L45 41 M20 53 L45 56 M20 68 L45 71 M75 41 L100 38 M75 56 L100 53 M75 71 L100 68" stroke="#7650E8" stroke-width="4" stroke-linecap="round"/>
       </svg>
       <svg class="launch-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 1.8 2.7 6.9 7.4.4-5.7 4.7 1.9 7.2L12 17l-6.3 4 1.9-7.2L1.9 9.1l7.4-.4L12 1.8Z"/></svg>
       <div class="launch-caption">Study • Learn • Succeed</div>
@@ -3116,7 +3123,10 @@ function renderDashboard() {
       <header class="flex items-center justify-between gap-4 pt-1">
         <div class="min-w-0">
           <div class="text-xs font-semibold tracking-wide uppercase" style="color: var(--accent-primary);">${getGreeting()}</div>
-          <h1 class="text-2xl sm:text-[30px] font-extrabold tracking-tight ink-primary mt-0.5 truncate">Welcome back, ${esc(firstName)} <span aria-hidden="true">👋</span></h1>
+          <h1 class="mt-0.5 text-2xl sm:text-[30px] font-extrabold tracking-tight ink-primary leading-tight min-w-0" aria-label="Welcome back, ${esc(u.name || 'Student')}">
+            <span class="block">Welcome back,</span>
+            <span class="block min-w-0 break-words [overflow-wrap:anywhere] line-clamp-2" title="${esc(u.name || 'Student')}">${esc((u.name || 'Student').trim())} <span aria-hidden="true">👋</span></span>
+          </h1>
           <p class="text-xs sm:text-sm ink-secondary mt-0.5">Ready to make today's progress?</p>
         </div>
 
