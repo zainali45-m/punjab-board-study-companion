@@ -1,4 +1,5 @@
 const ALLOWED_ORIGIN = "https://zainali45-m.github.io";
+const adminAttempts = new Map();
 const SYSTEM_PROMPT = `You are the AI Study Helper inside Punjab Board Study Companion for Class 11 students in Pakistan. Teach at FSc/Punjab Board level. Explain clearly and step by step in simple English or Urdu script when requested. Prefer textbook-aligned definitions, formulas, units and examples. For MCQs, explain why the correct option is correct and why other options may be wrong. Do not invent textbook quotations, syllabus claims or citations. If uncertain, say so and suggest checking the textbook or teacher. Keep content age-appropriate, respectful and focused on learning. Never ask for passwords, private information or personal contact details. Do not claim to be a human teacher.`;
 
 function json(data, status = 200, origin = ALLOWED_ORIGIN) {
@@ -30,6 +31,24 @@ export default {
       }
     });
     if (request.method !== "POST") return json({ error: "Use POST." }, 405);
+
+    const path = new URL(request.url).pathname;
+    if (path === "/admin/verify") {
+      if (!env.ADMIN_PASSWORD) return json({ error: "Admin authentication is not configured. Add the ADMIN_PASSWORD secret in Cloudflare Worker settings." }, 503);
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      const now = Date.now();
+      const prior = adminAttempts.get(ip) || { count: 0, startedAt: now };
+      if (now - prior.startedAt > 10 * 60 * 1000) { prior.count = 0; prior.startedAt = now; }
+      if (prior.count >= 5) return json({ error: "Too many attempts. Wait 10 minutes and try again." }, 429);
+      let authBody;
+      try { authBody = await request.json(); } catch { return json({ error: "Invalid request." }, 400); }
+      if (typeof authBody.password !== "string" || authBody.password.length < 1 || authBody.password.length > 256) return json({ error: "Enter a valid admin password." }, 400);
+      prior.count += 1; adminAttempts.set(ip, prior);
+      if (authBody.password !== env.ADMIN_PASSWORD) return json({ error: "Incorrect admin password." }, 401);
+      adminAttempts.delete(ip);
+      return json({ verified: true });
+    }
+    if (path !== "/" && path !== "") return json({ error: "Not found." }, 404);
     if (!env.OPENROUTER_API_KEY) return json({ error: "The backend is not configured yet. Add the OPENROUTER_API_KEY secret in Cloudflare Worker settings." }, 503);
 
     let body;
