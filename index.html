@@ -2810,6 +2810,10 @@ function recordMastery(questionId, isCorrect) {
   if (isCorrect) u.mastery[questionId].correct += 1;
   else u.mastery[questionId].wrong += 1;
   u.mastery[questionId].lastSeen = Date.now();
+  const m = u.mastery[questionId];
+  const previousInterval = Number(m.reviewIntervalDays) || 0;
+  m.reviewIntervalDays = isCorrect ? (previousInterval <= 1 ? 3 : previousInterval <= 3 ? 7 : previousInterval <= 7 ? 14 : 30) : 1;
+  m.reviewAt = Date.now() + m.reviewIntervalDays * 86400000;
   const q = QUESTION_MAP[questionId];
   if (q && q.chapterId) {
     u.lastActivity = { subjectId: q.subjectId, chapterId: q.chapterId, mode: state.practice?.mode || 'mcq', updatedAt: Date.now() };
@@ -2860,6 +2864,20 @@ function getWrongQuestionIds() {
   return Object.entries(u.mastery)
     .filter(([qid, m]) => QUESTION_MAP[qid] && m.wrong > 0 && m.wrong >= m.correct)
     .map(([qid]) => qid);
+}
+
+function getDueReviewIds() {
+  const u = getActiveUser();
+  const now = Date.now();
+  return Object.entries(u.mastery || {})
+    .filter(([qid, m]) => QUESTION_MAP[qid] && Number(m.reviewAt) > 0 && Number(m.reviewAt) <= now)
+    .sort((a, b) => Number(a[1].reviewAt) - Number(b[1].reviewAt))
+    .map(([qid]) => qid);
+}
+
+function startDueReviewPractice() {
+  const ids = getDueReviewIds();
+  startPracticeSet(ids.map(id => QUESTION_MAP[id]).filter(Boolean), 'Smart Revision', `${ids.length} question${ids.length === 1 ? '' : 's'} due for review`);
 }
 
 function getWeakChapters() {
@@ -2926,7 +2944,7 @@ function doNavigate(view, params = {}) {
 
 function getActiveDockKey() {
   if (state.view === 'subjects' || state.view === 'subject') return 'subjects';
-  if (state.view === 'practice_hub' || state.view === 'practice' || state.view === 'randomizer' || state.view === 'test' || state.view === 'results') return 'practice_hub';
+  if (state.view === 'practice_hub' || state.view === 'practice' || state.view === 'randomizer' || state.view === 'test' || state.view === 'results' || state.view === 'review') return 'practice_hub';
   if (state.view === 'progress' || state.view === 'leaderboard' || state.view === 'history') return 'progress';
   if (state.view === 'ai_help') return 'ai_help';
   if (state.view === 'profile' || state.view === 'bookmarks') return 'dashboard';
@@ -2995,6 +3013,7 @@ function render() {
   else if (state.view === 'subjects') root.innerHTML = renderSubjectsView();
   else if (state.view === 'subject') root.innerHTML = renderSubject();
   else if (state.view === 'practice_hub') root.innerHTML = renderPracticeHub();
+  else if (state.view === 'review') root.innerHTML = renderReviewCenter();
   else if (state.view === 'practice') root.innerHTML = renderPractice();
   else if (state.view === 'randomizer') root.innerHTML = renderRandomizer();
   else if (state.view === 'test') root.innerHTML = renderTest();
@@ -3513,6 +3532,39 @@ function renderSubjectsView() {
   `;
 }
 
+function renderReviewCenter() {
+  const u = getActiveUser();
+  const dueIds = getDueReviewIds();
+  const mistakeIds = getWrongQuestionIds();
+  const dueSet = new Set(dueIds);
+  const reviewRows = Array.from(new Set([...dueIds, ...mistakeIds])).map(id => {
+    const q = QUESTION_MAP[id];
+    const m = u.mastery[id] || {};
+    const ch = q && CHAPTER_MAP[q.chapterId];
+    return { id, q, m, ch, due: dueSet.has(id) };
+  }).filter(x => x.q);
+  return `
+    <div class="fade-in max-w-4xl mx-auto space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <div><h1 class="text-2xl font-extrabold ink-primary">Review &amp; Improve</h1><p class="text-sm ink-secondary mt-1">Your mistakes and questions scheduled for revision.</p></div>
+        <button data-nav="practice_hub" class="px-3 py-2 rounded-xl cozy-subtle ink-secondary text-xs font-semibold">Back</button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="cozy-card rounded-2xl p-4"><div class="text-xs ink-muted">Due today</div><div class="text-2xl font-extrabold ink-primary mt-1">${dueIds.length}</div></div>
+        <div class="cozy-card rounded-2xl p-4"><div class="text-xs ink-muted">Needs improvement</div><div class="text-2xl font-extrabold ink-primary mt-1">${mistakeIds.length}</div></div>
+      </div>
+      <div class="cozy-card rounded-3xl p-5 space-y-3">
+        <div><h2 class="text-base font-bold ink-primary">Smart Revision</h2><p class="text-xs ink-secondary mt-1">Questions return automatically: missed answers in 1 day, then correct answers at longer intervals.</p></div>
+        <button id="startDueReviewBtn" class="btn-primary w-full rounded-xl py-3 text-sm font-bold" ${dueIds.length ? '' : 'disabled style="opacity:.5;cursor:not-allowed"'}>Start ${dueIds.length} Due Question${dueIds.length === 1 ? '' : 's'}</button>
+      </div>
+      <div class="cozy-card rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2"><div><h2 class="text-base font-bold ink-primary">Mistake Notebook</h2><p class="text-xs ink-secondary mt-1">Questions where incorrect attempts still outweigh correct ones.</p></div><button id="retryAllMistakesBtn" class="text-xs font-bold" style="color:var(--accent-primary)" ${mistakeIds.length ? '' : 'disabled'}>Practise all</button></div>
+        ${reviewRows.length ? `<div class="space-y-2">${reviewRows.slice(0,30).map(x => `<div class="rounded-xl cozy-subtle p-3"><div class="flex items-start justify-between gap-2"><div class="text-sm font-semibold ink-primary">${esc(x.q.q)}</div><span class="shrink-0 text-[10px] font-bold rounded-full px-2 py-1 ${x.due ? 'bg-amber-500/15 text-amber-700' : 'bg-rose-500/10 text-rose-600'}">${x.due ? 'Due' : 'Mistake'}</span></div><div class="text-[11px] ink-muted mt-1">${esc(x.q.subjectName || (SUBJECT_MAP[x.q.subjectId] || {}).name || 'Subject')} ${x.ch ? `• Ch ${x.ch.num}: ${esc(x.ch.title)}` : ''} • ${Number(x.m.wrong)||0} incorrect</div></div>`).join('')}</div>` : `<div class="py-8 text-center"><div class="text-sm font-semibold ink-primary">You're all caught up!</div><p class="text-xs ink-muted mt-1">Complete some practice questions and we'll schedule revision automatically.</p></div>`}
+        ${reviewRows.length > 30 ? `<p class="text-xs ink-muted">Showing the first 30 questions. Practise all to review the full list.</p>` : ''}
+      </div>
+    </div>`;
+}
+
 function renderPracticeHub() {
   const ov = getOverallStats();
   return `
@@ -3548,6 +3600,13 @@ function renderPracticeHub() {
           <h3 class="text-lg font-bold ink-primary">Chapter-Wise Practice</h3>
           <p class="text-xs ink-secondary mt-1.5 leading-relaxed">Work through textbook MCQs and fill in the blanks with instant feedback and explanations.</p>
           <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold" style="color: var(--accent-primary);">Browse chapters <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div>
+        </button>
+
+        <button type="button" id="hubReviewBtn" class="text-left cozy-card cozy-card-hover rounded-3xl p-6">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-4" style="background:var(--accent-primary-soft);color:var(--accent-primary)"><i data-lucide="brain" class="w-6 h-6"></i></div>
+          <h3 class="text-lg font-bold ink-primary">Smart Revision</h3>
+          <p class="text-xs ink-secondary mt-1.5 leading-relaxed">${getDueReviewIds().length} questions due today. Review mistakes on a spaced schedule.</p>
+          <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold" style="color:var(--accent-primary)">Open revision centre <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div>
         </button>
 
         <button type="button" id="hubMistakesBtn" class="text-left cozy-card cozy-card-hover rounded-3xl p-6">
@@ -5448,6 +5507,12 @@ function attachViewListeners() {
   if (hMock) hMock.onclick = () => startQuickMockTest();
   const hMist = document.getElementById('hubMistakesBtn');
   if (hMist) hMist.onclick = startMistakesPractice;
+  const hReview = document.getElementById('hubReviewBtn');
+  if (hReview) hReview.onclick = () => navigate('review');
+  const dueReviewBtn = document.getElementById('startDueReviewBtn');
+  if (dueReviewBtn) dueReviewBtn.onclick = startDueReviewPractice;
+  const retryAllMistakesBtn = document.getElementById('retryAllMistakesBtn');
+  if (retryAllMistakesBtn) retryAllMistakesBtn.onclick = startMistakesPractice;
 
   const nqBtn = document.getElementById('nextQuoteBtn');
   if (nqBtn) nqBtn.onclick = () => { state.quoteIndex = (state.quoteIndex + 1) % DAILY_QUOTES.length; render(); };
