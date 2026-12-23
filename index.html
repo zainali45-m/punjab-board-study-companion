@@ -2208,9 +2208,6 @@ if (store.loggedOut) state.view = 'auth';
 // AI chat is kept in memory only; it is not uploaded to the student's profile.
 let aiChatMessages = [];
 let aiChatBusy = false;
-let aiGeminiChat = null;
-let aiGeminiModelPromise = null;
-const AI_RECAPTCHA_ENTERPRISE_SITE_KEY = '6Lcc9E4uAAAAABguWOcnSMc1bwS1acfnYQLwYp3M'; // Public reCAPTCHA Enterprise site key registered for the Prep-11 Web App.
 
 // ============================================================================
 // 3. UTILITIES
@@ -4513,51 +4510,34 @@ function renderHistory() {
 
 function renderAIHelp() {
   const subject = (getSubjectsForUser(getActiveUser()) || []).find(x => x.id === state.selectedSubjectId);
-  const contextLabel = subject ? subject.name + ' context' : 'Class 11 study context';
+  const contextLabel = subject ? subject.name : 'Class 11';
+  const workerReady = !!(store.aiWorkerUrl && /^https:\/\//i.test(store.aiWorkerUrl));
   return `
     <section class="fade-in max-w-3xl mx-auto flex flex-col gap-4 ai-chat-shell">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-white shadow-sm" style="background:#111827;">
-          <i data-lucide="bot" class="w-6 h-6"></i>
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-white" style="background:#166B59;"><i data-lucide="bot" class="w-6 h-6"></i></div>
+          <div class="min-w-0"><h1 class="text-xl sm:text-2xl font-extrabold ink-primary">AI Study Helper</h1><p class="text-xs ink-muted">OpenRouter free model router • ${esc(contextLabel)}</p></div>
         </div>
-        <div class="min-w-0">
-          <h1 class="text-xl sm:text-2xl font-extrabold ink-primary">AI Study Helper</h1>
-          <p class="text-xs ink-muted">ChatGPT • ${esc(contextLabel)}</p>
-        </div>
+        <button id="aiNewChatBtn" class="shrink-0 rounded-xl border px-3 py-2 text-xs font-bold ink-secondary" style="border-color:var(--border-soft);"><i data-lucide="plus" class="w-3.5 h-3.5 inline-block mr-1"></i>New chat</button>
       </div>
-
-      <div class="ai-chat-card rounded-3xl p-5 sm:p-7 flex flex-col items-center text-center gap-4">
-        <div class="w-16 h-16 rounded-3xl flex items-center justify-center text-white shadow-sm" style="background:#111827;">
-          <i data-lucide="message-circle" class="w-8 h-8"></i>
-        </div>
-        <div class="space-y-2 max-w-lg">
-          <h2 class="text-xl sm:text-2xl font-extrabold ink-primary">Study smarter with ChatGPT</h2>
-          <p class="text-sm leading-6 ink-secondary">Get help understanding Class 11 topics, solving questions step by step, practising concepts and preparing revision notes in English or Urdu.</p>
-        </div>
-        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold text-white shadow-sm"
-           style="background:#111827;">
-          <i data-lucide="external-link" class="w-4 h-4"></i>
-          Open ChatGPT
-        </a>
-        <p class="text-xs ink-muted max-w-md">ChatGPT opens through the official ChatGPT website. If the ChatGPT app is installed and your device supports app links, Android may open it directly.</p>
+      <div class="rounded-2xl border p-3 flex items-center justify-between gap-3" style="border-color:var(--border-soft);background:var(--bg-card);">
+        <div class="min-w-0"><div class="text-xs font-bold ink-primary">${workerReady ? 'Backend address saved' : 'One-time connection setup needed'}</div><div class="text-[11px] ink-muted">${workerReady ? 'Ready to connect to your secure AI backend.' : 'Paste the Cloudflare Worker URL after deploying the backend.'}</div></div>
+        <button id="aiWorkerConnectBtn" class="shrink-0 rounded-xl px-3 py-2 text-xs font-bold text-white" style="background:var(--accent-primary);">${workerReady ? 'Change' : 'Connect'}</button>
       </div>
-
-      <div class="rounded-2xl border p-4 sm:p-5 space-y-3" style="border-color:var(--border-soft);background:var(--bg-card);">
-        <h3 class="text-sm font-extrabold ink-primary">Useful study prompts</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm ink-secondary">
-          <div class="rounded-xl p-3" style="background:var(--bg-card-subtle);">Explain a difficult FSc topic in simple words.</div>
-          <div class="rounded-xl p-3" style="background:var(--bg-card-subtle);">Solve this question step by step.</div>
-          <div class="rounded-xl p-3" style="background:var(--bg-card-subtle);">Make 10 Punjab Board-style practice MCQs.</div>
-          <div class="rounded-xl p-3" style="background:var(--bg-card-subtle);">Explain this concept in Urdu.</div>
+      <div class="ai-chat-card rounded-3xl p-4 sm:p-5 flex flex-col gap-3">
+        <div id="aiChatMessages" class="ai-chat-messages flex flex-col gap-3" aria-live="polite">
+          ${aiChatMessages.length ? aiChatMessages.map(m => `<div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}"><div class="max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-6 ${m.role === 'user' ? 'ai-user-bubble' : 'ai-assistant-bubble'} whitespace-pre-wrap">${esc(m.text)}</div></div>`).join('') : `
+            <div class="rounded-2xl p-4 text-center" style="background:var(--bg-card-subtle);"><div class="text-sm font-extrabold ink-primary mb-1">Assalamu Alaikum! 👋</div><p class="text-sm ink-secondary">Ask about any Class 11 Punjab Board topic. I can explain concepts, solve practice questions and help with revision in English or Urdu.</p></div>
+            <div class="flex flex-wrap gap-2"><button data-ai-prompt="Explain a difficult FSc topic in simple words." class="ai-prompt-chip">Explain a topic</button><button data-ai-prompt="Create 5 Punjab Board-style practice MCQs with answers and explanations." class="ai-prompt-chip">Practice MCQs</button><button data-ai-prompt="Explain this concept in Urdu script: " class="ai-prompt-chip">Explain in Urdu</button></div>`}
+          ${aiChatBusy ? '<div class="flex justify-start"><div class="ai-assistant-bubble rounded-2xl px-4 py-3 text-sm"><span class="ai-typing-dots"><i></i><i></i><i></i></span> <span class="ink-muted">Thinking…</span></div></div>' : ''}
         </div>
+        <form id="aiChatForm" class="ai-chat-composer flex items-end gap-2 rounded-2xl border p-2"><textarea id="aiChatInput" rows="1" maxlength="4000" class="ai-chat-input flex-1 min-w-0 resize-none rounded-xl px-3 py-3 text-sm outline-none" placeholder="Ask your study question…" ${aiChatBusy ? 'disabled' : ''}></textarea><button type="submit" class="ai-send-btn w-11 h-11 shrink-0 rounded-xl text-white flex items-center justify-center" ${aiChatBusy ? 'disabled' : ''} aria-label="Send message"><i data-lucide="send" class="w-4 h-4"></i></button></form>
+        <p class="text-[10px] ink-muted text-center">Free model availability and daily limits are controlled by OpenRouter. Avoid entering personal or private information.</p>
       </div>
-
-      <p class="text-[11px] ink-muted text-center">ChatGPT is a separate service. Its free plan has usage limits, and its availability and features are controlled by OpenAI.</p>
     </section>
   `;
 }
-
 function renderBookmarks() {
   const u = getActiveUser();
   const saved = u.bookmarks.map(id => QUESTION_MAP[id]).filter(Boolean).filter(q => state.bookmarkSubjectFilter === 'all' || q.subjectId === state.bookmarkSubjectFilter);
@@ -4932,44 +4912,21 @@ function openAddQuestionModal(defaultSubjId = null) {
 }
 
 
-async function sendGeminiStudyMessage(message) {
-  if (!AI_RECAPTCHA_ENTERPRISE_SITE_KEY) {
-    throw new Error('Gemini is almost ready. First enable Firebase AI Logic and Web App Check in your Firebase project. Then add its reCAPTCHA Enterprise site key to the app configuration.');
-  }
-  if (!aiGeminiModelPromise) {
-    aiGeminiModelPromise = (async () => {
-      const version = '12.6.0';
-      const [appSdk, appCheckSdk, aiSdk] = await Promise.all([
-        import(`https://www.gstatic.com/firebasejs/${version}/firebase-app.js`),
-        import(`https://www.gstatic.com/firebasejs/${version}/firebase-app-check.js`),
-        import(`https://www.gstatic.com/firebasejs/${version}/firebase-ai.js`)
-      ]);
-      const cfg = getActiveFirebaseConfig();
-      if (!cfg || !cfg.projectId || !cfg.apiKey) throw new Error('Firebase is not configured for this app yet.');
-      const appName = 'pb11GeminiAI_' + cfg.projectId;
-      const app = appSdk.getApps().find(item => item.name === appName) || appSdk.initializeApp(cfg, appName);
-      appCheckSdk.initializeAppCheck(app, {
-        provider: new appCheckSdk.ReCaptchaEnterpriseProvider(AI_RECAPTCHA_ENTERPRISE_SITE_KEY),
-        isTokenAutoRefreshEnabled: true
-      });
-      const ai = aiSdk.getAI(app, { backend: new aiSdk.GoogleAIBackend() });
-      const model = aiSdk.getGenerativeModel(ai, {
-        model: 'gemini-4-hydrogen',
-        systemInstruction: `You are the friendly, accurate AI Study Helper inside Punjab Board Study Companion for Class 11 students in Pakistan. Teach at FSc/Punjab Board level. Explain step by step in clear, simple English or Urdu script when requested. Prefer textbook-aligned definitions, formulas, units and examples. For MCQs, explain why the correct option is correct and why other options are wrong when useful. Do not invent textbook quotations, syllabus claims, or citations. If uncertain, say so and suggest checking the textbook or teacher. Keep content age-appropriate, respectful and focused on learning. Never ask for passwords, private information, or personal contact details. Do not claim to be a human teacher.`,
-        generationConfig: { maxOutputTokens: 1200 }
-      });
-      return model.startChat({ history: [] });
-    })();
-  }
-  if (!aiGeminiChat) aiGeminiChat = await aiGeminiModelPromise;
-  const result = await aiGeminiChat.sendMessage(message);
-  const responseText = result.response.text();
-  return responseText || 'I did not receive a text response. Please try again.';
+async function sendStudyAIMessage(message) {
+  const endpoint = String(store.aiWorkerUrl || '').trim();
+  if (!/^https:\/\//i.test(endpoint)) throw new Error('Connect the secure AI backend first using the Connect button above.');
+  const messages = [...aiChatMessages, { role: 'user', text: message }].slice(-16).map(item => ({ role: item.role, content: item.text }));
+  const response = await fetch(endpoint.replace(/\/$/, ''), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ messages })
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || `AI service error (${response.status}). Please try again later.`);
+  if (!data.reply) throw new Error('The AI returned an empty response. Please try again.');
+  return data.reply;
 }
 
-// ============================================================================
-// 7. EVENT LISTENERS
-// ============================================================================
 function attachViewListeners() {
   // Auth screen
   if (state.view === 'auth') {
@@ -5055,7 +5012,7 @@ function attachViewListeners() {
       aiChatBusy = true;
       render();
       try {
-        const reply = await sendGeminiStudyMessage(message);
+        const reply = await sendStudyAIMessage(message);
         aiChatMessages.push({ role: 'assistant', text: reply });
       } catch (error) {
         aiChatMessages.push({ role: 'assistant', text: error.message || 'I could not connect right now. Please try again.' });
@@ -5066,11 +5023,23 @@ function attachViewListeners() {
         if (box) box.scrollTop = box.scrollHeight;
       }
     };
+    const connectBtn = document.getElementById('aiWorkerConnectBtn');
+    if (connectBtn) connectBtn.onclick = () => {
+      const entered = window.prompt('Paste your deployed Cloudflare Worker URL (ending in .workers.dev):', store.aiWorkerUrl || '');
+      if (entered === null) return;
+      const url = entered.trim();
+      if (!/^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.workers\.dev\/?$/i.test(url)) {
+        showToast('Enter a valid HTTPS Cloudflare Worker URL ending in .workers.dev.', 'error');
+        return;
+      }
+      store.aiWorkerUrl = url.replace(/\/$/, '');
+      saveStore();
+      showToast('AI backend address saved on this device.', 'success');
+      render();
+    };
     const newChat = document.getElementById('aiNewChatBtn');
     if (newChat) newChat.onclick = () => {
       aiChatMessages = [];
-      aiGeminiChat = null;
-      aiGeminiModelPromise = null;
       render();
     };
     document.querySelectorAll('[data-ai-prompt]').forEach(btn => {
