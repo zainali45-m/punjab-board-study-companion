@@ -778,6 +778,7 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="./library.js"></script>
 
   <meta name="theme-color" content="#1F6E5C" />
   <link rel="manifest" href="/punjab-board-study-companion/manifest.json" />
@@ -817,6 +818,7 @@
         <button data-nav="search" title="Search subjects, chapters, or questions" class="w-9 h-9 rounded-full flex items-center justify-center ink-secondary hover:opacity-80 transition cozy-subtle">
           <i data-lucide="search" class="w-4 h-4"></i>
         </button>
+        <button data-nav="library" title="Digital Library" aria-label="Digital Library" class="w-9 h-9 rounded-full flex items-center justify-center ink-secondary hover:opacity-80 transition cozy-subtle"><i data-lucide="library" class="w-4 h-4"></i></button>
         <button data-toggle-theme title="Toggle light/dark mode" class="w-9 h-9 rounded-full flex items-center justify-center ink-secondary hover:opacity-80 transition cozy-subtle">
           <i data-lucide="moon" class="w-4 h-4 theme-icon-moon"></i>
           <i data-lucide="sun" class="w-4 h-4 theme-icon-sun hidden"></i>
@@ -3024,8 +3026,11 @@ function render() {
   else if (state.view === 'search') root.innerHTML = renderSearch();
   else if (state.view === 'history') root.innerHTML = renderHistory();
   else if (state.view === 'bookmarks') root.innerHTML = renderBookmarks();
+  else if (state.view === 'library') root.innerHTML = renderDigitalLibrary();
+  else if (state.view === 'library_admin') root.innerHTML = renderLibraryAdminPanel();
   else if (state.view === 'ai_help') root.innerHTML = renderAIHelp();
   attachViewListeners();
+  if (typeof attachLibraryListeners === 'function') attachLibraryListeners();
   refreshIcons();
   if (state.view === 'progress') initDashboardChart();
   if (state.view !== 'auth' && state.view !== 'test') {
