@@ -4,6 +4,104 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <style>
+    /* VIBRANT theme: colourful but readable across every app section. */
+    [data-theme="vibrant"] body,
+    [data-theme="vibrant"] .canvas-bg {
+      background-image:
+        radial-gradient(ellipse at 4% 2%, rgba(255,105,180,.13), transparent 30%),
+        radial-gradient(ellipse at 96% 8%, rgba(64,190,255,.15), transparent 29%),
+        radial-gradient(ellipse at 78% 92%, rgba(157,112,255,.13), transparent 32%),
+        radial-gradient(ellipse at 8% 88%, rgba(255,180,84,.11), transparent 28%);
+    }
+    [data-theme="vibrant"] .btn-primary {
+      background: linear-gradient(115deg, #7550E8 0%, #B34FD1 48%, #F07886 100%);
+      color: #fff;
+      box-shadow: 0 6px 18px -5px rgba(151,76,210,.48);
+    }
+    [data-theme="vibrant"] .btn-primary:hover {
+      box-shadow: 0 9px 24px -5px rgba(151,76,210,.58);
+      filter: saturate(1.12) brightness(1.04);
+    }
+    [data-theme="vibrant"] .cozy-card {
+      border-color: rgba(157,132,225,.26);
+      box-shadow: 0 5px 20px rgba(91,65,160,.075);
+    }
+    [data-theme="vibrant"] .cozy-card-hover:hover {
+      border-color: rgba(118,80,232,.48);
+      box-shadow: 0 14px 30px rgba(118,80,232,.16);
+    }
+    [data-theme="vibrant"] .journey-hero,
+    [data-theme="vibrant"] .dashboard-home .journey-hero {
+      background:
+        radial-gradient(circle at 12% 5%, rgba(255,255,255,.22), transparent 27%),
+        radial-gradient(circle at 92% 88%, rgba(255,190,105,.28), transparent 28%),
+        linear-gradient(125deg, #4936A8 0%, #7650E8 38%, #B34FD1 70%, #EF718C 100%);
+      border: 1px solid rgba(255,255,255,.30);
+      box-shadow: 0 20px 46px -18px rgba(112,67,190,.48), inset 0 1px 0 rgba(255,255,255,.2);
+    }
+    [data-theme="vibrant"] .dashboard-home [data-open-subject] {
+      background: linear-gradient(145deg, #fff 0%, #FBF8FF 72%, #F5F0FF 100%);
+      border-color: rgba(153,123,225,.3);
+    }
+    [data-theme="vibrant"] .dashboard-home [data-open-subject]:nth-child(4n+1) { border-top: 3px solid #8B5CF6; }
+    [data-theme="vibrant"] .dashboard-home [data-open-subject]:nth-child(4n+2) { border-top: 3px solid #22A6C7; }
+    [data-theme="vibrant"] .dashboard-home [data-open-subject]:nth-child(4n+3) { border-top: 3px solid #F07868; }
+    [data-theme="vibrant"] .dashboard-home [data-open-subject]:nth-child(4n) { border-top: 3px solid #E5A33B; }
+    [data-theme="vibrant"] .dock-glass,
+    [data-theme="vibrant"] #floatingDock {
+      border-color: rgba(148,119,224,.30);
+      box-shadow: 0 16px 40px rgba(88,62,157,.20), inset 0 1px 0 rgba(255,255,255,.9);
+    }
+    [data-theme="vibrant"] .dock-btn-home,
+    [data-theme="vibrant"] .dock-btn-home.is-active {
+      background: linear-gradient(145deg, #8B5CF6, #D34FC0 58%, #F07868);
+      color: #fff;
+      box-shadow: 0 9px 24px rgba(164,75,193,.38), 0 0 0 3px rgba(255,255,255,.78);
+    }
+    [data-theme="vibrant"] .dock-btn.is-active:not(.dock-btn-home) {
+      color: #7650E8;
+      background: linear-gradient(135deg, rgba(139,92,246,.14), rgba(34,166,199,.13));
+    }
+    [data-theme="vibrant"] .quote-card {
+      background: linear-gradient(120deg, rgba(139,92,246,.12), rgba(34,166,199,.11), rgba(240,120,104,.10));
+      border: 1px solid rgba(139,92,246,.22);
+    }
+    [data-theme="vibrant"] input:focus,
+    [data-theme="vibrant"] select:focus,
+    [data-theme="vibrant"] textarea:focus {
+      border-color: #8B5CF6 !important;
+      box-shadow: 0 0 0 3px rgba(139,92,246,.15);
+    }
+    [data-theme="vibrant"] button:focus-visible,
+    [data-theme="vibrant"] input:focus-visible,
+    [data-theme="vibrant"] select:focus-visible,
+    [data-theme="vibrant"] textarea:focus-visible {
+      outline-color: #8B5CF6;
+    }
+    [data-theme="vibrant"] .text-emerald-600,
+    [data-theme="vibrant"] .text-emerald-700 { color: #168C83 !important; }
+    [data-theme="vibrant"] .bg-emerald-50 { background-color: #E4FAF4 !important; }
+    [data-theme="vibrant"] .bg-emerald-100 { background-color: #C9F3E8 !important; }
+    [data-theme="vibrant"] .border-emerald-200 { border-color: #9CE5D2 !important; }
+    [data-theme="vibrant"] .bg-white { background-color: var(--bg-card) !important; }
+    [data-theme="vibrant"] .bg-slate-50,
+    [data-theme="vibrant"] .bg-slate-50\/70 { background-color: var(--bg-card-subtle) !important; }
+    [data-theme="vibrant"] .text-slate-900,
+    [data-theme="vibrant"] .text-slate-800 { color: var(--ink-primary) !important; }
+    [data-theme="vibrant"] .text-slate-700,
+    [data-theme="vibrant"] .text-slate-600 { color: var(--ink-secondary) !important; }
+    [data-theme="vibrant"] .text-slate-500 { color: var(--ink-muted) !important; }
+    [data-theme="vibrant"] .border-slate-100,
+    [data-theme="vibrant"] .border-slate-200,
+    [data-theme="vibrant"] .border-slate-200\/70,
+    [data-theme="vibrant"] .border-slate-200\/80 { border-color: var(--border-soft) !important; }
+    [data-theme="vibrant"] .subtle-glow { box-shadow: 0 0 24px rgba(139,92,246,.12); }
+    [data-theme="vibrant"] .dashboard-home .journey-hero .ring-arc {
+      filter: drop-shadow(0 0 8px rgba(255,255,255,.55));
+    }
+    [data-theme="vibrant"] .bell-dot { background: #F07868; }
+    [data-theme="vibrant"] .launch-mark { box-shadow: 0 18px 48px rgba(118,80,232,.3); }
+
     html, body { touch-action: pan-x pan-y; }
   
     /* Gemini AI Study Helper */
@@ -83,6 +181,32 @@
       --dock-shadow: 0 18px 42px -12px rgba(27, 42, 56, 0.20), 0 4px 14px -4px rgba(27, 42, 56, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       --dock-indicator: rgba(31, 110, 92, 0.13);
       --dock-indicator-border: rgba(31, 110, 92, 0.22);
+    }
+
+    [data-theme="vibrant"] {
+      --bg-canvas: #F5F1FF;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #EEE8FF;
+      --bg-card-hover: #FFF8FF;
+      --border-soft: #DED5FA;
+      --border-strong: #B9A7F0;
+      --ink-primary: #241B3D;
+      --ink-secondary: #625779;
+      --ink-muted: #8B80A3;
+      --accent-primary: #7650E8;
+      --accent-primary-hover: #6038D1;
+      --accent-primary-soft: #EEE7FF;
+      --accent-navy: #2879C7;
+      --accent-warm: #F07868;
+      --accent-warm-soft: #FFF0EC;
+      --shadow-card: 0 3px 14px -3px rgba(91,65,160,.10), 0 10px 28px -14px rgba(91,65,160,.14);
+      --shadow-hover: 0 14px 32px -9px rgba(111,75,211,.22), 0 5px 14px -7px rgba(240,120,104,.12);
+      --dock-bg: rgba(250,247,255,.82);
+      --dock-border: rgba(255,255,255,.88);
+      --dock-outer-border: rgba(132,98,220,.20);
+      --dock-shadow: 0 18px 42px -12px rgba(92,65,160,.28), 0 4px 14px -4px rgba(92,65,160,.12), inset 0 1px 0 rgba(255,255,255,.95);
+      --dock-indicator: rgba(118,80,232,.16);
+      --dock-indicator-border: rgba(118,80,232,.30);
     }
 
     [data-theme="dark"] {
@@ -602,6 +726,7 @@
         <button data-toggle-theme title="Toggle light/dark mode" class="w-9 h-9 rounded-full flex items-center justify-center ink-secondary hover:opacity-80 transition cozy-subtle">
           <i data-lucide="moon" class="w-4 h-4 theme-icon-moon"></i>
           <i data-lucide="sun" class="w-4 h-4 theme-icon-sun hidden"></i>
+          <i data-lucide="palette" class="w-4 h-4 theme-icon-vibrant hidden"></i>
         </button>
         <button id="addQuestionBtn" title="Add custom question" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold cozy-subtle ink-primary transition hover:opacity-80">
           <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Q
@@ -2426,21 +2551,30 @@ function getGreeting() {
 }
 
 function applyTheme() {
-  const t = store.theme === 'dark' ? 'dark' : 'light';
+  const allowed = ['light', 'dark', 'vibrant'];
+  const t = allowed.includes(store.theme) ? store.theme : 'light';
+  store.theme = t;
   document.documentElement.setAttribute('data-theme', t);
-  document.querySelectorAll('.theme-icon-moon').forEach(el => el.classList.toggle('hidden', t === 'dark'));
+  document.querySelectorAll('.theme-icon-moon').forEach(el => el.classList.toggle('hidden', t !== 'light'));
   document.querySelectorAll('.theme-icon-sun').forEach(el => el.classList.toggle('hidden', t !== 'dark'));
+  document.querySelectorAll('.theme-icon-vibrant').forEach(el => el.classList.toggle('hidden', t !== 'vibrant'));
+  document.querySelectorAll('[data-toggle-theme]').forEach(el => {
+    el.title = 'Change appearance: ' + (t === 'light' ? 'Light' : t === 'dark' ? 'Dark' : 'Vibrant') + ' (tap to cycle)';
+    el.setAttribute('aria-label', el.title);
+  });
 }
 
 function toggleTheme() {
-  store.theme = store.theme === 'dark' ? 'light' : 'dark';
+  const themes = ['light', 'dark', 'vibrant'];
+  store.theme = themes[(themes.indexOf(store.theme) + 1) % themes.length];
   saveStore();
   applyTheme();
   if (state.view === 'progress' || state.view === 'dashboard') {
     if (dashChart) { dashChart.destroy(); dashChart = null; }
     if (state.view === 'progress') initDashboardChart();
   }
-  showToast(store.theme === 'dark' ? 'Dark mode enabled' : 'Light mode enabled', 'info');
+  const label = store.theme === 'dark' ? 'Dark' : store.theme === 'vibrant' ? 'Vibrant' : 'Light';
+  showToast(label + ' theme enabled', 'info');
 }
 
 function renderAvatarInner(u) {
@@ -2953,6 +3087,7 @@ function renderDashboard() {
           <button type="button" data-toggle-theme title="Toggle light or dark mode" class="w-10 h-10 rounded-full cozy-card flex items-center justify-center ink-secondary hover:opacity-80 transition">
             <i data-lucide="moon" class="w-[18px] h-[18px] theme-icon-moon"></i>
             <i data-lucide="sun" class="w-[18px] h-[18px] theme-icon-sun hidden"></i>
+            <i data-lucide="palette" class="w-[18px] h-[18px] theme-icon-vibrant hidden"></i>
           </button>
 
           <button type="button" id="notifBellBtn" title="Notifications" class="relative w-10 h-10 rounded-full cozy-card flex items-center justify-center ink-secondary hover:opacity-80 transition">
@@ -3740,13 +3875,13 @@ function renderProfileView() {
       <div class="cozy-card rounded-3xl divide-y overflow-hidden" style="--tw-divide-opacity: 1;">
         <button type="button" data-toggle-theme class="w-full px-5 py-4 flex items-center justify-between text-left hover:opacity-85 transition">
           <div class="flex items-center gap-3">
-            <i data-lucide="${store.theme === 'dark' ? 'sun' : 'moon'}" class="w-4 h-4" style="color: var(--accent-primary);"></i>
+            <i data-lucide="${store.theme === 'dark' ? 'moon' : store.theme === 'vibrant' ? 'palette' : 'sun'}" class="w-4 h-4" style="color: var(--accent-primary);"></i>
             <div>
               <div class="text-sm font-semibold ink-primary">Appearance</div>
-              <div class="text-xs ink-muted">${store.theme === 'dark' ? 'Dark Mode active' : 'Soft Cream Light Mode active'}</div>
+              <div class="text-xs ink-muted">${store.theme === 'dark' ? 'Dark Mode active' : store.theme === 'vibrant' ? 'Vibrant Colour Mode active' : 'Soft Cream Light Mode active'}</div>
             </div>
           </div>
-          <span class="text-xs font-semibold px-3 py-1 rounded-full cozy-subtle ink-primary">Switch</span>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full cozy-subtle ink-primary">Change theme</span>
         </button>
 
         <button type="button" data-nav="bookmarks" class="w-full px-5 py-4 flex items-center justify-between text-left hover:opacity-85 transition" style="border-color: var(--border-soft);">
