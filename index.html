@@ -5427,18 +5427,22 @@ window.addEventListener('scroll', () => {
 window.addEventListener('resize', () => {
   if (state.view !== 'auth' && state.view !== 'test') updateDockIndicator(getActiveDockKey());
 });
-// Dismiss the lightweight animated web intro after the app has rendered.
+// Keep one continuous launch animation on screen while the local app renders.
+// Cloud sync starts independently and must never hold the first screen open.
 const launchIntro = document.getElementById('launchIntro');
-if (launchIntro) {
-  window.setTimeout(() => {
-    launchIntro.classList.add('is-leaving');
-    window.setTimeout(() => launchIntro.remove(), 550);
-  }, 750);
-}
 
 applyTheme();
 render();
 initCloudSync();
+
+if (launchIntro) {
+  // Let the book/orbit animation complete a few calm cycles, then fade straight
+  // into the already-rendered app. Do not wait for Firebase or network services.
+  window.setTimeout(() => {
+    launchIntro.classList.add('is-leaving');
+    window.setTimeout(() => launchIntro.remove(), 500);
+  }, 1900);
+}
 </script>
 
 <script>
