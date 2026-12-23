@@ -5370,11 +5370,20 @@ async function sendStudyAIMessage(message) {
   const endpoint = String(store.aiWorkerUrl || '').trim();
   if (!/^https:\/\//i.test(endpoint)) throw new Error('Connect the secure AI backend first using the Connect button above.');
   const messages = aiChatMessages.slice(-16).map(item => ({ role: item.role, content: item.text }));
-  const response = await fetch(endpoint.replace(/\/$/, ''), {
+  const requestUrl = endpoint.replace(/\/$/, '');
+  const requestOptions = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ messages })
-  });
+  };
+  let response;
+  try {
+    response = await fetch(requestUrl, requestOptions);
+  } catch (firstError) {
+    // Retry one transient network failure; do not duplicate a request that received an HTTP response.
+    await new Promise(resolve => setTimeout(resolve, 800));
+    response = await fetch(requestUrl, requestOptions);
+  }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || `AI service error (${response.status}). Please try again later.`);
   if (!data.reply) throw new Error('The AI returned an empty response. Please try again.');
