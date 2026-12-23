@@ -4512,58 +4512,48 @@ function renderHistory() {
 
 
 function renderAIHelp() {
-  const messages = aiChatMessages.map((m, i) => `
-    <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'} ai-message" data-ai-message="${i}">
-      <div class="max-w-[88%] sm:max-w-[80%] rounded-2xl px-4 py-3 ${m.role === 'user' ? 'ai-user-bubble' : 'ai-assistant-bubble'}">
-        ${m.role === 'assistant' ? '<div class="flex items-center gap-2 text-[10px] font-bold mb-1.5 ai-assistant-label"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> GEMINI</div>' : ''}
-        <div class="text-sm leading-6 whitespace-pre-wrap break-words">${esc(m.text)}</div>
-      </div>
-    </div>
-  `).join('');
   const subject = (getSubjectsForUser(getActiveUser()) || []).find(x => x.id === state.selectedSubjectId);
   const contextLabel = subject ? subject.name + ' context' : 'Class 11 study context';
   return `
     <section class="fade-in max-w-3xl mx-auto flex flex-col gap-4 ai-chat-shell">
-      <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-white shadow-sm" style="background:#111827;">
+          <i data-lucide="bot" class="w-6 h-6"></i>
+        </div>
         <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-white shadow-sm ai-brand"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
-            <div class="min-w-0">
-              <h1 class="text-xl sm:text-2xl font-extrabold ink-primary">AI Study Helper</h1>
-              <p class="text-xs ink-muted">Powered by Google Gemini • ${esc(contextLabel)}</p>
-            </div>
-          </div>
-        </div>
-        <button id="aiNewChatBtn" type="button" class="shrink-0 px-3 py-2 rounded-xl cozy-subtle ink-secondary text-xs font-bold flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i><span class="hidden sm:inline">New chat</span></button>
-      </div>
-      <div class="ai-chat-card rounded-3xl overflow-hidden flex flex-col">
-        <div id="aiChatMessages" class="ai-chat-messages p-3 sm:p-5 space-y-4" aria-live="polite">
-          ${messages || `
-            <div class="text-center py-7 sm:py-10 px-3">
-              <div class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center ai-brand text-white mb-4"><i data-lucide="bot" class="w-7 h-7"></i></div>
-              <h2 class="text-lg font-extrabold ink-primary">What are we learning today?</h2>
-              <p class="text-sm ink-secondary mt-1 max-w-sm mx-auto">Ask anything about your Class 11 subjects. I can explain concepts, solve questions and help you revise.</p>
-              <div class="flex flex-wrap justify-center gap-2 mt-5">
-                <button type="button" data-ai-prompt="Explain a difficult topic in simple words." class="ai-prompt-chip">Explain a topic</button>
-                <button type="button" data-ai-prompt="Help me solve a question step by step." class="ai-prompt-chip">Solve a question</button>
-                <button type="button" data-ai-prompt="Give me 5 practice MCQs from my current subject, with answers hidden until I try." class="ai-prompt-chip">Practice MCQs</button>
-                <button type="button" data-ai-prompt="Explain this concept in simple Urdu." class="ai-prompt-chip">Explain in Urdu</button>
-              </div>
-            </div>
-          `}
-          ${aiChatBusy ? '<div class="flex justify-start"><div class="ai-assistant-bubble rounded-2xl px-4 py-3 text-xs ink-secondary flex items-center gap-2"><span class="ai-typing-dots"><i></i><i></i><i></i></span> Gemini is thinking…</div></div>' : ''}
-        </div>
-        <div class="border-t p-3 sm:p-4 ai-chat-composer">
-          <form id="aiChatForm" class="flex items-end gap-2">
-            <textarea id="aiChatInput" rows="1" maxlength="4000" class="ai-chat-input flex-1 min-w-0 rounded-2xl px-4 py-3 text-sm outline-none resize-none" placeholder="Message Gemini…" aria-label="Message Gemini" ${aiChatBusy ? 'disabled' : ''}></textarea>
-            <button id="aiSendBtn" type="submit" class="w-11 h-11 rounded-2xl text-white flex items-center justify-center shrink-0 ai-send-btn" aria-label="Send message" ${aiChatBusy ? 'disabled' : ''}><i data-lucide="send" class="w-4 h-4"></i></button>
-          </form>
-          <div class="flex items-center justify-between gap-2 mt-2 px-1">
-            <span class="text-[10px] ink-muted">AI can make mistakes. Check important answers against your textbook.</span>
-            <span class="text-[10px] ink-muted shrink-0">Chats stay on this device only until you leave/reload.</span>
-          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold ink-primary">AI Study Helper</h1>
+          <p class="text-xs ink-muted">ChatGPT • ${esc(contextLabel)}</p>
         </div>
       </div>
+
+      <div class="ai-chat-card rounded-3xl p-5 sm:p-7 flex flex-col items-center text-center gap-4">
+        <div class="w-16 h-16 rounded-3xl flex items-center justify-center text-white shadow-sm" style="background:#111827;">
+          <i data-lucide="message-circle" class="w-8 h-8"></i>
+        </div>
+        <div class="space-y-2 max-w-lg">
+          <h2 class="text-xl sm:text-2xl font-extrabold ink-primary">Study smarter with ChatGPT</h2>
+          <p class="text-sm leading-6 ink-secondary">Get help understanding Class 11 topics, solving questions step by step, practising concepts and preparing revision notes in English or Urdu.</p>
+        </div>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold text-white shadow-sm"
+           style="background:#111827;">
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+          Open ChatGPT
+        </a>
+        <p class="text-xs ink-muted max-w-md">ChatGPT opens through the official ChatGPT website. If the ChatGPT app is installed and your device supports app links, Android may open it directly.</p>
+      </div>
+
+      <div class="rounded-2xl border p-4 sm:p-5 space-y-3" style="border-color:var(--border-soft);background:var(--bg-card);">
+        <h3 class="text-sm font-extrabold ink-primary">Useful study prompts</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm ink-secondary">
+          <div class="rounded-xl p-3" style="background:var(--bg-card-subtle);">Explain a difficult FSc topic in simple words.</div>
+          <div class="rounded-xl p-3" style="background:var(--bg-card-subtle);">Solve this question step by step.</div>
+          <div class="rounded-xl p-3" style="background:var(--bg-card-subtle);">Make 10 Punjab Board-style practice MCQs.</div>
+          <div class="rounded-xl p-3" style="background:var(--bg-card-subtle);">Explain this concept in Urdu.</div>
+        </div>
+      </div>
+
+      <p class="text-[11px] ink-muted text-center">ChatGPT is a separate service. Its free plan has usage limits, and its availability and features are controlled by OpenAI.</p>
     </section>
   `;
 }
