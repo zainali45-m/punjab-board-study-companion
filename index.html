@@ -4915,7 +4915,7 @@ function openAddQuestionModal(defaultSubjId = null) {
 async function sendStudyAIMessage(message) {
   const endpoint = String(store.aiWorkerUrl || '').trim();
   if (!/^https:\/\//i.test(endpoint)) throw new Error('Connect the secure AI backend first using the Connect button above.');
-  const messages = [...aiChatMessages, { role: 'user', text: message }].slice(-16).map(item => ({ role: item.role, content: item.text }));
+  const messages = aiChatMessages.slice(-16).map(item => ({ role: item.role, content: item.text }));
   const response = await fetch(endpoint.replace(/\/$/, ''), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
