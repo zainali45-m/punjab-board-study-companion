@@ -2576,6 +2576,26 @@ function persistAIChatMessages() {
 }
 let aiChatMessages = loadAIChatMessages();
 let aiChatBusy = false;
+const AI_CHAT_HISTORY_KEY = 'pb11_ai_chat_conversations_v1';
+function loadAIChatHistory() {
+  try {
+    const items = JSON.parse(localStorage.getItem(AI_CHAT_HISTORY_KEY) || '[]');
+    return Array.isArray(items) ? items.filter(x => x && typeof x.id === 'string' && Array.isArray(x.messages)).slice(0, 30) : [];
+  } catch (error) { return []; }
+}
+let aiChatHistory = loadAIChatHistory();
+let aiHistoryOpen = false;
+function persistAIChatHistory() {
+  try { localStorage.setItem(AI_CHAT_HISTORY_KEY, JSON.stringify(aiChatHistory.slice(0, 30))); }
+  catch (error) { showToast('Chat history could not be saved. Device storage may be full.', 'error'); }
+}
+function archiveCurrentAIChat() {
+  if (!aiChatMessages.length) return;
+  const first = aiChatMessages.find(x => x.role === 'user');
+  aiChatHistory.unshift({ id: 'chat-' + Date.now(), title: (first ? first.text : 'Study conversation').replace(/\s+/g, ' ').slice(0, 58), updatedAt: new Date().toISOString(), messages: aiChatMessages.slice(-80) });
+  aiChatHistory = aiChatHistory.slice(0, 30);
+  persistAIChatHistory();
+}
 
 // ============================================================================
 // 3. UTILITIES
@@ -4973,8 +4993,10 @@ function renderAIHelp() {
           <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-white" style="background:#166B59;"><i data-lucide="bot" class="w-6 h-6"></i></div>
           <div class="min-w-0"><h1 class="text-xl sm:text-2xl font-extrabold ink-primary">AI Study Helper</h1><p class="text-xs ink-muted">OpenRouter free model router • ${esc(contextLabel)}</p></div>
         </div>
+        <button id="aiHistoryBtn" class="shrink-0 rounded-xl border px-3 py-2 text-xs font-bold ink-secondary" style="border-color:var(--border-soft);"><i data-lucide="history" class="w-3.5 h-3.5 inline-block mr-1"></i>History</button>
         <button id="aiNewChatBtn" class="shrink-0 rounded-xl border px-3 py-2 text-xs font-bold ink-secondary" style="border-color:var(--border-soft);"><i data-lucide="plus" class="w-3.5 h-3.5 inline-block mr-1"></i>New chat</button>
       </div>
+      ${aiHistoryOpen ? '<div class="rounded-2xl border p-3 space-y-2" style="border-color:var(--border-soft);background:var(--bg-card);"><div class="text-sm font-extrabold ink-primary">Previous chats</div>' + (aiChatHistory.length ? aiChatHistory.map(c => '<div class="flex items-center gap-2 p-2 rounded-xl" style="background:var(--bg-card-subtle);"><button data-ai-open-chat="' + esc(c.id) + '" class="min-w-0 flex-1 text-left"><div class="text-xs font-bold ink-primary truncate">' + esc(c.title) + '</div><div class="text-[10px] ink-muted">' + esc(formatDateShort(c.updatedAt)) + ' • ' + c.messages.length + ' messages</div></button><button data-ai-delete-chat="' + esc(c.id) + '" class="p-2 text-rose-600" aria-label="Delete chat"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>').join('') : '<p class="text-xs ink-muted">No saved conversations yet.</p>') + '</div>' : ''}
       <div class="rounded-2xl border p-3 flex items-center justify-between gap-3" style="border-color:var(--border-soft);background:var(--bg-card);">
         <div class="min-w-0"><div class="text-xs font-bold ink-primary">${workerReady ? 'Backend address saved' : 'One-time connection setup needed'}</div><div class="text-[11px] ink-muted">${workerReady ? 'Ready to connect to your secure AI backend.' : 'Paste the Cloudflare Worker URL after deploying the backend.'}</div></div>
         <button id="aiWorkerConnectBtn" class="shrink-0 rounded-xl px-3 py-2 text-xs font-bold text-white" style="background:var(--accent-primary);">${workerReady ? 'Change' : 'Connect'}</button>
@@ -5502,12 +5524,23 @@ function attachViewListeners() {
       showToast('AI backend address saved on this device.', 'success');
       render();
     };
+    const historyBtn = document.getElementById('aiHistoryBtn');
+    if (historyBtn) historyBtn.onclick = () => { aiHistoryOpen = !aiHistoryOpen; render(); };
+    document.querySelectorAll('[data-ai-open-chat]').forEach(btn => {
+      btn.onclick = () => {
+        const chosen = aiChatHistory.find(c => c.id === btn.getAttribute('data-ai-open-chat'));
+        if (!chosen) return;
+        archiveCurrentAIChat();
+        aiChatMessages = chosen.messages.slice(-80);
+        aiChatHistory = aiChatHistory.filter(c => c.id !== chosen.id);
+        persistAIChatHistory(); persistAIChatMessages(); aiHistoryOpen = false; render();
+      };
+    });
+    document.querySelectorAll('[data-ai-delete-chat]').forEach(btn => {
+      btn.onclick = () => { aiChatHistory = aiChatHistory.filter(c => c.id !== btn.getAttribute('data-ai-delete-chat')); persistAIChatHistory(); render(); };
+    });
     const newChat = document.getElementById('aiNewChatBtn');
-    if (newChat) newChat.onclick = () => {
-      aiChatMessages = [];
-      persistAIChatMessages();
-      render();
-    };
+    if (newChat) newChat.onclick = () => { archiveCurrentAIChat(); aiChatMessages = []; persistAIChatMessages(); aiHistoryOpen = false; render(); };
     document.querySelectorAll('[data-ai-prompt]').forEach(btn => {
       btn.onclick = () => {
         const field = document.getElementById('aiChatInput');
