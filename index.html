@@ -341,26 +341,26 @@
     }
 
 
-    /* Vibrant launch identity: the splash, book mark and caption share the app's multicolour palette. */
+    /* Theme-aware launch identity: every part follows the active app theme. */
     #launchIntro {
       position: fixed; inset: 0; z-index: 1000;
       display: grid; place-items: center;
       background:
-        radial-gradient(ellipse at 12% 16%, rgba(240,120,134,.20), transparent 35%),
-        radial-gradient(ellipse at 88% 18%, rgba(40,121,199,.18), transparent 34%),
-        radial-gradient(ellipse at 80% 88%, rgba(179,79,209,.17), transparent 36%),
-        radial-gradient(ellipse at 12% 86%, rgba(229,163,59,.16), transparent 32%),
-        #F5F1FF;
+        radial-gradient(ellipse at 12% 16%, rgba(200,125,69,.12), transparent 35%),
+        radial-gradient(ellipse at 88% 18%, rgba(30,58,82,.10), transparent 34%),
+        radial-gradient(ellipse at 80% 88%, rgba(31,110,92,.09), transparent 36%),
+        #F7F4EE;
       opacity: 1; visibility: visible;
-      transition: opacity .42s ease, visibility .42s ease;
+      transition: opacity .42s ease, visibility .42s ease, background .3s ease;
     }
     #launchIntro.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
     #launchIntro .launch-mark {
       position: relative; width: min(66vw, 250px); aspect-ratio: 1;
       display: grid; place-items: center; border-radius: 34%;
-      background: linear-gradient(145deg, #4936A8 0%, #7650E8 38%, #B34FD1 72%, #F07886 100%);
-      box-shadow: 0 24px 62px rgba(118,80,232,.30), 0 8px 26px rgba(240,120,134,.16), inset 0 1px 0 rgba(255,255,255,.36);
+      background: linear-gradient(145deg, #1E3A52 0%, #1F6E5C 58%, #C87D45 100%);
+      box-shadow: 0 24px 62px rgba(31,110,92,.22), 0 8px 26px rgba(30,58,82,.14), inset 0 1px 0 rgba(255,255,255,.30);
       animation: launchPop .58s cubic-bezier(.2,.85,.25,1.25) both;
+      transition: background .3s ease, box-shadow .3s ease;
     }
     #launchIntro .launch-halo {
       position: absolute; inset: 13%; border-radius: 50%;
@@ -370,27 +370,77 @@
     }
     #launchIntro .launch-orbit {
       position: absolute; inset: 7%; border-radius: 50%;
-      border: 2px solid transparent; border-top-color: #FFD166;
-      border-right-color: #64D8E8; border-bottom-color: rgba(255,255,255,.55);
+      border: 2px solid transparent; border-top-color: #C87D45;
+      border-right-color: #1F6E5C; border-bottom-color: rgba(30,58,82,.42);
       animation: launchOrbit 1.5s linear infinite;
     }
     #launchIntro .launch-book {
       width: 54%; height: 54%; z-index: 1;
-      filter: drop-shadow(0 7px 8px rgba(44,24,90,.22));
+      filter: drop-shadow(0 7px 8px rgba(20,35,45,.22));
       animation: bookFloat 1.35s ease-in-out infinite;
     }
     #launchIntro .launch-star {
       position: absolute; width: 13%; top: 15%; right: 17%;
-      color: #FFD166; filter: drop-shadow(0 0 9px rgba(255,209,102,.72));
+      color: #C87D45; filter: drop-shadow(0 0 9px rgba(200,125,69,.58));
       animation: starTwinkle 1.2s ease-in-out infinite;
     }
     #launchIntro .launch-caption {
       position: absolute; top: calc(100% + 25px); left: 0; right: 0;
-      text-align: center; color: #6542C8;
+      text-align: center; color: #1F6E5C;
       font: 800 12px/1.4 'Plus Jakarta Sans', sans-serif;
       letter-spacing: .19em; text-transform: uppercase;
       text-shadow: 0 1px 0 rgba(255,255,255,.8);
       animation: captionIn .4s .08s ease both;
+    }
+
+    /* Dark launch palette */
+    [data-theme="dark"] #launchIntro {
+      background:
+        radial-gradient(ellipse at 12% 16%, rgba(61,165,138,.17), transparent 35%),
+        radial-gradient(ellipse at 88% 18%, rgba(141,178,209,.13), transparent 34%),
+        radial-gradient(ellipse at 80% 88%, rgba(224,154,99,.11), transparent 36%),
+        #10161C;
+    }
+    [data-theme="dark"] #launchIntro .launch-mark {
+      background: linear-gradient(145deg, #172B3B 0%, #237A68 58%, #B97849 100%);
+      box-shadow: 0 24px 62px rgba(0,0,0,.42), 0 8px 26px rgba(61,165,138,.16), inset 0 1px 0 rgba(255,255,255,.20);
+    }
+    [data-theme="dark"] #launchIntro .launch-orbit {
+      border-top-color: #E09A63;
+      border-right-color: #3DA58A;
+      border-bottom-color: rgba(255,255,255,.34);
+    }
+    [data-theme="dark"] #launchIntro .launch-star { color: #E09A63; filter: drop-shadow(0 0 9px rgba(224,154,99,.62)); }
+    [data-theme="dark"] #launchIntro .launch-caption {
+      color: #A7D8C9;
+      text-shadow: 0 1px 8px rgba(0,0,0,.55);
+    }
+
+    /* Vibrant launch palette */
+    [data-theme="vibrant"] #launchIntro {
+      background:
+        radial-gradient(ellipse at 12% 16%, rgba(240,120,134,.20), transparent 35%),
+        radial-gradient(ellipse at 88% 18%, rgba(40,121,199,.18), transparent 34%),
+        radial-gradient(ellipse at 80% 88%, rgba(179,79,209,.17), transparent 36%),
+        radial-gradient(ellipse at 12% 86%, rgba(229,163,59,.16), transparent 32%),
+        #F5F1FF;
+    }
+    [data-theme="vibrant"] #launchIntro .launch-mark {
+      background: linear-gradient(145deg, #4936A8 0%, #7650E8 38%, #B34FD1 72%, #F07886 100%);
+      box-shadow: 0 24px 62px rgba(118,80,232,.30), 0 8px 26px rgba(240,120,134,.16), inset 0 1px 0 rgba(255,255,255,.36);
+    }
+    [data-theme="vibrant"] #launchIntro .launch-orbit {
+      border-top-color: #FFD166;
+      border-right-color: #64D8E8;
+      border-bottom-color: rgba(255,255,255,.55);
+    }
+    [data-theme="vibrant"] #launchIntro .launch-star {
+      color: #FFD166;
+      filter: drop-shadow(0 0 9px rgba(255,209,102,.72));
+    }
+    [data-theme="vibrant"] #launchIntro .launch-caption {
+      color: #6542C8;
+      text-shadow: 0 1px 0 rgba(255,255,255,.8);
     }
     @keyframes launchPop { from { opacity:0; transform:scale(.78) rotate(-7deg); } to { opacity:1; transform:scale(1) rotate(0); } }
     @keyframes launchOrbit { to { transform:rotate(360deg); } }
@@ -2599,6 +2649,8 @@ function applyTheme() {
   const t = allowed.includes(store.theme) ? store.theme : 'light';
   store.theme = t;
   document.documentElement.setAttribute('data-theme', t);
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.setAttribute('content', t === 'dark' ? '#10161C' : t === 'vibrant' ? '#7650E8' : '#F7F4EE');
   document.querySelectorAll('.theme-icon-moon').forEach(el => el.classList.toggle('hidden', t !== 'light'));
   document.querySelectorAll('.theme-icon-sun').forEach(el => el.classList.toggle('hidden', t !== 'dark'));
   document.querySelectorAll('.theme-icon-vibrant').forEach(el => el.classList.toggle('hidden', t !== 'vibrant'));
