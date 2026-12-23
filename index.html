@@ -5410,7 +5410,7 @@ function attachViewListeners() {
 }
 
 document.getElementById('brandBtn').onclick = () => navigate('dashboard');
-document.getElementById('accountBtn').onclick = openAccountModal;
+document.getElementById('accountBtn').onclick = () => navigate('profile');
 document.getElementById('addQuestionBtn').onclick = () => openAddQuestionModal();
 document.querySelectorAll('header .nav-btn').forEach(btn => { btn.onclick = () => navigate(btn.getAttribute('data-nav')); });
 document.getElementById('modalRoot').addEventListener('click', (e) => { if (e.target.id === 'modalRoot') closeModal(); });
