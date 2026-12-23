@@ -287,6 +287,24 @@
       pointer-events: none;
     }
 
+    /* Dock gently shrinks away while the page is being scrolled down. */
+    .glass-dock-wrap {
+      transform-origin: bottom center;
+      transition: opacity .34s cubic-bezier(.22,1,.36,1),
+                  transform .42s cubic-bezier(.22,1,.36,1),
+                  filter .34s ease;
+      will-change: transform, opacity;
+    }
+    .glass-dock-wrap.dock-hidden {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0) scale(.72);
+      filter: blur(3px);
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .glass-dock-wrap { transition: none; }
+    }
+
     .glass-dock {
       pointer-events: auto;
       position: relative;
@@ -5259,6 +5277,28 @@ document.querySelectorAll('#floatingDock .dock-btn').forEach(btn => {
     navigate(target);
   };
 });
+// Auto-hide the floating dock on downward scrolling; restore it on upward scrolling.
+let dockLastScrollY = window.scrollY || 0;
+let dockScrollTicking = false;
+window.addEventListener('scroll', () => {
+  if (dockScrollTicking) return;
+  dockScrollTicking = true;
+  window.requestAnimationFrame(() => {
+    const currentY = window.scrollY || 0;
+    const delta = currentY - dockLastScrollY;
+    const dockWrap = document.getElementById('floatingDockWrap');
+    if (dockWrap && !dockWrap.classList.contains('hidden')) {
+      if (currentY < 24 || delta < -7) {
+        dockWrap.classList.remove('dock-hidden');
+      } else if (delta > 7 && currentY > 70) {
+        dockWrap.classList.add('dock-hidden');
+      }
+    }
+    dockLastScrollY = currentY;
+    dockScrollTicking = false;
+  });
+}, { passive: true });
+
 window.addEventListener('resize', () => {
   if (state.view !== 'auth' && state.view !== 'test') updateDockIndicator(getActiveDockKey());
 });
