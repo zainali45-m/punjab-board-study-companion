@@ -2533,8 +2533,28 @@ const state = {
 
 if (store.loggedOut) state.view = 'auth';
 
-// AI chat is kept in memory only; it is not uploaded to the student's profile.
-let aiChatMessages = [];
+// AI chat history is saved locally on this device only; it is not uploaded to the student's profile.
+const AI_CHAT_STORAGE_KEY = 'pb11_ai_chat_history_v1';
+function loadAIChatMessages() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(AI_CHAT_STORAGE_KEY) || '[]');
+    if (!Array.isArray(saved)) return [];
+    return saved.filter(item =>
+      item && (item.role === 'user' || item.role === 'assistant') &&
+      typeof item.text === 'string'
+    ).slice(-80);
+  } catch (error) {
+    return [];
+  }
+}
+function persistAIChatMessages() {
+  try {
+    localStorage.setItem(AI_CHAT_STORAGE_KEY, JSON.stringify(aiChatMessages.slice(-80)));
+  } catch (error) {
+    showToast('Chat could not be saved. Device storage may be full.', 'error');
+  }
+}
+let aiChatMessages = loadAIChatMessages();
 let aiChatBusy = false;
 
 // ============================================================================
@@ -5414,6 +5434,7 @@ function attachViewListeners() {
       const message = (input?.value || '').trim();
       if (!message || aiChatBusy) return;
       aiChatMessages.push({ role: 'user', text: message });
+      persistAIChatMessages();
       aiChatBusy = true;
       render();
       try {
@@ -5422,6 +5443,7 @@ function attachViewListeners() {
       } catch (error) {
         aiChatMessages.push({ role: 'assistant', text: error.message || 'I could not connect right now. Please try again.' });
       } finally {
+        persistAIChatMessages();
         aiChatBusy = false;
         render();
         const box = document.getElementById('aiChatMessages');
@@ -5445,6 +5467,7 @@ function attachViewListeners() {
     const newChat = document.getElementById('aiNewChatBtn');
     if (newChat) newChat.onclick = () => {
       aiChatMessages = [];
+      persistAIChatMessages();
       render();
     };
     document.querySelectorAll('[data-ai-prompt]').forEach(btn => {
