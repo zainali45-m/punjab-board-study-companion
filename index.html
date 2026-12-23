@@ -4174,6 +4174,14 @@ function renderProfileView() {
           <i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i>
         </button>
 
+        <button type="button" id="profileAdminSettingsBtn" class="w-full px-5 py-4 flex items-center justify-between text-left hover:opacity-85 transition" style="border-color: var(--border-soft);">
+          <div class="flex items-center gap-3">
+            <i data-lucide="shield-lock" class="w-4 h-4" style="color: var(--accent-primary);"></i>
+            <div><div class="text-sm font-semibold ink-primary">Admin &amp; Technical Settings</div><div class="text-xs ink-muted">Restricted administrator access</div></div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i>
+        </button>
+
         <button type="button" id="profileLogoutBtn" class="w-full px-5 py-4 flex items-center justify-between text-left text-rose-600 hover:opacity-85 transition" style="border-color: var(--border-soft);">
           <div class="flex items-center gap-3">
             <i data-lucide="log-out" class="w-4 h-4"></i>
@@ -4998,7 +5006,6 @@ function renderAIHelp() {
         </div>
         <button id="aiHistoryBtn" class="shrink-0 rounded-xl border px-3 py-2 text-xs font-bold ink-secondary" style="border-color:var(--border-soft);"><i data-lucide="history" class="w-3.5 h-3.5 inline-block mr-1"></i>History</button>
         <button id="aiNewChatBtn" class="shrink-0 rounded-xl border px-3 py-2 text-xs font-bold ink-secondary" style="border-color:var(--border-soft);"><i data-lucide="plus" class="w-3.5 h-3.5 inline-block mr-1"></i>New chat</button>
-        <button id="openAdminSettingsBtn" class="shrink-0 rounded-xl border px-3 py-2 text-xs font-bold ink-secondary" style="border-color:var(--border-soft);"><i data-lucide="shield-lock" class="w-3.5 h-3.5 inline-block mr-1"></i>Admin</button>
       </div>
       ${aiHistoryOpen ? '<div class="rounded-2xl border p-3 space-y-2" style="border-color:var(--border-soft);background:var(--bg-card);"><div class="text-sm font-extrabold ink-primary">Previous chats</div>' + (aiChatHistory.length ? aiChatHistory.map(c => '<div class="flex items-center gap-2 p-2 rounded-xl" style="background:var(--bg-card-subtle);"><button data-ai-open-chat="' + esc(c.id) + '" class="min-w-0 flex-1 text-left"><div class="text-xs font-bold ink-primary truncate">' + esc(c.title) + '</div><div class="text-[10px] ink-muted">' + esc(formatDateShort(c.updatedAt)) + ' • ' + c.messages.length + ' messages</div></button><button data-ai-delete-chat="' + esc(c.id) + '" class="p-2 text-rose-600" aria-label="Delete chat"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>').join('') : '<p class="text-xs ink-muted">No saved conversations yet.</p>') + '</div>' : ''}
       <div class="ai-chat-card rounded-3xl p-4 sm:p-5 flex flex-col gap-3">
@@ -5554,8 +5561,6 @@ function attachViewListeners() {
         if (box) box.scrollTop = box.scrollHeight;
       }
     };
-    const adminBtn = document.getElementById('openAdminSettingsBtn');
-    if (adminBtn) adminBtn.onclick = openAdminLogin;
     const historyBtn = document.getElementById('aiHistoryBtn');
     if (historyBtn) historyBtn.onclick = () => { aiHistoryOpen = !aiHistoryOpen; render(); };
     document.querySelectorAll('[data-ai-open-chat]').forEach(btn => {
@@ -5658,6 +5663,9 @@ function attachViewListeners() {
   };
 
   // Profile page listeners
+  const profileAdminBtn = document.getElementById('profileAdminSettingsBtn');
+  if (profileAdminBtn) profileAdminBtn.onclick = openAdminLogin;
+
   const pForm = document.getElementById('profileEditForm');
   if (pForm) pForm.onsubmit = (e) => {
     e.preventDefault();
