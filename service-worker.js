@@ -1,7 +1,8 @@
-const CACHE_NAME = "pb11-study-companion-v7";
+const CACHE_NAME = "pb11-study-companion-v8";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./library.js",
   "./manifest.json",
   "./icons/app-icon.svg"
 ];
