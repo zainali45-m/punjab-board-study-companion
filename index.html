@@ -5,6 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <style>
     html, body { touch-action: pan-x pan-y; }
+  
+    /* Gemini AI Study Helper */
+    .ai-brand, .ai-send-btn { background: linear-gradient(135deg, #1F6E5C 0%, #234A68 100%); }
+    .ai-chat-card { background: var(--bg-card); border: 1px solid var(--border-soft); box-shadow: var(--dock-shadow); min-height: min(68vh, 720px); }
+    .ai-chat-messages { min-height: 340px; max-height: min(58vh, 620px); overflow-y: auto; overscroll-behavior: contain; }
+    .ai-chat-composer { border-color: var(--border-soft); background: var(--bg-card); }
+    .ai-chat-input { background: var(--bg-card-subtle); color: var(--ink-primary); border: 1px solid var(--border-soft); max-height: 130px; }
+    .ai-chat-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px var(--accent-primary-soft); }
+    .ai-user-bubble { background: var(--accent-primary); color: #fff; border-bottom-right-radius: 6px; }
+    .ai-assistant-bubble { background: var(--bg-card-subtle); color: var(--ink-primary); border: 1px solid var(--border-soft); border-bottom-left-radius: 6px; }
+    .ai-assistant-label { color: var(--accent-primary); }
+    .ai-prompt-chip { padding: 9px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--ink-secondary); background: var(--bg-card-subtle); border: 1px solid var(--border-soft); transition: transform .2s ease, border-color .2s ease; }
+    .ai-prompt-chip:active { transform: scale(.96); }
+    .ai-send-btn:disabled { opacity: .5; }
+    .ai-typing-dots { display: inline-flex; gap: 3px; }
+    .ai-typing-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-muted); animation: aiDotPulse 1s infinite ease-in-out; }
+    .ai-typing-dots i:nth-child(2) { animation-delay: .15s; }
+    .ai-typing-dots i:nth-child(3) { animation-delay: .3s; }
+    @keyframes aiDotPulse { 0%, 60%, 100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+    @media (max-width: 480px) { .ai-chat-messages { min-height: 320px; max-height: 55vh; } }
+
   </style>
   <script>
     // Block multi-finger pinch gestures while keeping one-finger scrolling and taps available.
@@ -518,9 +539,9 @@
         <i data-lucide="bar-chart-2" class="dock-icon"></i>
         <span class="dock-label">Progress</span>
       </button>
-      <button type="button" data-dock="profile" class="dock-btn" aria-label="Profile">
-        <i data-lucide="user" class="dock-icon"></i>
-        <span class="dock-label">Profile</span>
+      <button type="button" data-dock="ai_help" class="dock-btn" aria-label="AI Help">
+        <i data-lucide="sparkles" class="dock-icon"></i>
+        <span class="dock-label">AI Help</span>
       </button>
     </nav>
   </div>
@@ -2183,6 +2204,13 @@ const state = {
 
 if (store.loggedOut) state.view = 'auth';
 
+// AI chat is kept in memory only; it is not uploaded to the student's profile.
+let aiChatMessages = [];
+let aiChatBusy = false;
+let aiGeminiChat = null;
+let aiGeminiModelPromise = null;
+const AI_RECAPTCHA_ENTERPRISE_SITE_KEY = ''; // Add the public site key after enabling Web App Check in Firebase.
+
 // ============================================================================
 // 3. UTILITIES
 // ============================================================================
@@ -2565,7 +2593,8 @@ function getActiveDockKey() {
   if (state.view === 'subjects' || state.view === 'subject') return 'subjects';
   if (state.view === 'practice_hub' || state.view === 'practice' || state.view === 'randomizer' || state.view === 'test' || state.view === 'results') return 'practice_hub';
   if (state.view === 'progress' || state.view === 'leaderboard' || state.view === 'history') return 'progress';
-  if (state.view === 'profile' || state.view === 'bookmarks') return 'profile';
+  if (state.view === 'ai_help') return 'ai_help';
+  if (state.view === 'profile' || state.view === 'bookmarks') return 'dashboard';
   return 'dashboard';
 }
 
@@ -2641,6 +2670,7 @@ function render() {
   else if (state.view === 'search') root.innerHTML = renderSearch();
   else if (state.view === 'history') root.innerHTML = renderHistory();
   else if (state.view === 'bookmarks') root.innerHTML = renderBookmarks();
+  else if (state.view === 'ai_help') root.innerHTML = renderAIHelp();
   attachViewListeners();
   refreshIcons();
   if (state.view === 'progress') initDashboardChart();
@@ -4479,6 +4509,64 @@ function renderHistory() {
   `;
 }
 
+
+function renderAIHelp() {
+  const messages = aiChatMessages.map((m, i) => `
+    <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'} ai-message" data-ai-message="${i}">
+      <div class="max-w-[88%] sm:max-w-[80%] rounded-2xl px-4 py-3 ${m.role === 'user' ? 'ai-user-bubble' : 'ai-assistant-bubble'}">
+        ${m.role === 'assistant' ? '<div class="flex items-center gap-2 text-[10px] font-bold mb-1.5 ai-assistant-label"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> GEMINI</div>' : ''}
+        <div class="text-sm leading-6 whitespace-pre-wrap break-words">${esc(m.text)}</div>
+      </div>
+    </div>
+  `).join('');
+  const subject = (getSubjectsForUser(getActiveUser()) || []).find(x => x.id === state.selectedSubjectId);
+  const contextLabel = subject ? subject.name + ' context' : 'Class 11 study context';
+  return `
+    <section class="fade-in max-w-3xl mx-auto flex flex-col gap-4 ai-chat-shell">
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-white shadow-sm ai-brand"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+            <div class="min-w-0">
+              <h1 class="text-xl sm:text-2xl font-extrabold ink-primary">AI Study Helper</h1>
+              <p class="text-xs ink-muted">Powered by Google Gemini • ${esc(contextLabel)}</p>
+            </div>
+          </div>
+        </div>
+        <button id="aiNewChatBtn" type="button" class="shrink-0 px-3 py-2 rounded-xl cozy-subtle ink-secondary text-xs font-bold flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i><span class="hidden sm:inline">New chat</span></button>
+      </div>
+      <div class="ai-chat-card rounded-3xl overflow-hidden flex flex-col">
+        <div id="aiChatMessages" class="ai-chat-messages p-3 sm:p-5 space-y-4" aria-live="polite">
+          ${messages || `
+            <div class="text-center py-7 sm:py-10 px-3">
+              <div class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center ai-brand text-white mb-4"><i data-lucide="bot" class="w-7 h-7"></i></div>
+              <h2 class="text-lg font-extrabold ink-primary">What are we learning today?</h2>
+              <p class="text-sm ink-secondary mt-1 max-w-sm mx-auto">Ask anything about your Class 11 subjects. I can explain concepts, solve questions and help you revise.</p>
+              <div class="flex flex-wrap justify-center gap-2 mt-5">
+                <button type="button" data-ai-prompt="Explain a difficult topic in simple words." class="ai-prompt-chip">Explain a topic</button>
+                <button type="button" data-ai-prompt="Help me solve a question step by step." class="ai-prompt-chip">Solve a question</button>
+                <button type="button" data-ai-prompt="Give me 5 practice MCQs from my current subject, with answers hidden until I try." class="ai-prompt-chip">Practice MCQs</button>
+                <button type="button" data-ai-prompt="Explain this concept in simple Urdu." class="ai-prompt-chip">Explain in Urdu</button>
+              </div>
+            </div>
+          `}
+          ${aiChatBusy ? '<div class="flex justify-start"><div class="ai-assistant-bubble rounded-2xl px-4 py-3 text-xs ink-secondary flex items-center gap-2"><span class="ai-typing-dots"><i></i><i></i><i></i></span> Gemini is thinking…</div></div>' : ''}
+        </div>
+        <div class="border-t p-3 sm:p-4 ai-chat-composer">
+          <form id="aiChatForm" class="flex items-end gap-2">
+            <textarea id="aiChatInput" rows="1" maxlength="4000" class="ai-chat-input flex-1 min-w-0 rounded-2xl px-4 py-3 text-sm outline-none resize-none" placeholder="Message Gemini…" aria-label="Message Gemini" ${aiChatBusy ? 'disabled' : ''}></textarea>
+            <button id="aiSendBtn" type="submit" class="w-11 h-11 rounded-2xl text-white flex items-center justify-center shrink-0 ai-send-btn" aria-label="Send message" ${aiChatBusy ? 'disabled' : ''}><i data-lucide="send" class="w-4 h-4"></i></button>
+          </form>
+          <div class="flex items-center justify-between gap-2 mt-2 px-1">
+            <span class="text-[10px] ink-muted">AI can make mistakes. Check important answers against your textbook.</span>
+            <span class="text-[10px] ink-muted shrink-0">Chats stay on this device only until you leave/reload.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 function renderBookmarks() {
   const u = getActiveUser();
   const saved = u.bookmarks.map(id => QUESTION_MAP[id]).filter(Boolean).filter(q => state.bookmarkSubjectFilter === 'all' || q.subjectId === state.bookmarkSubjectFilter);
@@ -4852,6 +4940,42 @@ function openAddQuestionModal(defaultSubjId = null) {
   };
 }
 
+
+async function sendGeminiStudyMessage(message) {
+  if (!AI_RECAPTCHA_ENTERPRISE_SITE_KEY) {
+    throw new Error('Gemini is almost ready. First enable Firebase AI Logic and Web App Check in your Firebase project. Then add its reCAPTCHA Enterprise site key to the app configuration.');
+  }
+  if (!aiGeminiModelPromise) {
+    aiGeminiModelPromise = (async () => {
+      const version = '12.6.0';
+      const [appSdk, appCheckSdk, aiSdk] = await Promise.all([
+        import(`https://www.gstatic.com/firebasejs/${version}/firebase-app.js`),
+        import(`https://www.gstatic.com/firebasejs/${version}/firebase-app-check.js`),
+        import(`https://www.gstatic.com/firebasejs/${version}/firebase-ai.js`)
+      ]);
+      const cfg = getActiveFirebaseConfig();
+      if (!cfg || !cfg.projectId || !cfg.apiKey) throw new Error('Firebase is not configured for this app yet.');
+      const appName = 'pb11GeminiAI_' + cfg.projectId;
+      const app = appSdk.getApps().find(item => item.name === appName) || appSdk.initializeApp(cfg, appName);
+      appCheckSdk.initializeAppCheck(app, {
+        provider: new appCheckSdk.ReCaptchaEnterpriseProvider(AI_RECAPTCHA_ENTERPRISE_SITE_KEY),
+        isTokenAutoRefreshEnabled: true
+      });
+      const ai = aiSdk.getAI(app, { backend: new aiSdk.GoogleAIBackend() });
+      const model = aiSdk.getGenerativeModel(ai, {
+        model: 'gemini-4-hydrogen',
+        systemInstruction: `You are the friendly, accurate AI Study Helper inside Punjab Board Study Companion for Class 11 students in Pakistan. Teach at FSc/Punjab Board level. Explain step by step in clear, simple English or Urdu script when requested. Prefer textbook-aligned definitions, formulas, units and examples. For MCQs, explain why the correct option is correct and why other options are wrong when useful. Do not invent textbook quotations, syllabus claims, or citations. If uncertain, say so and suggest checking the textbook or teacher. Keep content age-appropriate, respectful and focused on learning. Never ask for passwords, private information, or personal contact details. Do not claim to be a human teacher.`,
+        generationConfig: { temperature: 0.55, maxOutputTokens: 1200 }
+      });
+      return model.startChat({ history: [] });
+    })();
+  }
+  if (!aiGeminiChat) aiGeminiChat = await aiGeminiModelPromise;
+  const result = await aiGeminiChat.sendMessage(message);
+  const responseText = result.response.text();
+  return responseText || 'I did not receive a text response. Please try again.';
+}
+
 // ============================================================================
 // 7. EVENT LISTENERS
 // ============================================================================
@@ -4923,6 +5047,47 @@ function attachViewListeners() {
       saveStore();
       doNavigate('dashboard');
     };
+    return;
+  }
+
+
+  if (state.view === 'ai_help') {
+    const form = document.getElementById('aiChatForm');
+    const input = document.getElementById('aiChatInput');
+    const messagesEl = document.getElementById('aiChatMessages');
+    if (messagesEl) messagesEl.scrollTop = messagesEl.scrollHeight;
+    if (form) form.onsubmit = async (e) => {
+      e.preventDefault();
+      const message = (input?.value || '').trim();
+      if (!message || aiChatBusy) return;
+      aiChatMessages.push({ role: 'user', text: message });
+      aiChatBusy = true;
+      render();
+      try {
+        const reply = await sendGeminiStudyMessage(message);
+        aiChatMessages.push({ role: 'assistant', text: reply });
+      } catch (error) {
+        aiChatMessages.push({ role: 'assistant', text: error.message || 'I could not connect right now. Please try again.' });
+      } finally {
+        aiChatBusy = false;
+        render();
+        const box = document.getElementById('aiChatMessages');
+        if (box) box.scrollTop = box.scrollHeight;
+      }
+    };
+    const newChat = document.getElementById('aiNewChatBtn');
+    if (newChat) newChat.onclick = () => {
+      aiChatMessages = [];
+      aiGeminiChat = null;
+      aiGeminiModelPromise = null;
+      render();
+    };
+    document.querySelectorAll('[data-ai-prompt]').forEach(btn => {
+      btn.onclick = () => {
+        const field = document.getElementById('aiChatInput');
+        if (field) { field.value = btn.getAttribute('data-ai-prompt') || ''; field.focus(); }
+      };
+    });
     return;
   }
 
