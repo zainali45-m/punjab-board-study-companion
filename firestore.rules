@@ -29,7 +29,7 @@ service cloud.firestore {
     // after the first Google sign-in. Never use a password or email address here.
     function isLibraryAdmin() {
       return request.auth != null
-        && request.auth.uid == 'cniKz62yWkflPYj1wLI5beSfZ6q2';
+        && request.auth.uid == 'z0QOEQblJjdHP1EevkwIOKzaSqq2';
     }
 
     match /library_resources/{resourceId} {
