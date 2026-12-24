@@ -4183,6 +4183,14 @@ function renderProfileView() {
           <i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i>
         </button>
 
+        <button type="button" id="profileLibraryAdminBtn" class="w-full px-5 py-4 flex items-center justify-between text-left hover:opacity-85 transition" style="border-color: var(--border-soft);">
+          <div class="flex items-center gap-3">
+            <i data-lucide="library" class="w-4 h-4" style="color: var(--accent-primary);"></i>
+            <div><div class="text-sm font-semibold ink-primary">Digital Library Management</div><div class="text-xs ink-muted">Google-authenticated resource management</div></div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i>
+        </button>
+
         <button type="button" id="profileLogoutBtn" class="w-full px-5 py-4 flex items-center justify-between text-left text-rose-600 hover:opacity-85 transition" style="border-color: var(--border-soft);">
           <div class="flex items-center gap-3">
             <i data-lucide="log-out" class="w-4 h-4"></i>
@@ -5667,6 +5675,8 @@ function attachViewListeners() {
   // Profile page listeners
   const profileAdminBtn = document.getElementById('profileAdminSettingsBtn');
   if (profileAdminBtn) profileAdminBtn.onclick = openAdminLogin;
+  const profileLibraryAdminBtn = document.getElementById('profileLibraryAdminBtn');
+  if (profileLibraryAdminBtn) profileLibraryAdminBtn.onclick = openLibraryAdmin;
 
   const pForm = document.getElementById('profileEditForm');
   if (pForm) pForm.onsubmit = (e) => {
