@@ -2,8 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /pb11_leaderboard/{userUid} {
-      // Leaderboard profiles are public in this app. Only the signed-in owner
-      // may create, update, or delete the document stored under their Auth UID.
+      // Existing leaderboard access: public reads, owner-only writes.
       allow read: if true;
       allow create, update: if request.auth != null
         && request.auth.uid == userUid
@@ -24,6 +23,46 @@ service cloud.firestore {
           || (request.resource.data.avatarEmoji is string
             && request.resource.data.avatarEmoji.size() <= 16));
       allow delete: if request.auth != null && request.auth.uid == userUid;
+    }
+
+    // Replace the placeholder with the administrator's Google Authentication UID
+    // after the first Google sign-in. Never use a password or email address here.
+    function isLibraryAdmin() {
+      return request.auth != null
+        && request.auth.uid == 'REPLACE_WITH_ADMIN_GOOGLE_UID';
+    }
+
+    match /library_resources/{resourceId} {
+      // Students use the app's existing anonymous Firebase Auth session.
+      // Firestore Rules also require list queries to filter status == 'published'.
+      allow get, list: if isLibraryAdmin()
+        || (request.auth != null && resource.data.status == 'published');
+
+      allow create: if isLibraryAdmin()
+        && request.resource.data.uploadedBy == request.auth.uid
+        && request.resource.data.status in ['draft', 'published']
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.subject is string
+        && request.resource.data.category in ['textbook', 'notes', 'solved', 'past_papers', 'other']
+        && request.resource.data.type in ['pdf', 'lecture']
+        && request.resource.data.url is string
+        && request.resource.data.url.matches('https://.*');
+
+      allow update: if isLibraryAdmin()
+        && request.resource.data.uploadedBy == request.auth.uid
+        && request.resource.data.status in ['draft', 'published']
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.subject is string
+        && request.resource.data.category in ['textbook', 'notes', 'solved', 'past_papers', 'other']
+        && request.resource.data.type in ['pdf', 'lecture']
+        && request.resource.data.url is string
+        && request.resource.data.url.matches('https://.*');
+
+      allow delete: if isLibraryAdmin();
     }
   }
 }
