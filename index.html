@@ -852,6 +852,7 @@
         </button>
         <button data-nav="library" title="Digital Library" aria-label="Digital Library" class="w-9 h-9 rounded-full flex items-center justify-center ink-secondary hover:opacity-80 transition cozy-subtle"><i data-lucide="library" class="w-4 h-4"></i></button>
         <button data-nav="video_lectures" title="Video Lectures" aria-label="Video Lectures" class="w-9 h-9 rounded-full flex items-center justify-center ink-secondary hover:opacity-80 transition cozy-subtle"><i data-lucide="play-square" class="w-4 h-4"></i></button>
+        <button data-nav="help" title="Help & Tutorial" aria-label="Help and Tutorial" class="w-9 h-9 rounded-full flex items-center justify-center ink-secondary hover:opacity-80 transition cozy-subtle"><i data-lucide="circle-help" class="w-4 h-4"></i></button>
         <button data-toggle-theme title="Toggle light/dark mode" class="w-9 h-9 rounded-full flex items-center justify-center ink-secondary hover:opacity-80 transition cozy-subtle">
           <i data-lucide="moon" class="w-4 h-4 theme-icon-moon"></i>
           <i data-lucide="sun" class="w-4 h-4 theme-icon-sun hidden"></i>
@@ -3024,7 +3025,7 @@ function getActiveDockKey() {
   if (state.view === 'practice_hub' || state.view === 'practice' || state.view === 'randomizer' || state.view === 'test' || state.view === 'results' || state.view === 'review') return 'practice_hub';
   if (state.view === 'progress' || state.view === 'leaderboard' || state.view === 'history') return 'progress';
   if (state.view === 'ai_help') return 'ai_help';
-  if (state.view === 'profile' || state.view === 'bookmarks') return 'dashboard';
+  if (state.view === 'profile' || state.view === 'bookmarks' || state.view === 'help') return 'dashboard';
   return 'dashboard';
 }
 
@@ -3112,6 +3113,7 @@ function render() {
   else if (state.view === 'progress') root.innerHTML = renderProgressView();
   else if (state.view === 'leaderboard') root.innerHTML = renderLeaderboardView();
   else if (state.view === 'profile') root.innerHTML = renderProfileView();
+  else if (state.view === 'help') root.innerHTML = renderHelpGuide();
   else if (state.view === 'search') root.innerHTML = renderSearch();
   else if (state.view === 'history') root.innerHTML = renderHistory();
   else if (state.view === 'bookmarks') root.innerHTML = renderBookmarks();
@@ -4037,6 +4039,73 @@ function openPublicProfileModal(userId) {
   `);
   const cb = document.getElementById('modalCloseBtn');
   if (cb) cb.onclick = closeModal;
+}
+
+
+const HELP_GUIDE_SECTIONS = [
+  {title:'Getting around',icon:'compass',items:[
+    ['Home','Return to the main dashboard and see your study overview.'],
+    ['Subjects','Choose your academic stream, subject and chapter.'],
+    ['Practice','Open practice modes, question sets and the random test generator.'],
+    ['Progress','Review chapter completion, performance and study history.'],
+    ['AI Help','Ask academic questions. Availability depends on the free AI service and its limits.'],
+    ['Search','Find subjects, chapters and questions by keyword.'],
+    ['Digital Library','Open available textbook PDFs in Google Drive or a compatible PDF app.'],
+    ['Video Lectures','Browse supported subjects, chapters, topics and available video resources.']
+  ]},
+  {title:'Study and revision',icon:'graduation-cap',items:[
+    ['MCQs and fill-in-the-blanks','Choose an answer or enter a response, then review the feedback and explanation when provided.'],
+    ['Custom and random tests','Choose test settings, attempt questions and submit to view your result. Leaving an active test may discard its progress.'],
+    ['Bookmarks','Save questions you want to revisit. Open Bookmarks to practise or review them later.'],
+    ['Mistake revision','Review questions you previously answered incorrectly and those scheduled for revision.'],
+    ['Study Toolkit — Planner','Add study targets with dates, mark them complete or delete them.'],
+    ['Study Toolkit — Notes','Write and manage personal study notes on this device.'],
+    ['Study Toolkit — Flashcards','Review saved question cards, reveal answers and set a suggested review time.'],
+    ['Study Toolkit — Favourites','Save useful PDF, video and website links for quick access.'],
+    ['Formula Sheet','Search the starter collection of Physics, Chemistry and Mathematics formulas.'],
+    ['Backup and restore','Export toolkit information to a JSON backup and import a backup when needed. Keep backups somewhere safe.']
+  ]},
+  {title:'Profile and settings',icon:'settings',items:[
+    ['Profile','View and edit your student profile and choose an avatar.'],
+    ['Appearance','Use the theme button in the header to cycle through available themes.'],
+    ['Cloud Sync','If configured, Firebase syncs selected profile and study statistics. It is separate from a complete local backup.'],
+    ['Leaderboard','View shared study rankings and statistics. Review privacy before sharing profile details.'],
+    ['Notifications','Open the notification control when available to review app reminders and updates.'],
+    ['Add Question','Use the Add Q control where available to create a custom practice question.'],
+    ['Admin Settings','Restricted technical settings for the administrator. Students do not need to change these.']
+  ]},
+  {title:'Important tips',icon:'shield-check',items:[
+    ['Save your work','Toolkit notes, planner items and favourites are stored locally on this browser/device. Export backups regularly.'],
+    ['Internet connection','Firebase, AI, Google Drive and YouTube features require internet access. Offline availability is limited.'],
+    ['Free AI access','AI availability is subject to free-model quotas. If free access is unavailable, try again later; do not purchase credits to use this app.'],
+    ['PDF access','If a PDF does not open, check its sharing permission or open it using Google Drive or a PDF reader.'],
+    ['Privacy','Avoid entering passwords, private information or sensitive personal details into AI chat or public profile fields.']
+  ]}
+];
+let helpGuideStep = 0;
+function renderHelpGuide() {
+  const tour = [
+    ['Welcome to Study Companion','This guide explains the main areas of the app. Use Next to move through the tour, or browse the complete guide below.','graduation-cap'],
+    ['Dashboard and navigation','Home shows your overview. The bottom navigation opens Subjects, Practice, Progress and AI Help. The header contains Search, Digital Library, Video Lectures, appearance and Profile.','layout-dashboard'],
+    ['Subjects and learning','Choose a subject, open a chapter and work through its questions. Use Video Lectures for available chapter and topic resources.','book-open'],
+    ['Practice and tests','Practise questions, use custom or random tests, submit your attempt and inspect your results.','clipboard-check'],
+    ['Progress and revision','Use Progress to monitor performance. Bookmarks and Review help you revisit saved questions and mistakes.','chart-no-axes-column-increasing'],
+    ['Library and videos','Digital Library opens textbook PDFs externally. Video Lectures organises available video resources by subject and chapter.','library'],
+    ['AI Help and Study Toolkit','AI Help depends on free service availability. Study Toolkit includes planner, notes, flashcards, favourites, formulas and backup tools.','brain'],
+    ['Profile, settings and safety','Manage your profile and appearance. Keep local backups, protect personal information and remember that some features need internet access.','shield-check']
+  ];
+  const current = tour[helpGuideStep] || tour[0];
+  const q = (document.getElementById('helpGuideSearch')?.value || '').trim().toLowerCase();
+  const groups = HELP_GUIDE_SECTIONS.map(group => {
+    const items = group.items.filter(item => !q || (item[0]+' '+item[1]).toLowerCase().includes(q));
+    if (!items.length) return '';
+    return '<section class="cozy-card rounded-2xl p-4 space-y-3"><div class="flex items-center gap-2"><i data-lucide="'+group.icon+'" class="w-5 h-5" style="color:var(--accent-primary)"></i><h2 class="font-extrabold ink-primary">'+esc(group.title)+'</h2></div><div class="divide-y" style="border-color:var(--border-soft)">'+items.map(item=>'<article class="py-3 first:pt-0 last:pb-0"><h3 class="text-sm font-bold ink-primary">'+esc(item[0])+'</h3><p class="text-xs ink-secondary leading-relaxed mt-1">'+esc(item[1])+'</p></article>').join('')+'</div></section>';
+  }).join('');
+  return '<section class="fade-in max-w-3xl mx-auto space-y-5">'+
+    '<header><div class="flex items-center gap-2"><i data-lucide="circle-help" class="w-7 h-7" style="color:var(--accent-primary)"></i><h1 class="text-2xl font-extrabold ink-primary">Help &amp; Tutorial</h1></div><p class="text-sm ink-secondary mt-1">A practical guide to the app, its icons and its study tools.</p></header>'+
+    '<section class="rounded-3xl p-5 sm:p-6 space-y-4" style="background:var(--bg-card);border:1px solid var(--border-soft)"><div class="flex items-center justify-between gap-2"><span class="text-xs font-bold ink-muted uppercase tracking-wide">Guided tour</span><span class="text-xs ink-muted">'+(helpGuideStep+1)+' / '+tour.length+'</span></div><div class="h-1.5 rounded-full overflow-hidden" style="background:var(--bg-card-subtle)"><div class="h-full rounded-full" style="width:'+(((helpGuideStep+1)/tour.length)*100)+'%;background:var(--accent-primary)"></div></div><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:var(--accent-primary-soft);color:var(--accent-primary)"><i data-lucide="'+current[2]+'" class="w-6 h-6"></i></div><div><h2 class="text-lg font-extrabold ink-primary">'+current[0]+'</h2><p class="text-xs ink-muted">Step '+(helpGuideStep+1)+' of '+tour.length+'</p></div></div><p class="text-sm ink-secondary leading-relaxed">'+current[1]+'</p><div class="flex flex-wrap justify-between gap-2"><button type="button" id="helpTourRestart" class="px-3 py-2 rounded-xl border text-xs font-bold ink-secondary" style="border-color:var(--border-soft)">Start over</button><div class="flex gap-2"><button type="button" id="helpTourPrev" '+(helpGuideStep===0?'disabled':'')+' class="px-3 py-2 rounded-xl border text-xs font-bold ink-secondary disabled:opacity-40" style="border-color:var(--border-soft)">Previous</button><button type="button" id="helpTourNext" class="px-4 py-2 rounded-xl text-xs font-bold text-white" style="background:var(--accent-primary)">'+(helpGuideStep===tour.length-1?'Finish tour':'Next')+'</button></div></div></section>'+
+    '<section class="space-y-3"><div><h2 class="text-lg font-extrabold ink-primary">Complete user guide</h2><p class="text-xs ink-muted">Search for any feature, icon or task.</p></div><input id="helpGuideSearch" type="search" value="'+esc(q)+'" placeholder="Search: bookmarks, tests, PDF, theme..." class="w-full rounded-xl border px-3 py-3 text-sm ink-primary" style="background:var(--bg-card);border-color:var(--border-soft)"/><div class="space-y-3">'+(groups||'<p class="text-sm ink-muted text-center py-6">No matching help topics. Try another search.</p>')+'</div></section>'+
+    '<button type="button" data-nav="dashboard" class="w-full rounded-xl px-4 py-3 text-sm font-bold cozy-subtle ink-primary">← Back to Home</button></section>';
 }
 
 function renderProfileView() {
@@ -6406,6 +6475,25 @@ function attachViewListeners() {
       };
     });
     return;
+  }
+
+  if (state.view === 'help') {
+    const search = document.getElementById('helpGuideSearch');
+    if (search) search.addEventListener('input', () => {
+      const pos = search.selectionStart;
+      const next = renderHelpGuide();
+      document.getElementById('appRoot').innerHTML = next;
+      const replacement = document.getElementById('helpGuideSearch');
+      if (replacement) { replacement.focus(); replacement.setSelectionRange(pos, pos); }
+      refreshIcons();
+      attachViewListeners();
+    });
+    const prev = document.getElementById('helpTourPrev');
+    if (prev) prev.onclick = () => { helpGuideStep = Math.max(0, helpGuideStep - 1); render(); };
+    const next = document.getElementById('helpTourNext');
+    if (next) next.onclick = () => { helpGuideStep = Math.min(7, helpGuideStep + 1); render(); };
+    const restart = document.getElementById('helpTourRestart');
+    if (restart) restart.onclick = () => { helpGuideStep = 0; render(); };
   }
 
   document.querySelectorAll('[data-nav]').forEach(el => {
