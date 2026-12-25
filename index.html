@@ -5769,7 +5769,7 @@ function attachViewListeners() {
   document.querySelectorAll('[data-nav]').forEach(el => {
     el.onclick = () => {
       const destination = el.getAttribute('data-nav');
-      if (destination === 'video_lectures') state.videoSubjectId = el.getAttribute('data-video-open') || '';
+      if (destination === 'video_lectures') { state.videoSubjectId = el.getAttribute('data-video-open') || ''; state.videoChapterKey = ''; state.videoTopicKey = ''; state.videoLevel = state.videoSubjectId ? 'chapters' : 'subjects'; }
       navigate(destination);
     };
   });
