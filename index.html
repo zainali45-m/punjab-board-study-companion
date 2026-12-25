@@ -816,6 +816,14 @@
   <link rel="manifest" href="/punjab-board-study-companion/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg" />
   <link rel="apple-touch-icon" href="./icons/app-icon.svg" />
+
+<style id="first-login-tour-styles">
+  .app-tour-backdrop{position:fixed;inset:0;z-index:80;background:rgba(9,15,25,.62);backdrop-filter:blur(2px)}
+  .app-tour-highlight{position:relative!important;z-index:81!important;outline:4px solid #FBBF24!important;outline-offset:4px!important;box-shadow:0 0 0 9999px rgba(9,15,25,.62)!important;border-radius:14px!important}
+  .app-tour-card{position:fixed;z-index:82;left:12px;right:12px;bottom:max(16px,env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:var(--bg-card,#fff);color:var(--ink-primary,#17212b);border:1px solid var(--border-soft,#ddd);border-radius:22px;padding:17px;box-shadow:0 18px 55px rgba(0,0,0,.3)}
+  .app-tour-card button{border-radius:11px;padding:10px 13px;font-size:12px;font-weight:800}
+  @media(min-width:700px){.app-tour-card{bottom:24px}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col canvas-bg">
   <div id="launchIntro" aria-label="Opening Punjab Board Study Companion" role="status">
@@ -3154,6 +3162,7 @@ function render() {
   attachViewListeners();
   root.dataset.renderedView = state.view;
   refreshIcons();
+  renderAppTourOverlay();
   if (state.view === 'progress') initDashboardChart();
   if (state.view !== 'auth' && state.view !== 'test') {
     setTimeout(() => updateDockIndicator(getActiveDockKey()), 30);
@@ -4111,6 +4120,71 @@ const HELP_GUIDE_SECTIONS = [
     ['Privacy','Avoid entering passwords, private information or sensitive personal details into AI chat or public profile fields.']
   ]}
 ];
+
+let appTourActive = false;
+let appTourIndex = 0;
+const APP_FIRST_LOGIN_TOUR = [
+  {title:'Welcome to your Study Companion',note:'This is your dashboard. It brings together your study overview, subject shortcuts, activity and useful tools.',view:'dashboard',target:'#appRoot'},
+  {title:'Subjects and chapters',note:'Open Subjects to choose your stream, subject and chapter. Start learning from the chapter-wise questions and resources.',view:'subjects',target:'#floatingDock [data-dock="subjects"]'},
+  {title:'Practice and tests',note:'Practice questions, use the practice hub, create custom or random tests, and check explanations and results.',view:'practice_hub',target:'#floatingDock [data-dock="practice_hub"]'},
+  {title:'Progress and revision',note:'Track your performance, study activity and chapter progress. Use review tools and bookmarks to revisit mistakes.',view:'progress',target:'#floatingDock [data-dock="progress"]'},
+  {title:'Search',note:'Search across available subjects, chapters and questions using the magnifying-glass button in the header.',view:'search',target:'header [data-nav="search"]'},
+  {title:'Digital Library',note:'Open the textbook PDF catalogue here. PDFs open in Google Drive or a compatible PDF reader; availability depends on the file link and sharing permissions.',view:'library',target:'header [data-nav="library"]'},
+  {title:'Video Lectures',note:'Browse supported subjects, chapters and topics to find syllabus lectures, concept lessons and other available video resources.',view:'video_lectures',target:'header [data-nav="video_lectures"]'},
+  {title:'AI Help',note:'Ask study-related questions here. AI availability depends on the free service quota and internet connection; this app does not promise unlimited AI access.',view:'ai_help',target:'#floatingDock [data-dock="ai_help"]'},
+  {title:'Study Toolkit',note:'Use the planner, personal notes, flashcards, favourites, formula sheet and backup/restore tools. Toolkit data is stored on this device, so export backups regularly.',view:'study_tools',target:'#appRoot'},
+  {title:'Profile and settings',note:'Manage your student profile, avatar, board and stream. You can also change appearance and find account-related settings here.',view:'profile',target:'header [data-nav="profile"], #accountBtn'},
+  {title:'Help whenever you need it',note:'You can reopen this guide from the Help icon at any time. You can now explore the app independently. Bismillah — happy learning!',view:'help',target:'header [data-nav="help"]'}
+];
+function clearAppTourHighlight(){
+  document.querySelectorAll('.app-tour-highlight').forEach(el=>el.classList.remove('app-tour-highlight'));
+}
+function finishAppTour(){
+  appTourActive=false;
+  clearAppTourHighlight();
+  const u=getActiveUser();
+  if(u){u.onboardingComplete=true;saveStore();}
+  const overlay=document.getElementById('appTourOverlay');
+  if(overlay)overlay.remove();
+  doNavigate('dashboard');
+}
+function renderAppTourOverlay(){
+  const old=document.getElementById('appTourOverlay');
+  if(!appTourActive){if(old)old.remove();clearAppTourHighlight();return;}
+  if(old)old.remove();
+  clearAppTourHighlight();
+  const step=APP_FIRST_LOGIN_TOUR[appTourIndex];
+  if(!step)return;
+  let target=null;
+  for(const selector of step.target.split(',')){
+    target=document.querySelector(selector.trim());
+    if(target)break;
+  }
+  if(!target)target=document.getElementById('appRoot');
+  if(target){
+    target.classList.add('app-tour-highlight');
+    if(appTourIndex>0 && target!==document.getElementById('appRoot')) target.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});
+  }
+  const overlay=document.createElement('div');
+  overlay.id='appTourOverlay';
+  overlay.innerHTML='<div class="app-tour-backdrop"></div><section class="app-tour-card" role="dialog" aria-modal="true" aria-label="First login app tour"><div class="flex items-center justify-between gap-3"><span class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--accent-primary)">FIRST-TIME TOUR</span><span class="text-xs font-bold" style="color:var(--ink-muted)">'+(appTourIndex+1)+' / '+APP_FIRST_LOGIN_TOUR.length+'</span></div><div class="h-1.5 rounded-full mt-3 mb-4 overflow-hidden" style="background:var(--bg-card-subtle)"><div class="h-full rounded-full" style="width:'+((appTourIndex+1)/APP_FIRST_LOGIN_TOUR.length*100)+'%;background:var(--accent-primary)"></div></div><h2 class="text-lg font-extrabold mb-2">'+esc(step.title)+'</h2><p class="text-sm leading-relaxed" style="color:var(--ink-secondary)">'+esc(step.note)+'</p><div class="flex items-center justify-between gap-2 mt-5"><button type="button" id="appTourSkip" class="border" style="border-color:var(--border-soft);color:var(--ink-secondary)">Skip tour</button><div class="flex gap-2"><button type="button" id="appTourBack" class="border '+(appTourIndex===0?'opacity-40':'')+'" style="border-color:var(--border-soft);color:var(--ink-secondary)" '+(appTourIndex===0?'disabled':'')+'>Back</button><button type="button" id="appTourNext" style="background:var(--accent-primary);color:white">'+(appTourIndex===APP_FIRST_LOGIN_TOUR.length-1?'Finish':'Next')+'</button></div></div></section>';
+  document.body.appendChild(overlay);
+  document.getElementById('appTourSkip').onclick=finishAppTour;
+  document.getElementById('appTourBack').onclick=()=>{
+    if(appTourIndex>0){appTourIndex--;doNavigate(APP_FIRST_LOGIN_TOUR[appTourIndex].view);}
+  };
+  document.getElementById('appTourNext').onclick=()=>{
+    if(appTourIndex>=APP_FIRST_LOGIN_TOUR.length-1){finishAppTour();return;}
+    appTourIndex++;
+    doNavigate(APP_FIRST_LOGIN_TOUR[appTourIndex].view);
+  };
+}
+function startFirstLoginTour(){
+  appTourIndex=0;
+  appTourActive=true;
+  doNavigate('dashboard');
+}
+
 let helpGuideStep = 0;
 function renderHelpGuide() {
   const tour = [
@@ -6405,6 +6479,7 @@ function attachViewListeners() {
       const stream = document.getElementById('signupStream').value;
       if (store.users.some(u => u.email === email)) { showToast('An account with this email already exists.', 'error'); return; }
       const nu = createUserObj(name, email, pw, board, stream, store.users.length);
+      nu.onboardingComplete = false;
       store.users.push(nu);
       store.activeUserId = nu.id;
       store.loggedOut = false;
@@ -6413,6 +6488,7 @@ function attachViewListeners() {
       ensureValidSubjectForUser(nu);
       showToast(`Account created! Welcome, ${nu.name}.`, 'success');
       doNavigate('dashboard');
+      window.setTimeout(startFirstLoginTour, 350);
     };
     document.querySelectorAll('[data-auth-quick]').forEach(btn => {
       btn.onclick = () => {
