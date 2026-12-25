@@ -4346,6 +4346,7 @@ function renderSubject() {
             <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">${esc(s.name)}</h1>
             <div class="text-xs text-slate-500 mt-0.5">${st.mcqs} MCQs &bull; ${st.blanks} Fill in the Blanks &bull; ${st.mastered}/${st.total} mastered</div>
             <div class="mt-2"><span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800"><i data-lucide="bell" class="w-3 h-3"></i> According to Smart Syllabus 2026–27</span></div>
+            ${renderSubjectTextbookLinks(s.id)}
           </div>
         </div>
         <button data-randomize-subject="${s.id}" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition">
