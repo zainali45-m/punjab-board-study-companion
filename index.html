@@ -4755,6 +4755,11 @@ const COMPUTER_VIDEO_CATALOG = [
  ['Exercise MCQs & Short Questions (skip cut MCQ 8, SQ 7)','11th Computer - Chapter 9 Exercise MCQs and Short Questions Explained | Lec 11','AcademicsWithAB','FnKH5YuH7qs'],
  ['Full Exercise / Long Questions','Class 11 Computer Chapter 9 | Long Questions | Full Exercise Solution - Lec 12','AcademicsWithAB','Xbn4IwFTN-4'],
  ['Full Chapter One Shot (Federal Board NBF Chapter 8 only)','FBISE | Comp Part 1 | Entrepreneurship in Digital Age | Lecture 1 | Sir Taha Naveed','Nearpeerofficial','Oi9VH2npbXY']
+ ]},
+ {unit:'guides',title:'Smart Syllabus 2027 Guides (Reference)',cuts:'General smart-syllabus reference videos. Always follow the official PECTAA notification for the examinable syllabus.',videos:[
+ ['Smart Syllabus 2027 Guide','11th Computer SMART SYLLABUS / ALP - EXAMS 2027','AcademicsWithAB','hahleCEBK7c'],
+ ['Smart Syllabus 2027 — Punjab Boards','11th Computer Science Smart Syllabus 2027 | Punjab Boards','mathbymra-04','QqgSPqAxmxo'],
+ ['Smart Syllabus 2027 — Punjab Board','11th Class Computer Smart Syllabus 2027 | Punjab Board','EasyComputersWithAbdullah','3pfpsHEMHko']
  ]}
 ];
 
@@ -5023,13 +5028,13 @@ function renderComputerVideoLectures(level, chapterKey, topicIndex) {
  const back = label=>'<button data-video-back class="inline-flex items-center gap-2 text-sm font-bold px-3 py-2 rounded-lg border" style="border-color:var(--border-soft)">← '+label+'</button>';
  const shell=(h,d,c,b)=>'<section class="max-w-4xl mx-auto space-y-5"><header><div class="flex items-center gap-2"><span class="text-2xl">🎥</span><h1 class="text-2xl font-extrabold ink-primary">'+h+'</h1></div><p class="text-sm ink-secondary mt-1">'+d+'</p></header>'+(b?back(b):'')+c+'</section>';
  if(level==='chapters') {
-  const cards=COMPUTER_VIDEO_CATALOG.map(x=>'<button data-video-chapter="'+x.unit+'" class="cozy-card rounded-xl p-4 text-left flex items-center gap-3 w-full"><span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center">'+x.unit+'</span><span class="flex-1 min-w-0"><span class="block font-bold ink-primary">Unit '+x.unit+': '+esc(x.title)+'</span><span class="block text-xs ink-muted">'+x.videos.length+' video resources</span></span><i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i></button>').join('');
+  const cards=COMPUTER_VIDEO_CATALOG.map(x=>'<button data-video-chapter="'+x.unit+'" class="cozy-card rounded-xl p-4 text-left flex items-center gap-3 w-full"><span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center">'+(x.unit==='guides'?'★':x.unit)+'</span><span class="flex-1 min-w-0"><span class="block font-bold ink-primary">'+(x.unit==='guides'?esc(x.title):'Unit '+x.unit+': '+esc(x.title))+'</span><span class="block text-xs ink-muted">'+x.videos.length+' video resources</span></span><i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i></button>').join('');
   return shell('Computer Science — Units','PECTAA 2025–26 • Notification No. PECTAA/C&C Unit/2026/1239 (6 Nov 2026). Select a unit.','<div class="space-y-3">'+cards+'</div>','All subjects');
  }
  if(!unit) return shell('Computer Science','Select a unit to view its resources.','<p class="text-sm ink-muted">No unit selected.</p>','Units');
  if(level==='topics') {
   const cards=unit.videos.map((v,i)=>'<button data-video-topic="'+i+'" class="cozy-card rounded-xl p-3 text-left flex items-center gap-3 w-full"><span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">'+(i+1)+'</span><span class="flex-1 min-w-0"><span class="block text-sm font-semibold ink-primary">'+esc(v[0])+'</span><span class="block text-xs ink-muted">'+esc(v[2])+'</span></span><i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i></button>').join('');
-  return shell('Unit '+unit.unit+': '+esc(unit.title),esc(unit.cuts)+' Select a resource to open its video.','<div class="space-y-3">'+cards+'</div>','Units');
+  return shell((unit.unit==='guides'?'Smart Syllabus 2027 Guides':'Unit '+unit.unit+': '+esc(unit.title)),esc(unit.cuts)+' PGC new-book lectures and Youth Academy one-shots: Not found. Select a resource to open its video.','<div class="space-y-3">'+cards+'</div>','Units');
  }
  if(level==='videos') {
   const v=unit.videos[Number(topicIndex)];
@@ -5040,7 +5045,7 @@ function renderComputerVideoLectures(level, chapterKey, topicIndex) {
   const search=encodeURIComponent('Class 11 Computer Science PECTAA 2025-26 Unit '+unit.unit+' '+unit.title+' '+v[0]);
   const video=isMissing?'<p class="text-sm font-semibold text-amber-700">Not found — no direct video link was supplied for this item.</p>':'<a target="_blank" rel="noopener noreferrer" href="'+url+'" class="flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white" style="background:var(--accent-primary)">▶ Open video on YouTube ↗</a><p class="text-xs ink-muted break-all">'+url+'</p>';
   const content='<div class="cozy-card rounded-2xl p-4 space-y-3">'+(isCut?'<p class="text-xs font-bold text-rose-700">Smart Syllabus: excluded / reference only. Study only if needed for background.</p>':'')+'<div><div class="text-xs font-bold uppercase ink-muted">Selected resource</div><h2 class="text-lg font-extrabold ink-primary mt-1">'+esc(v[0])+'</h2><p class="text-sm ink-secondary mt-1">'+esc(v[1])+'</p><p class="text-xs ink-muted mt-1">Channel: '+esc(v[2])+'</p></div>'+video+'<a class="inline-flex text-xs font-bold px-3 py-2 rounded-lg border" style="border-color:var(--border-soft);color:var(--accent-primary)" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query='+search+'">🔎 Find more Computer videos ↗</a></div>';
-  return shell(esc(v[0]),'Unit '+unit.unit+': '+esc(unit.title)+' • Video resource',content,'Topics');
+  return shell(esc(v[0]),(unit.unit==='guides'?'Smart Syllabus 2027 reference':'Unit '+unit.unit+': '+esc(unit.title))+' • Video resource',content,'Topics');
  }
  return renderComputerVideoLectures('chapters',chapterKey,'');
 }
