@@ -4467,7 +4467,7 @@ const PHYSICS_VIDEO_CATALOG = [
  ['@EXERCISE','Chapter 7 Exercise & Numericals','','https://www.youtube.com/watch?v=5yQHRYzysTk','', '', '', 'https://www.youtube.com/watch?v=ax27VW46BZY'],
  ['@ONESHOT','Chapter 7 Full Chapter One Shots','','https://www.youtube.com/watch?v=9biwRHIL06g','','','https://www.youtube.com/watch?v=G58QS4soCuQ','https://www.youtube.com/watch?v=Mp4SrAn2ygs','https://www.youtube.com/watch?v=zzEJ1ggnOIo','https://www.youtube.com/watch?v=FXF1iW7ntig']
  ]},
- {chapter:8,title:'Physical Optics and Gravitational Waves',pages:'167–184',topics:[
+ {chapter:8,title:'Physical Optics and Gravitational Waves',pages:'167–184',syllabusNote:'Additional Smart Syllabus cuts: Optical activity (pp. 173–174) and space-time distortion / tidal forces (p. 179).',topics:[
  ['8.1','Polarization of Light','','https://www.youtube.com/watch?v=DzNrTj14Dcs','https://www.youtube.com/watch?v=3dajv5it7AM','https://www.youtube.com/watch?v=ZpO8GcxHjkQ','https://www.youtube.com/watch?v=58Kv2797ff4'],
  ['8.2','Types of Polarization','CUT','','','',''],
  ['8.3','Production and Detection of Plane Polarized Light','','','https://www.youtube.com/watch?v=3dajv5it7AM','https://www.youtube.com/watch?v=ZpO8GcxHjkQ','https://www.youtube.com/watch?v=58Kv2797ff4'],
@@ -4475,6 +4475,7 @@ const PHYSICS_VIDEO_CATALOG = [
  ['8.5',"Malus's Law",'','','https://www.youtube.com/watch?v=xgwEKuSyy5Q','','https://www.youtube.com/watch?v=58Kv2797ff4'],
  ['8.6','Gravitational Waves (GWs)','','','https://www.youtube.com/watch?v=GtIm7JucSSk','',''],
  ['8.7','Interferometer','','https://www.youtube.com/watch?v=i81AJm2nnQg','https://www.youtube.com/watch?v=g7ZwBuACTdU','https://www.youtube.com/watch?v=qonYLoGC8Oo',''],
+ ['@EXERCISE','Chapter 8 Exercise & Numericals','','','','',''],
  ['@ONESHOT','Chapter 8 Full Chapter One Shots','','','','','https://www.youtube.com/watch?v=3h3OexznsA0','https://www.youtube.com/watch?v=ct-NImkqlTw']
  ]},
  {chapter:9,title:'Electrostatics and Current Electricity',pages:'185–221',topics:[
@@ -4577,7 +4578,7 @@ function renderPhysicsVideoLectures() {
  if(level==='topics'){
   const topicList=physicsChapter?physicsChapter.topics.map(t=>({key:String(t[0]),title:t[1],cut:t[2],resource:String(t[0]).startsWith('@')})):[{key:'overview',title:'Chapter overview and topic-wise lectures'}];
   const cards=topicList.map(t=>'<button type="button" data-video-topic="'+esc(t.key)+'" class="cozy-card rounded-xl p-4 text-left flex items-center gap-3 w-full hover:shadow-sm transition"><span class="flex-1 min-w-0"><span class="block text-xs font-extrabold text-slate-500">'+esc(t.key==='overview'?'TOPIC':t.key)+'</span><span class="block font-semibold ink-primary text-sm">'+esc(t.title)+'</span>'+(t.cut?'<span class="inline-flex mt-1 text-[10px] font-bold px-2 py-1 rounded-full bg-rose-100 text-rose-700">'+esc(t.cut)+'</span>':'')+'</span><i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i></button>').join('');
-  return shell('Chapter '+esc(chapterKey)+': '+esc(physicsChapter?physicsChapter.title:subjectChapter.title),'Select a topic. The chapter list has been replaced by its topics.','<div class="space-y-2">'+cards+'</div>','Chapters');
+  return shell('Chapter '+esc(chapterKey)+': '+esc(physicsChapter?physicsChapter.title:subjectChapter.title),'Select a topic. The chapter list has been replaced by its topics.',(physicsChapter&&physicsChapter.syllabusNote?'<p class="text-xs text-rose-700">'+esc(physicsChapter.syllabusNote)+'</p>':'')+'<div class="space-y-2">'+cards+'</div>','Chapters');
  }
  if(level==='videos'){
   if(physicsChapter){
