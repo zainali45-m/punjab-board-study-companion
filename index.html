@@ -3355,8 +3355,6 @@ function renderDashboard() {
         </div>
       </header>
 
-      <button type="button" data-nav="help" class="w-full text-left rounded-2xl p-4 flex items-center gap-3 transition hover:opacity-90" style="background:var(--accent-primary-soft);border:1px solid var(--border-soft)"><span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background:var(--bg-card);color:var(--accent-primary)"><i data-lucide="circle-help" class="w-5 h-5"></i></span><span class="flex-1 min-w-0"><span class="block text-sm font-extrabold ink-primary">New here? Take the app tour</span><span class="block text-xs ink-secondary mt-0.5">Learn what the icons do and how to use every study feature.</span></span><i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i></button>
-
       <!-- 2. Your Learning Journey Progress Card -->
       <section class="journey-hero rounded-[28px] p-5 sm:p-7 text-white relative overflow-hidden">
         <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/5 pointer-events-none"></div>
@@ -4124,7 +4122,7 @@ const HELP_GUIDE_SECTIONS = [
 let appTourActive = false;
 let appTourIndex = 0;
 const APP_FIRST_LOGIN_TOUR = [
-  {title:'Welcome to your Study Companion',note:'This is your dashboard. It brings together your study overview, subject shortcuts, activity and useful tools.',view:'dashboard',target:'#appRoot'},
+  {title:'Home / Dashboard',note:'This is your home screen. The Home icon brings you back here, where you can see your study overview, syllabus progress, streak and continue-learning suggestions.',view:'dashboard',target:'#floatingDock [data-dock="dashboard"]'},
   {title:'Subjects and chapters',note:'Open Subjects to choose your stream, subject and chapter. Start learning from the chapter-wise questions and resources.',view:'subjects',target:'#floatingDock [data-dock="subjects"]'},
   {title:'Practice and tests',note:'Practice questions, use the practice hub, create custom or random tests, and check explanations and results.',view:'practice_hub',target:'#floatingDock [data-dock="practice_hub"]'},
   {title:'Progress and revision',note:'Track your performance, study activity and chapter progress. Use review tools and bookmarks to revisit mistakes.',view:'progress',target:'#floatingDock [data-dock="progress"]'},
@@ -4132,7 +4130,8 @@ const APP_FIRST_LOGIN_TOUR = [
   {title:'Digital Library',note:'Open the textbook PDF catalogue here. PDFs open in Google Drive or a compatible PDF reader; availability depends on the file link and sharing permissions.',view:'library',target:'header [data-nav="library"]'},
   {title:'Video Lectures',note:'Browse supported subjects, chapters and topics to find syllabus lectures, concept lessons and other available video resources.',view:'video_lectures',target:'header [data-nav="video_lectures"]'},
   {title:'AI Help',note:'Ask study-related questions here. AI availability depends on the free service quota and internet connection; this app does not promise unlimited AI access.',view:'ai_help',target:'#floatingDock [data-dock="ai_help"]'},
-  {title:'Study Toolkit',note:'Use the planner, personal notes, flashcards, favourites, formula sheet and backup/restore tools. Toolkit data is stored on this device, so export backups regularly.',view:'study_tools',target:'#appRoot'},
+  {title:'Study Toolkit',note:'Open the Study Toolkit from this dashboard shortcut. It contains your study planner, personal notes, flashcards, favourites, formula sheet and backup/restore. Its data is stored on this device, so export backups regularly.',view:'dashboard',target:'[data-nav="study_tools"]'},
+  {title:'Inside the Study Toolkit',note:'Here you can add dated study goals, keep notes, revise with flashcards, save useful links, search formulas and export or restore your toolkit backup.',view:'study_tools',target:'#appRoot'},
   {title:'Profile and settings',note:'Manage your student profile, avatar, board and stream. You can also change appearance and find account-related settings here.',view:'profile',target:'header [data-nav="profile"], #accountBtn'},
   {title:'Help whenever you need it',note:'You can reopen this guide from the Help icon at any time. You can now explore the app independently. Bismillah — happy learning!',view:'help',target:'header [data-nav="help"]'}
 ];
@@ -6488,7 +6487,7 @@ function attachViewListeners() {
       ensureValidSubjectForUser(nu);
       showToast(`Account created! Welcome, ${nu.name}.`, 'success');
       doNavigate('dashboard');
-      window.setTimeout(startFirstLoginTour, 350);
+      if (!nu.onboardingComplete) window.setTimeout(startFirstLoginTour, 350);
     };
     document.querySelectorAll('[data-auth-quick]').forEach(btn => {
       btn.onclick = () => {
