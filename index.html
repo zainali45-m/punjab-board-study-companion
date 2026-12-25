@@ -3078,8 +3078,14 @@ function renderAIFormattedMessages(root) {
 
 function render() {
   syncHeader();
-  if (dashChart) { dashChart.destroy(); dashChart = null; }
   const root = document.getElementById('appRoot');
+  // The Digital Library is a static catalogue. Keep its DOM stable while it is
+  // already open so unrelated render calls cannot repeatedly reset its content.
+  if (state.view === 'library' && root && root.dataset.renderedView === 'library') {
+    updateDockIndicator(getActiveDockKey());
+    return;
+  }
+  if (dashChart) { dashChart.destroy(); dashChart = null; }
   if (state.view === 'auth') root.innerHTML = renderAuth();
   else if (state.view === 'dashboard') root.innerHTML = renderDashboard();
   else if (state.view === 'subjects') root.innerHTML = renderSubjectsView();
@@ -3096,12 +3102,12 @@ function render() {
   else if (state.view === 'search') root.innerHTML = renderSearch();
   else if (state.view === 'history') root.innerHTML = renderHistory();
   else if (state.view === 'bookmarks') root.innerHTML = renderBookmarks();
-  else if (state.view === 'library') root.innerHTML = renderDigitalLibrary();
+  else if (state.view === 'library') root.innerHTML = renderDigitalLibrary().replace('class="fade-in max-w-4xl', 'class="max-w-4xl');
   else if (state.view === 'ai_help') root.innerHTML = renderAIHelp();
   else if (state.view === 'admin_settings') root.innerHTML = renderAdminSettings();
   if (state.view === 'ai_help') renderAIFormattedMessages(root);
   attachViewListeners();
-  if (typeof attachLibraryListeners === 'function') attachLibraryListeners();
+  root.dataset.renderedView = state.view;
   refreshIcons();
   if (state.view === 'progress') initDashboardChart();
   if (state.view !== 'auth' && state.view !== 'test') {
