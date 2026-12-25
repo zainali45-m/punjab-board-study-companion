@@ -5024,7 +5024,7 @@ function renderComputerVideoLectures(level, chapterKey, topicIndex) {
  const shell=(h,d,c,b)=>'<section class="max-w-4xl mx-auto space-y-5"><header><div class="flex items-center gap-2"><span class="text-2xl">🎥</span><h1 class="text-2xl font-extrabold ink-primary">'+h+'</h1></div><p class="text-sm ink-secondary mt-1">'+d+'</p></header>'+(b?back(b):'')+c+'</section>';
  if(level==='chapters') {
   const cards=COMPUTER_VIDEO_CATALOG.map(x=>'<button data-video-chapter="'+x.unit+'" class="cozy-card rounded-xl p-4 text-left flex items-center gap-3 w-full"><span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center">'+x.unit+'</span><span class="flex-1 min-w-0"><span class="block font-bold ink-primary">Unit '+x.unit+': '+esc(x.title)+'</span><span class="block text-xs ink-muted">'+x.videos.length+' video resources</span></span><i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i></button>').join('');
-  return shell('Computer Science — Units','PECTAA 2025–26 • Class 11 Computer Science & Entrepreneurship. Select a unit.','<div class="space-y-3">'+cards+'</div>','All subjects');
+  return shell('Computer Science — Units','PECTAA 2025–26 • Notification No. PECTAA/C&C Unit/2026/1239 (6 Nov 2026). Select a unit.','<div class="space-y-3">'+cards+'</div>','All subjects');
  }
  if(!unit) return shell('Computer Science','Select a unit to view its resources.','<p class="text-sm ink-muted">No unit selected.</p>','Units');
  if(level==='topics') {
@@ -5149,7 +5149,7 @@ function renderSubject() {
             ${renderSubjectTextbookLinks(s.id)}
           </div>
         </div>
-        ${['physics','biology','chemistry'].includes(s.id) ? `<button data-nav="video_lectures" data-video-open="${s.id}" class="px-4 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition"><i data-lucide="play-square" class="w-4 h-4"></i> Video Lectures</button>` : ''}
+        ${['physics','biology','chemistry','cs'].includes(s.id) ? `<button data-nav="video_lectures" data-video-open="${s.id}" class="px-4 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition"><i data-lucide="play-square" class="w-4 h-4"></i> Video Lectures</button>` : ''}
         <button data-randomize-subject="${s.id}" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition">
           <i data-lucide="shuffle" class="w-4 h-4"></i> Randomize ${esc(s.name)} Test
         </button>
