@@ -4523,7 +4523,7 @@ const PHYSICS_VIDEO_CATALOG = [
  ['11.3','Special Theory of Relativity','','https://www.youtube.com/watch?v=bekKdYLWWPA','https://www.youtube.com/watch?v=B595ZR_F0l4','https://www.youtube.com/watch?v=NAIeIST3zRc','https://www.youtube.com/watch?v=Ih22WKPXH9w','https://www.youtube.com/watch?v=LvtSwb9tlV4','https://www.youtube.com/watch?v=1lxJSg0bSCs','https://www.youtube.com/watch?v=7YGlk5h_Las','https://www.youtube.com/watch?v=YEkI24UjsPs'],
  ['11.4','The Equivalence Between Mass and Energy','','https://www.youtube.com/watch?v=x8UVlOTIEMg','https://www.youtube.com/watch?v=B595ZR_F0l4','https://www.youtube.com/watch?v=YEkI24UjsPs','https://www.youtube.com/watch?v=X1PjySgn1DA'],
  ['11.5','Space-Time in Relativity','','','','',''],
- ['@EXERCISE','Chapter 11 Exercise & Numericals','','','','','','https://www.youtube.com/watch?v=79217x1j6GI'],
+ ['@EXERCISE','Chapter 11 Exercise & Numericals','','','','','','https://www.youtube.com/watch?v=79217x1j6GI&t=3576s'],
  ['@ONESHOT','Chapter 11 Full Chapter One Shots','','','','','','']
  ]},
  {chapter:12,title:'Nuclear and Particle Physics',pages:'254–272',topics:[
@@ -4567,7 +4567,7 @@ function renderPhysicsVideoLectures() {
   return shell('Video Lectures','Choose a Class 11 subject.', '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">'+cards+'</div>', '');
  }
  if (level === 'chapters') {
-  const chapterList=selectedId==='physics'?PHYSICS_VIDEO_CATALOG.map(ch=>({key:String(ch.chapter),num:ch.chapter,title:ch.title,count:ch.topics.length,pages:ch.pages})):sub.chapters.map(ch=>({key:String(ch.num),num:ch.num,title:ch.title,count:1}));
+  const chapterList=selectedId==='physics'?PHYSICS_VIDEO_CATALOG.map(ch=>({key:String(ch.chapter),num:ch.chapter,title:ch.title,count:ch.topics.filter(t=>!String(t[0]).startsWith('@')).length,pages:ch.pages})):sub.chapters.map(ch=>({key:String(ch.num),num:ch.num,title:ch.title,count:1}));
   const cards=chapterList.map(ch=>'<button type="button" data-video-chapter="'+esc(ch.key)+'" class="cozy-card rounded-xl p-4 text-left flex items-center gap-3 w-full hover:shadow-sm transition"><span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center">'+esc(ch.num)+'</span><span class="flex-1 min-w-0"><span class="block font-bold ink-primary">Chapter '+esc(ch.num)+': '+esc(ch.title)+'</span><span class="block text-xs ink-muted">'+ch.count+' '+(ch.count===1?'topic':'topics')+(ch.pages?' • Pages '+ch.pages:'')+'</span></span><i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i></button>').join('');
   return shell(esc(sub.name)+' — Chapters','Select a chapter. The subject list has been replaced by its chapters.','<div class="space-y-3">'+cards+'</div>','All subjects');
  }
@@ -4577,7 +4577,7 @@ function renderPhysicsVideoLectures() {
  if(!physicsChapter&&!subjectChapter){state.videoLevel='chapters';return renderPhysicsVideoLectures();}
  if(level==='topics'){
   const topicList=physicsChapter?physicsChapter.topics.map(t=>({key:String(t[0]),title:t[1],cut:t[2],resource:String(t[0]).startsWith('@')})):[{key:'overview',title:'Chapter overview and topic-wise lectures'}];
-  const cards=topicList.map(t=>'<button type="button" data-video-topic="'+esc(t.key)+'" class="cozy-card rounded-xl p-4 text-left flex items-center gap-3 w-full hover:shadow-sm transition"><span class="flex-1 min-w-0"><span class="block text-xs font-extrabold text-slate-500">'+esc(t.key==='overview'?'TOPIC':t.key)+'</span><span class="block font-semibold ink-primary text-sm">'+esc(t.title)+'</span>'+(t.cut?'<span class="inline-flex mt-1 text-[10px] font-bold px-2 py-1 rounded-full bg-rose-100 text-rose-700">'+esc(t.cut)+'</span>':'')+'</span><i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i></button>').join('');
+  const cards=topicList.map(t=>'<button type="button" data-video-topic="'+esc(t.key)+'" class="cozy-card rounded-xl p-4 text-left flex items-center gap-3 w-full hover:shadow-sm transition"><span class="flex-1 min-w-0"><span class="block text-xs font-extrabold text-slate-500">'+esc(t.key==='overview'?'TOPIC':t.resource?'CHAPTER RESOURCE':t.key)+'</span><span class="block font-semibold ink-primary text-sm">'+esc(t.title)+'</span>'+(t.cut?'<span class="inline-flex mt-1 text-[10px] font-bold px-2 py-1 rounded-full bg-rose-100 text-rose-700">'+esc(t.cut)+'</span>':'')+'</span><i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i></button>').join('');
   return shell('Chapter '+esc(chapterKey)+': '+esc(physicsChapter?physicsChapter.title:subjectChapter.title),'Select a topic. The chapter list has been replaced by its topics.',(physicsChapter&&physicsChapter.syllabusNote?'<p class="text-xs text-rose-700">'+esc(physicsChapter.syllabusNote)+'</p>':'')+'<div class="space-y-2">'+cards+'</div>','Chapters');
  }
  if(level==='videos'){
