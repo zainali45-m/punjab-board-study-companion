@@ -4504,7 +4504,7 @@ function renderSubject() {
             ${renderSubjectTextbookLinks(s.id)}
           </div>
         </div>
-        ${s.id === 'physics' ? `<button data-nav="video_lectures" class="px-4 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition"><i data-lucide="play-square" class="w-4 h-4"></i> Video Lectures</button>` : ''}
+        ${s.id === 'physics' ? `<button data-nav="video_lectures" data-video-open="physics" class="px-4 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition"><i data-lucide="play-square" class="w-4 h-4"></i> Video Lectures</button>` : ''}
         <button data-randomize-subject="${s.id}" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition">
           <i data-lucide="shuffle" class="w-4 h-4"></i> Randomize ${esc(s.name)} Test
         </button>
@@ -5754,7 +5754,11 @@ function attachViewListeners() {
   }
 
   document.querySelectorAll('[data-nav]').forEach(el => {
-    el.onclick = () => navigate(el.getAttribute('data-nav'));
+    el.onclick = () => {
+      const destination = el.getAttribute('data-nav');
+      if (destination === 'video_lectures') state.videoSubjectId = el.getAttribute('data-video-open') || '';
+      navigate(destination);
+    };
   });
   document.querySelectorAll('[data-video-subject]').forEach(el => { el.onclick = () => { state.videoSubjectId = el.getAttribute('data-video-subject'); render(); }; });
   document.querySelectorAll('[data-video-back]').forEach(el => { el.onclick = () => { state.videoSubjectId = ''; render(); }; });
