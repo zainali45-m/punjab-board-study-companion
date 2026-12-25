@@ -3097,7 +3097,6 @@ function render() {
   else if (state.view === 'history') root.innerHTML = renderHistory();
   else if (state.view === 'bookmarks') root.innerHTML = renderBookmarks();
   else if (state.view === 'library') root.innerHTML = renderDigitalLibrary();
-  else if (state.view === 'library_reader') root.innerHTML = renderLibraryReader();
   else if (state.view === 'ai_help') root.innerHTML = renderAIHelp();
   else if (state.view === 'admin_settings') root.innerHTML = renderAdminSettings();
   if (state.view === 'ai_help') renderAIFormattedMessages(root);
