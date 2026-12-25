@@ -4294,6 +4294,27 @@ const ALP_NOTES = {
   ttq: 'Class 11 Punjab Board: All 4 prescribed Surahs retained (Al-Baqarah, Aal-e-Imran, Al-Anfal, At-Taubah).'
 };
 
+const SUBJECT_TEXTBOOK_LINKS = {
+  math: [{title:'Mathematics PDF',url:'https://drive.google.com/file/d/13frehNMa87LYq5Leo1FYGNOCoDmS3M1J/view?usp=drivesdk'}],
+  ttq: [{title:'Tarjuma-tul-Quran PDF',url:'https://drive.google.com/file/d/1NpBQtmbrQhOW2uq2wTW1aM8kBc2EI5Pq/view?usp=drivesdk'}],
+  chemistry: [{title:'Chemistry PDF',url:'https://drive.google.com/file/d/12bY8A0CE-3OxUBV7ScBCDtxWb1THDEfe/view?usp=drivesdk'}],
+  biology: [{title:'Biology PDF',url:'https://drive.google.com/file/d/1oivDKCaIivQWkXoiZ_S-b8ykZg68pee4/view?usp=drivesdk'}],
+  english: [
+    {title:'English PDF',url:'https://drive.google.com/file/d/1jrZaQytwPyoH179uYmSpc5qAPuhWVZAf/view?usp=drivesdk'},
+    {title:'English Grammar & Composition PDF',url:'https://drive.google.com/file/d/1uedfHnXHDSfDVm32fUCuD9mFnIUX0ciD/view?usp=drivesdk'}
+  ],
+  islamiat: [{title:'Islamiat PDF',url:'https://drive.google.com/file/d/1GSoPjO6sYhez-RGf_F_hmcEQSBRzJ0-v/view?usp=drivesdk'}],
+  cs: [{title:'Computer Science PDF',url:'https://drive.google.com/file/d/1us0qjTFR-Z1Hn2vTcTE9dnzM0GXifxEQ/view?usp=drivesdk'}],
+  physics: [{title:'Physics PDF',url:'https://drive.google.com/file/d/1UXrvN2choOf497i1uUHsJDaVrF62QDBy/view?usp=drivesdk'}]
+};
+function renderSubjectTextbookLinks(subjectId) {
+  const links = SUBJECT_TEXTBOOK_LINKS[subjectId] || [];
+  if (!links.length) return '';
+  return '<div class="mt-3 flex flex-wrap gap-2">' + links.map(x =>
+    '<a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold border" style="border-color:var(--border-soft);background:var(--bg-card-subtle);color:var(--ink-primary)">📘 ' + esc(x.title) + ' ↗</a>'
+  ).join('') + '</div>';
+}
+
 function renderSubject() {
   const s = SUBJECT_MAP[state.selectedSubjectId] || SUBJECTS[0];
   const st = getSubjectStats(s.id);
