@@ -3119,7 +3119,9 @@ function render() {
   else if (state.view === 'video_lectures') root.innerHTML = renderPhysicsVideoLectures();
   else if (state.view === 'ai_help') root.innerHTML = renderAIHelp();
   else if (state.view === 'admin_settings') root.innerHTML = renderAdminSettings();
+  else if (state.view === 'study_tools') root.innerHTML = renderStudyToolkit();
   if (state.view === 'ai_help') renderAIFormattedMessages(root);
+  if (state.view === 'study_tools') attachStudyToolkitListeners();
   attachViewListeners();
   root.dataset.renderedView = state.view;
   refreshIcons();
@@ -3436,6 +3438,9 @@ function renderDashboard() {
           ${subjectCards}
         </div>
       </section>
+
+      <!-- Study Toolkit shortcut -->
+      <section class="cozy-card rounded-3xl p-5 sm:p-6"><div class="flex items-center justify-between gap-3 mb-3"><div><h2 class="text-base sm:text-lg font-bold ink-primary">Study Toolkit</h2><p class="text-xs ink-muted mt-0.5">Plan your day, save notes and revise smartly.</p></div><button type="button" data-nav="study_tools" class="btn-primary rounded-xl px-4 py-2 text-xs font-bold">Open toolkit →</button></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><button type="button" data-nav="study_tools" class="rounded-xl cozy-subtle p-3 text-left text-xs font-bold ink-primary">📅 Study Planner</button><button type="button" data-nav="study_tools" class="rounded-xl cozy-subtle p-3 text-left text-xs font-bold ink-primary">📝 Personal Notes</button><button type="button" data-nav="study_tools" class="rounded-xl cozy-subtle p-3 text-left text-xs font-bold ink-primary">🧠 Flashcards</button><button type="button" data-nav="study_tools" class="rounded-xl cozy-subtle p-3 text-left text-xs font-bold ink-primary">⭐ Favourites</button></div></section>
 
       <!-- 5. Practice & Improve -->
       <section>
@@ -6819,6 +6824,8 @@ if (launchIntro) {
   }, 950);
 }
 </script>
+
+<script src="./study-toolkit.js"></script>
 
 <script>
   // Register the service worker for installability and basic offline shell support.
