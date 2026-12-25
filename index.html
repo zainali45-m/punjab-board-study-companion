@@ -2567,51 +2567,77 @@ const state = {
 
 if (store.loggedOut) state.view = 'auth';
 
-// AI chat history is saved locally on this device only; it is not uploaded to the student's profile.
+// AI chat history is stored locally and isolated by the active student profile.
 const DEFAULT_AI_WORKER_URL = 'https://punjab-study-ai.mr-zain4884.workers.dev';
 let adminUnlockedUntil = 0;
-const AI_CHAT_STORAGE_KEY = 'pb11_ai_chat_history_v1';
+const AI_CHAT_STORAGE_PREFIX = 'pb11_ai_chat_history_v2';
+const AI_CHAT_HISTORY_PREFIX = 'pb11_ai_chat_conversations_v2';
+function getAIChatOwnerId() {
+  const user = getActiveUser();
+  return user && user.id ? String(user.id) : 'signed-out';
+}
+function getAIChatMessagesKey() {
+  return AI_CHAT_STORAGE_PREFIX + ':' + encodeURIComponent(getAIChatOwnerId());
+}
+function getAIChatConversationsKey() {
+  return AI_CHAT_HISTORY_PREFIX + ':' + encodeURIComponent(getAIChatOwnerId());
+}
 function loadAIChatMessages() {
   try {
-    const saved = JSON.parse(localStorage.getItem(AI_CHAT_STORAGE_KEY) || '[]');
+    const saved = JSON.parse(localStorage.getItem(getAIChatMessagesKey()) || '[]');
     if (!Array.isArray(saved)) return [];
     return saved.filter(item =>
       item && (item.role === 'user' || item.role === 'assistant') &&
       typeof item.text === 'string'
     ).slice(-80);
-  } catch (error) {
-    return [];
-  }
+  } catch (error) { return []; }
 }
 function persistAIChatMessages() {
   try {
-    localStorage.setItem(AI_CHAT_STORAGE_KEY, JSON.stringify(aiChatMessages.slice(-80)));
+    localStorage.setItem(getAIChatMessagesKey(), JSON.stringify(aiChatMessages.slice(-80)));
   } catch (error) {
     showToast('Chat could not be saved. Device storage may be full.', 'error');
   }
 }
+let aiChatOwnerId = getAIChatOwnerId();
 let aiChatMessages = loadAIChatMessages();
 let aiChatBusy = false;
-const AI_CHAT_HISTORY_KEY = 'pb11_ai_chat_conversations_v1';
 function loadAIChatHistory() {
   try {
-    const items = JSON.parse(localStorage.getItem(AI_CHAT_HISTORY_KEY) || '[]');
+    const items = JSON.parse(localStorage.getItem(getAIChatConversationsKey()) || '[]');
     return Array.isArray(items) ? items.filter(x => x && typeof x.id === 'string' && Array.isArray(x.messages)).slice(0, 30) : [];
   } catch (error) { return []; }
 }
 let aiChatHistory = loadAIChatHistory();
 let aiHistoryOpen = false;
 function persistAIChatHistory() {
-  try { localStorage.setItem(AI_CHAT_HISTORY_KEY, JSON.stringify(aiChatHistory.slice(0, 30))); }
+  try { localStorage.setItem(getAIChatConversationsKey(), JSON.stringify(aiChatHistory.slice(0, 30))); }
   catch (error) { showToast('Chat history could not be saved. Device storage may be full.', 'error'); }
+}
+function syncAIChatStorageForActiveUser() {
+  const ownerId = getAIChatOwnerId();
+  if (ownerId === aiChatOwnerId) return;
+  aiChatOwnerId = ownerId;
+  aiChatMessages = loadAIChatMessages();
+  aiChatHistory = loadAIChatHistory();
+  aiHistoryOpen = false;
+  aiChatBusy = false;
 }
 function archiveCurrentAIChat() {
   if (!aiChatMessages.length) return;
   const first = aiChatMessages.find(x => x.role === 'user');
-  aiChatHistory.unshift({ id: 'chat-' + Date.now(), title: (first ? first.text : 'Study conversation').replace(/\s+/g, ' ').slice(0, 58), updatedAt: new Date().toISOString(), messages: aiChatMessages.slice(-80) });
+  aiChatHistory.unshift({ id: 'chat-' + Date.now(), title: (first ? first.text : 'Study conversation').replace(/\\s+/g, ' ').slice(0, 58), updatedAt: new Date().toISOString(), messages: aiChatMessages.slice(-80) });
   aiChatHistory = aiChatHistory.slice(0, 30);
   persistAIChatHistory();
 }
+
+// Remove the old unscoped keys. They were shared between profiles on this browser,
+// so importing them into any one student's account could expose another student's chats.
+try {
+  localStorage.removeItem('pb11_ai_chat_history_v1');
+  localStorage.removeItem('pb11_ai_chat_conversations_v1');
+} catch (error) {}
+
 
 // ============================================================================
 // 3. UTILITIES
@@ -3091,6 +3117,7 @@ function renderAIFormattedMessages(root) {
 }
 
 function render() {
+  syncAIChatStorageForActiveUser();
   syncHeader();
   const root = document.getElementById('appRoot');
   // The Digital Library is a static catalogue. Keep its DOM stable while it is
