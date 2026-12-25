@@ -4785,10 +4785,9 @@ function physicsVideoCard(title, url, label) {
   '<span class="min-w-0 flex-1 self-center"><span class="block text-[10px] uppercase tracking-wide font-bold text-slate-500">' + esc(label || 'YouTube lecture') + '</span><span class="block text-sm font-semibold ink-primary leading-snug">' + esc(title) + '</span><span class="block text-xs mt-1" style="color:var(--accent-primary)">Watch on YouTube ↗</span></span></a>';
 }
 function renderPhysicsVideoLectures() {
- const selectedId = state.videoSubjectId || '';
- if(selectedId==='biology') return renderBiologyVideoLectures();
  const level = state.videoLevel || (state.videoSubjectId ? 'chapters' : 'subjects');
  const selectedId = state.videoSubjectId || '';
+ if(selectedId==='biology') return renderBiologyVideoLectures();
  const sub = SUBJECT_MAP[selectedId] || SUBJECTS.find(x=>x.id===selectedId);
  const backButton = (label) => '<button data-video-back class="inline-flex items-center gap-2 text-sm font-bold px-3 py-2 rounded-lg border" style="border-color:var(--border-soft)">← '+label+'</button>';
  const shell = (heading, description, content, backLabel) => '<section class="max-w-4xl mx-auto space-y-5"><header><div class="flex items-center gap-2"><span class="text-2xl">🎥</span><h1 class="text-2xl font-extrabold ink-primary">'+heading+'</h1></div><p class="text-sm ink-secondary mt-1">'+description+'</p></header>'+(backLabel?backButton(backLabel):'')+content+'</section>';
