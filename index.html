@@ -850,6 +850,7 @@
         <button data-nav="search" title="Search subjects, chapters, or questions" class="w-9 h-9 rounded-full flex items-center justify-center ink-secondary hover:opacity-80 transition cozy-subtle">
           <i data-lucide="search" class="w-4 h-4"></i>
         </button>
+        <button data-nav="video_lectures" title="Video Lectures" aria-label="Video Lectures" class="w-9 h-9 rounded-full flex items-center justify-center ink-secondary hover:opacity-80 transition cozy-subtle"><i data-lucide="play-square" class="w-4 h-4"></i></button>
         <button data-nav="library" title="Digital Library" aria-label="Digital Library" class="w-9 h-9 rounded-full flex items-center justify-center ink-secondary hover:opacity-80 transition cozy-subtle"><i data-lucide="library" class="w-4 h-4"></i></button>
         <button data-toggle-theme title="Toggle light/dark mode" class="w-9 h-9 rounded-full flex items-center justify-center ink-secondary hover:opacity-80 transition cozy-subtle">
           <i data-lucide="moon" class="w-4 h-4 theme-icon-moon"></i>
@@ -3115,6 +3116,7 @@ function render() {
   else if (state.view === 'history') root.innerHTML = renderHistory();
   else if (state.view === 'bookmarks') root.innerHTML = renderBookmarks();
   else if (state.view === 'library') root.innerHTML = renderDigitalLibrary().replace('class="fade-in max-w-4xl', 'class="max-w-4xl');
+  else if (state.view === 'video_lectures') root.innerHTML = renderPhysicsVideoLectures();
   else if (state.view === 'ai_help') root.innerHTML = renderAIHelp();
   else if (state.view === 'admin_settings') root.innerHTML = renderAdminSettings();
   if (state.view === 'ai_help') renderAIFormattedMessages(root);
@@ -4348,6 +4350,96 @@ function renderDigitalLibrary() {
       </div>
     </section>
   `;
+}
+
+
+const PHYSICS_VIDEO_CATALOG = [
+ {chapter:1,title:'Measurements',pages:'1–18',oneshot:'https://www.youtube.com/watch?v=BRrUPS84vyY',exercise:[
+  ['PGC Numericals Part 1','https://www.youtube.com/watch?v=fc-gkK3p87U'],
+  ['Physics Inside Out Numericals 1.1–1.5','https://www.youtube.com/watch?v=sTDfkD9ZzH0'],
+  ['Physics Inside Out Numericals 1.6–1.8','https://www.youtube.com/watch?v=y401Pp1s26s'],
+  ['Physics Inside Out Comprehensive Questions','https://www.youtube.com/watch?v=RSsrBtISTdU'],
+  ['Atif Ahmad Official Numericals','https://www.youtube.com/watch?v=WUEm4b55yLc']
+ ],topics:[
+  ['1.1','Physical Quantities and Their Units','CUT','https://www.youtube.com/watch?v=cwXHd63MUvg','','https://www.youtube.com/watch?v=P1KlxIHmNu4','https://www.youtube.com/watch?v=gZXsC19iIBc'],
+  ['1.2','International System of Units','CUT','https://www.youtube.com/watch?v=cwXHd63MUvg','https://www.youtube.com/watch?v=rdLYKYJ2ad0','', 'https://www.youtube.com/watch?v=gZXsC19iIBc'],
+  ['1.3','Uncertainty in Measurement','','https://www.youtube.com/watch?v=6jVVgnwsXlU','https://www.youtube.com/watch?v=XwXyRQe4s-Y','https://www.youtube.com/watch?v=Gxd-3g-TgNA','https://www.youtube.com/watch?v=YIUHndbwnZE','https://www.youtube.com/watch?v=SvVqfDqFOT8'],
+  ['1.4','Use of Significant Figures','','https://www.youtube.com/watch?v=sgtoAxtFluU','https://www.youtube.com/watch?v=r3M1Pj_L__4','https://www.youtube.com/watch?v=H0imYfOD6L4','https://www.youtube.com/watch?v=d9PWG1xro68'],
+  ['1.5','Precision and Accuracy','','https://www.youtube.com/watch?v=5s4shhv-ieI','https://www.youtube.com/watch?v=8CC5dWnSQdY','', 'https://www.youtube.com/watch?v=vqMugX65dlg'],
+  ['1.6','Assessment of Total Uncertainty in the Final Result','','','https://www.youtube.com/watch?v=jyYZuk-Cuf0','https://www.youtube.com/watch?v=JSgjs0kNA_4','https://www.youtube.com/watch?v=8IV32qRDyRw','https://www.youtube.com/watch?v=yLUqpb4UosQ'],
+  ['1.7','Dimensions of Physical Quantities','','https://www.youtube.com/watch?v=y-a_jS4kJ4o','https://www.youtube.com/watch?v=tzZ_Fz3atTU','','https://www.youtube.com/watch?v=UuzZYVRcemY','https://www.youtube.com/watch?v=MxO4q2BLAvM']
+ ],extras:[['Youth Academy Smart Syllabus One Shot','https://www.youtube.com/watch?v=BRrUPS84vyY'],['Physics Wallah Full Chapter One Shot','https://www.youtube.com/watch?v=Xmjx910G0WI'],['Physics Wallah English NEET One Shot','https://www.youtube.com/watch?v=KWraJdRCmYQ']]},
+ {chapter:2,title:'Force and Motion',pages:'19–47',oneshot:'https://www.youtube.com/watch?v=_23oIDN4BiU',exercise:[
+  ['Physics Inside Out Numericals 2.1–2.5','https://www.youtube.com/watch?v=Ex5tCE-zTfI'],
+  ['Physics Inside Out Numericals 2.6–2.12','https://www.youtube.com/watch?v=2QLAZnUUIT8'],
+  ['Physics Inside Out Examples 2.1–2.5','https://www.youtube.com/watch?v=j8ejmi7oHnI'],
+  ['Atif Ahmad Official Numericals Unit 2','https://www.youtube.com/watch?v=ZuGO6ULOEkk']
+ ],topics:[
+  ['2.1','Scalars','CUT','https://www.youtube.com/watch?v=2vmY3jVqeVg','https://www.youtube.com/watch?v=KCEY_7kkyJs','https://www.youtube.com/watch?v=5JQ0es_cb4g','https://www.youtube.com/watch?v=yKysjTxtGnw'],
+  ['2.2','Vectors','CUT','https://www.youtube.com/watch?v=2vmY3jVqeVg','https://www.youtube.com/watch?v=KCEY_7kkyJs','https://www.youtube.com/watch?v=5JQ0es_cb4g','https://www.youtube.com/watch?v=yKysjTxtGnw'],
+  ['2.3','Product of Two Vectors — Dot Product','','https://www.youtube.com/watch?v=JGnbJMqjhWg','https://www.youtube.com/watch?v=MtXF_mlrncI','https://www.youtube.com/watch?v=8pmQYSiJ1eI','https://www.youtube.com/watch?v=Arxus4I23hM'],
+  ['2.3','Product of Two Vectors — Cross Product','','https://www.youtube.com/watch?v=u5GjFq4xoXA','https://www.youtube.com/watch?v=wCGQhR6UbAA','https://www.youtube.com/watch?v=C2S4VofW4LU','https://www.youtube.com/watch?v=QPLEx-eh3FA'],
+  ['2.4','Equations of Motion','PARTIAL CUT: Graphical derivation deleted','https://www.youtube.com/watch?v=PkcAVmmWzEM','https://www.youtube.com/watch?v=kneQx_vmzlU','https://www.youtube.com/watch?v=RgvGsAgW83U','https://www.youtube.com/watch?v=AxhkozLNDO4'],
+  ['2.5','Motion Under Gravity','','','https://www.youtube.com/watch?v=nkwmEgnGXNo','https://www.youtube.com/watch?v=AjmiPlt9JVA','https://www.youtube.com/watch?v=G0ooGZA_gyc'],
+  ['2.6','Projectile Motion','','https://www.youtube.com/watch?v=Vg1K2e8aeqQ','https://www.youtube.com/watch?v=zke5sJTLoHw','https://www.youtube.com/watch?v=DgHvtZfrhOE','https://www.youtube.com/watch?v=iUi1M7YkDe4','https://www.youtube.com/watch?v=64XCP66W8kQ'],
+  ['2.7','Momentum','','https://www.youtube.com/watch?v=5GFey7FVEtM','https://www.youtube.com/watch?v=8mgnzmdIc-w','https://www.youtube.com/watch?v=IiuoliPTklo','https://www.youtube.com/watch?v=R5_sfvFhcuI'],
+  ['2.8','Elastic and Inelastic Collisions','','https://www.youtube.com/watch?v=J_TKZaBt8yQ','https://www.youtube.com/watch?v=bd3UL-irvC4','https://www.youtube.com/watch?v=--MYA23BlOQ','https://www.youtube.com/watch?v=_FbqYwmiYwI'],
+  ['2.9','Inelastic Collision in One Dimension','','','https://www.youtube.com/watch?v=z3XkbPV6mI4','','https://www.youtube.com/watch?v=WzsSOqYLFQg'],
+  ['2.10','Elastic Collision in Two Dimensions','CUT','','https://www.youtube.com/watch?v=C9__lycxsno','','https://www.youtube.com/watch?v=_l2H_Jh7-y0'],
+  ['2.11','Inelastic Collision in Two Dimensions','CUT','','https://www.youtube.com/watch?v=uA39ZN2OQSA','','https://www.youtube.com/watch?v=WzsSOqYLFQg'],
+  ['2.12','Rocket Propulsion','CUT','','https://www.youtube.com/watch?v=VlxQi3Cid0w','','https://www.youtube.com/watch?v=ruw36UrfXn0']
+ ],extras:[['Youth Academy Smart Syllabus One Shot','https://www.youtube.com/watch?v=_23oIDN4BiU'],['Physics Wallah Motion in a Plane','https://www.youtube.com/watch?v=U-tlb7_vnhM'],['Physics Wallah Laws of Motion','https://www.youtube.com/watch?v=8THKAHMMwY8']]},
+ {chapter:3,title:'Circular and Rotational Motion',pages:'48–68',oneshot:'https://www.youtube.com/watch?v=tyVi9CiY58Q',exercise:[
+  ['Physics Inside Out Numericals 3.1–3.5','https://www.youtube.com/watch?v=PESdCzKKN5c'],
+  ['Physics Inside Out Numericals 3.6–3.10','https://www.youtube.com/watch?v=RAS-86wVGFw'],
+  ['Physics Inside Out Short Questions','https://www.youtube.com/watch?v=tXDMhZp7ypU'],
+  ['Physics Inside Out CRQs','https://www.youtube.com/watch?v=uzGdUYd47Z8'],
+  ['Physics Inside Out MCQs','https://www.youtube.com/watch?v=6hAM9gaNxjQ'],
+  ['Atif Ahmad Official Numericals Unit 4','https://www.youtube.com/watch?v=7-Tnpvwd-Zs'],
+  ['Atif Ahmad Official Exercise Questions Unit 4','https://www.youtube.com/watch?v=ilbR7h1IJ40']
+ ],topics:[
+  ['3.1','Angular Measurements','','https://www.youtube.com/watch?v=QP-rQ0CKnv0','https://www.youtube.com/watch?v=zJnvUTigX1E','https://www.youtube.com/watch?v=OJmb3Nt0be8','https://www.youtube.com/watch?v=JxttUGnNuCU','https://www.youtube.com/watch?v=qPJvOoYdq0k','https://www.youtube.com/watch?v=M0lhmfrMSuE'],
+  ['3.2','Centripetal Force','PARTIAL CUT: Applications deleted','https://www.youtube.com/watch?v=DlGXmXRxaIk','https://www.youtube.com/watch?v=Q-eARJpHDdM','https://www.youtube.com/watch?v=RLPLIK986Xc','https://www.youtube.com/watch?v=Wt9_bvjCFf0'],
+  ['3.3','Artificial Satellites','','https://www.youtube.com/watch?v=Gpd_kt2xgf8','https://www.youtube.com/watch?v=NcnGmf_HLuQ','https://www.youtube.com/watch?v=LHV2npZQhio','https://www.youtube.com/watch?v=JD72ZSFf0nE','https://www.youtube.com/watch?v=Gu-kXqLRc9I','https://www.youtube.com/watch?v=M9TUuLdYbsw'],
+  ['3.4','Moment of Inertia','','https://www.youtube.com/watch?v=8_LB_mmoamA','https://www.youtube.com/watch?v=AY6KacpDK9k','https://www.youtube.com/watch?v=b-5nXD73tTU','https://www.youtube.com/watch?v=HcNgEXuYT3k','https://www.youtube.com/watch?v=pFrvz1bqceg'],
+  ['3.5','Angular Momentum','','https://www.youtube.com/watch?v=zvbMsIi6LyM','https://www.youtube.com/watch?v=7A35Kq-s8dY','https://www.youtube.com/watch?v=eMgL3ct0tqs','https://www.youtube.com/watch?v=r-l0R0Cqst8'],
+  ['3.6','Law of Conservation of Angular Momentum','PARTIAL CUT: Flywheel and Gyroscope deleted','https://www.youtube.com/watch?v=UKOPftOSCEk','https://www.youtube.com/watch?v=RErvSfeLs0E','https://www.youtube.com/watch?v=IADWTPy3d7w','https://www.youtube.com/watch?v=8utUFjNarDI']
+ ],extras:[['Youth Academy Chapter One Shot','https://www.youtube.com/watch?v=tyVi9CiY58Q'],['Physics Wallah Circular Motion','https://www.youtube.com/watch?v=nsSeTLT3UF8'],['Physics Wallah Rotational Motion','https://www.youtube.com/watch?v=UsHUxG90f_4']]}
+];
+function physicsVideoId(url) {
+ const m = String(url || '').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+ return m ? m[1] : '';
+}
+function physicsVideoCard(title, url, label) {
+ const id = physicsVideoId(url);
+ const thumb = id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '';
+ return '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="group flex gap-3 rounded-xl border p-2.5 hover:shadow-sm transition" style="border-color:var(--border-soft);background:var(--bg-card-subtle)">' +
+  (thumb ? '<img loading="lazy" src="' + thumb + '" alt="" class="w-28 sm:w-36 aspect-video object-cover rounded-lg bg-slate-200" onerror="this.src=\'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg\'">' : '<div class="w-28 aspect-video rounded-lg bg-slate-200 flex items-center justify-center">▶</div>') +
+  '<span class="min-w-0 flex-1 self-center"><span class="block text-[10px] uppercase tracking-wide font-bold text-slate-500">' + esc(label || 'YouTube lecture') + '</span><span class="block text-sm font-semibold ink-primary leading-snug">' + esc(title) + '</span><span class="block text-xs mt-1" style="color:var(--accent-primary)">Watch on YouTube ↗</span></span></a>';
+}
+function renderPhysicsVideoLectures() {
+ const chapters = PHYSICS_VIDEO_CATALOG.map(ch => {
+  const topics = ch.topics.map(t => {
+   const code=t[0], title=t[1], cut=t[2], links=t.slice(3,6).filter(Boolean), concept=t[6], extras=t.slice(7).filter(Boolean);
+   const syllabusQuery=encodeURIComponent('Class 11 Physics PECTAA Punjab Board ' + ch.title + ' ' + code + ' ' + title + ' lecture');
+   const conceptQuery=encodeURIComponent(title + ' physics concept explanation lecture');
+   const allSyllabus=links.map((url,i)=>physicsVideoCard(['PGC','Physics Inside Out','Atif Ahmad Official'][['https://www.youtube.com/watch?v='+physicsVideoId(url)].length-1] || 'Syllabus lecture',url,'Syllabus lecture')).join('');
+   const labelled=links.map((url,i)=>physicsVideoCard(['PGC','Physics Inside Out','Atif Ahmad Official'][i] || 'Syllabus lecture',url,'Syllabus lecture')).join('');
+   const conceptCards=(concept ? physicsVideoCard('Concept explanation: '+title,concept,'Concept lecture • Physics Wallah') : '') + extras.map((u,i)=>physicsVideoCard('Additional concept part '+(i+1),u,'Concept lecture • Physics Wallah')).join('');
+   const badge=cut ? '<span class="inline-flex text-[10px] font-bold px-2 py-1 rounded-full bg-rose-100 text-rose-700">'+esc(cut)+'</span>' : '';
+   return '<article class="cozy-card rounded-2xl p-3 sm:p-4 space-y-3"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-extrabold text-slate-500">'+esc(code)+'</span><h3 class="font-bold ink-primary text-sm flex-1">'+esc(title)+'</h3>'+badge+'</div>' +
+    (cut ? '<p class="text-xs text-rose-700">Kept in textbook order for reference; this content is excluded or partly excluded from the Smart Syllabus.</p>' : '') +
+    '<div class="space-y-2"><p class="text-xs font-bold ink-secondary">📘 Syllabus lectures</p>'+(labelled || '<p class="text-xs ink-muted">No verified direct syllabus video supplied for this topic.</p>')+
+    '<a class="inline-flex text-xs font-bold px-3 py-2 rounded-lg border" style="border-color:var(--border-soft);color:var(--accent-primary)" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query='+syllabusQuery+'">🔎 Find more syllabus lectures ↗</a></div>'+
+    '<div class="space-y-2"><p class="text-xs font-bold ink-secondary">🧠 Concept lecture</p>'+(conceptCards || '<p class="text-xs ink-muted">No direct concept video supplied.</p>')+
+    '<a class="inline-flex text-xs font-bold px-3 py-2 rounded-lg border" style="border-color:var(--border-soft);color:var(--accent-primary)" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query='+conceptQuery+'">🔎 Explore this concept on YouTube ↗</a></div></article>';
+  }).join('');
+  const extras=ch.extras.map(x=>physicsVideoCard(x[0],x[1],'Chapter overview / One Shot')).join('')+ch.exercise.map(x=>physicsVideoCard(x[0],x[1],'Exercise & numericals')).join('');
+  return '<section class="space-y-3"><details open class="cozy-card rounded-2xl p-3 sm:p-4"><summary class="cursor-pointer list-none flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center">'+ch.chapter+'</span><span class="flex-1 min-w-0"><span class="block font-extrabold ink-primary">Chapter '+ch.chapter+': '+esc(ch.title)+'</span><span class="block text-xs ink-muted">Pages '+ch.pages+' • '+ch.topics.length+' listed topics</span></span><span class="text-xs" style="color:var(--accent-primary)">Expand⌄</span></summary><div class="mt-4 space-y-3">'+
+   '<div class="cozy-card rounded-xl p-3"><p class="font-bold text-sm ink-primary mb-2">🎬 Chapter overview</p>'+physicsVideoCard('Full chapter according to Smart Syllabus',ch.oneshot,'Youth Academy • Sir Usama')+'</div>'+
+   '<div class="space-y-3">'+topics+'</div><details class="rounded-xl border p-3" style="border-color:var(--border-soft)"><summary class="font-bold text-sm cursor-pointer ink-primary">📚 Exercise, numericals & more chapter videos</summary><div class="space-y-2 mt-3">'+extras+'</div></details></div></details></section>';
+ }).join('');
+ return '<section class="max-w-4xl mx-auto space-y-5"><header class="space-y-2"><div class="flex items-center gap-2"><span class="text-2xl">🎥</span><h1 class="text-2xl font-extrabold ink-primary">Video Lectures</h1></div><p class="text-sm ink-secondary">Class 11 Physics • PECTAA Smart Syllabus 2026–27 • Chapters 1–3</p><div class="cozy-card rounded-xl p-3 text-xs ink-secondary">Each topic includes up to three syllabus sources, one concept source, and two YouTube search options. Some listed topics are marked CUT or PARTIAL CUT.</div></header><div class="flex items-center justify-between gap-2"><button data-nav="subject" data-subject-id="physics" class="text-xs font-bold px-3 py-2 rounded-lg border" style="border-color:var(--border-soft)">← Physics subject</button><span class="text-xs ink-muted">First batch • 3 chapters</span></div>'+chapters+'</section>';
 }
 
 function renderSubject() {
@@ -5730,6 +5822,7 @@ function attachViewListeners() {
   // Profile page listeners
   const profileAdminBtn = document.getElementById('profileAdminSettingsBtn');
   if (profileAdminBtn) profileAdminBtn.onclick = openAdminLogin;
+  document.querySelectorAll('[data-subject-id]').forEach(btn => { btn.onclick = () => navigate('subject', { subjectId: btn.getAttribute('data-subject-id') }); });
   const librarySearchInput = document.getElementById('librarySearch');
   if (librarySearchInput) librarySearchInput.oninput = () => {
     const query = librarySearchInput.value.trim().toLowerCase();
