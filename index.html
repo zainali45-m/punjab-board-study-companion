@@ -473,6 +473,18 @@
       #launchIntro { transition:none; }
     }
 
+    /* Keep the Digital Library visually static: no entrance effects, transitions,
+       or animated descendants while this view is open. */
+    #appRoot[data-rendered-view="library"],
+    #appRoot[data-rendered-view="library"] *,
+    #appRoot[data-rendered-view="library"] *::before,
+    #appRoot[data-rendered-view="library"] *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+      caret-color: transparent;
+    }
+
     .fade-in { animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
