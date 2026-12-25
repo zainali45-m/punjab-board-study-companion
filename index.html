@@ -4181,14 +4181,6 @@ function renderProfileView() {
           <i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i>
         </button>
 
-        <button type="button" id="profileLibraryAdminBtn" class="w-full px-5 py-4 flex items-center justify-between text-left hover:opacity-85 transition" style="border-color: var(--border-soft);">
-          <div class="flex items-center gap-3">
-            <i data-lucide="library" class="w-4 h-4" style="color: var(--accent-primary);"></i>
-            <div><div class="text-sm font-semibold ink-primary">Digital Library Management</div><div class="text-xs ink-muted">Google-authenticated resource management</div></div>
-          </div>
-          <i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i>
-        </button>
-
         <button type="button" id="profileLogoutBtn" class="w-full px-5 py-4 flex items-center justify-between text-left text-rose-600 hover:opacity-85 transition" style="border-color: var(--border-soft);">
           <div class="flex items-center gap-3">
             <i data-lucide="log-out" class="w-4 h-4"></i>
@@ -4311,6 +4303,33 @@ function renderSubjectTextbookLinks(subjectId) {
   return '<div class="mt-3 flex flex-wrap gap-2">' + links.map(x =>
     '<a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold border" style="border-color:var(--border-soft);background:var(--bg-card-subtle);color:var(--ink-primary)">📘 ' + esc(x.title) + ' ↗</a>'
   ).join('') + '</div>';
+}
+
+function renderDigitalLibrary() {
+  const entries = Object.entries(SUBJECT_TEXTBOOK_LINKS).flatMap(([subjectId, links]) =>
+    links.map(link => ({ subjectId, title: link.title, url: link.url }))
+  );
+  return `
+    <section class="fade-in max-w-4xl mx-auto space-y-5">
+      <header>
+        <div class="flex items-center gap-2"><span class="text-2xl">📚</span><h1 class="text-2xl font-extrabold ink-primary">Digital Library</h1></div>
+        <p class="text-sm ink-secondary mt-1">Class 11 textbooks — open directly in Google Drive.</p>
+      </header>
+      <div class="cozy-card rounded-2xl p-3">
+        <input id="librarySearch" type="search" placeholder="Search textbooks or subjects..." aria-label="Search textbooks" class="w-full px-3 py-3 rounded-xl border text-sm ink-primary" style="background:var(--bg-card);border-color:var(--border-soft)">
+      </div>
+      <div id="libraryPdfList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        ${entries.map(item => {
+          const subject = SUBJECTS.find(x => x.id === item.subjectId);
+          const subjectName = subject ? subject.name : item.subjectId;
+          return `<article class="cozy-card rounded-2xl p-4 flex flex-col gap-3" data-library-search="${esc((item.title+' '+subjectName).toLowerCase())}">
+            <div><h2 class="font-bold ink-primary">${esc(item.title)}</h2><p class="text-xs ink-muted mt-1">${esc(subjectName)}</p></div>
+            <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-primary rounded-xl py-2.5 px-3 text-center text-xs font-bold">Open PDF ↗</a>
+          </article>`;
+        }).join('')}
+      </div>
+    </section>
+  `;
 }
 
 function renderSubject() {
@@ -5693,9 +5712,13 @@ function attachViewListeners() {
   // Profile page listeners
   const profileAdminBtn = document.getElementById('profileAdminSettingsBtn');
   if (profileAdminBtn) profileAdminBtn.onclick = openAdminLogin;
-  const profileLibraryAdminBtn = document.getElementById('profileLibraryAdminBtn');
-  if (profileLibraryAdminBtn) profileLibraryAdminBtn.onclick = openLibraryAdmin;
-
+  const librarySearchInput = document.getElementById('librarySearch');
+  if (librarySearchInput) librarySearchInput.oninput = () => {
+    const query = librarySearchInput.value.trim().toLowerCase();
+    document.querySelectorAll('[data-library-search]').forEach(card => {
+      card.classList.toggle('hidden', !card.getAttribute('data-library-search').includes(query));
+    });
+  };
   const pForm = document.getElementById('profileEditForm');
   if (pForm) pForm.onsubmit = (e) => {
     e.preventDefault();
