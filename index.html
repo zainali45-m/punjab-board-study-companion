@@ -4353,6 +4353,235 @@ function renderDigitalLibrary() {
 }
 
 
+const BIOLOGY_VIDEO_CATALOG = [
+ {chapter:1,title:'Biodiversity and Classification',cuts:'“How are Archaea unique?” (pp. 2–3), 1.2 Taxonomic Hierarchy, 1.5 Classification of Vertebrates, 1.6 Classification of Viruses, 1.7 Biodiversity, 1.8 Species and Speciation.',oneshots:[
+  ['Power of Knowledge Academy — New Book','https://www.youtube.com/watch?v=p0Vky7-YbhY'],
+  ['PW / Uday — Biological Classification','https://www.youtube.com/watch?v=soS6dnpNSIg'],
+  ['PW NEET — Biological Classification','https://www.youtube.com/watch?v=6ZAttkFaQ1I'],
+  ['PW NEET — Plant & Animal Kingdom','https://www.youtube.com/watch?v=kyG9dH681Ao']
+ ],topics:[
+  ['Three Domain System','', 'https://www.youtube.com/watch?v=h2RNeyeHJl4','https://www.youtube.com/watch?v=X3MLKK--QBY','https://www.youtube.com/watch?v=cMyowABmnIc'],
+  ['Intro to Biodiversity & Classification','','https://www.youtube.com/watch?v=whBAqIepc7g'],
+  ['Classification of Kingdom Animalia / Porifera','','https://www.youtube.com/watch?v=WxXBve9n-3Q','https://www.youtube.com/watch?v=xABWEmFyhB4']
+ ],exercise:[
+  ['Full Exercise Solution','https://www.youtube.com/watch?v=iQu92YfdDIo'],
+  ['Short Questions — AIMS by Asim Ansari','https://www.youtube.com/watch?v=2lrhSD-_z_g'],
+  ['MCQs — AIMS by Asim Ansari','https://www.youtube.com/watch?v=OYmTw5merdo']
+ ]},
+ {chapter:2,title:'Bacteria and Viruses',cuts:'2.3 Motility in Bacteria, 2.5 Bacteria: Ecology and Diversity, 2.6 Importance of Bacteria.',oneshots:[
+  ['Power of Knowledge Academy — New Book (skip 2.3, 2.5, 2.6)','https://www.youtube.com/watch?v=_zjfzuMhUZ4']
+ ],topics:[
+  ['Structure of Bacteria & Cell Wall','','https://www.youtube.com/watch?v=HXiA4nQoWMo'],
+  ['Cell Membrane, Cytoplasm & Genetic Material','','https://www.youtube.com/watch?v=8gyKsrr80ww'],
+  ['Structure of Bacteria','','https://www.youtube.com/watch?v=g3jfQw4G60Y'],
+  ['Endospore Formation in Bacteria (2.2)','','https://www.youtube.com/watch?v=s1JgYAQux0U'],
+  ['Structure of Viruses & Bacteriophage','','https://www.youtube.com/watch?v=yJyTjLl66Gc'],
+  ['Bacteriophage & HIV Virus','','https://www.youtube.com/watch?v=otIjfVqMT5Q'],
+  ['Bacteriophage & HIV','','https://www.youtube.com/watch?v=pJUGEkvykKM'],
+  ['Importance of Bacteria [CUT]','CUT','https://www.youtube.com/watch?v=DFgz6evfOGk']
+ ],exercise:[['Exercise MCQs — PECTAA','https://www.youtube.com/watch?v=LQY4eLan9Nk']]},
+ {chapter:3,title:'Cells and Subcellular Organelles',cuts:'3.1 Cells – The Basic Unit of Life, 3.2 Cell Theory, 3.3 Microscopy, Techniques to study plasma membrane, Difference between Eukaryotic & Prokaryotic Cells.',oneshots:[
+  ['Power of Knowledge Academy — New Book','https://www.youtube.com/watch?v=7nSljyAUk9c'],
+  ['PW / Uday — Cell: The Unit of Life','https://www.youtube.com/watch?v=6rpCt0IKMzo'],
+  ['PW English Medium — Cell: The Unit of Life','https://www.youtube.com/watch?v=bes5PmxoRIc']
+ ],topics:[
+  ['Cell Introduction [CUT]','CUT','https://www.youtube.com/watch?v=YZyJclHWuTc'],
+  ['Plasma Membrane Pt 1','','https://www.youtube.com/watch?v=oEj8E1lXRmc'],
+  ['Cell Membrane Models & Function','','https://www.youtube.com/watch?v=QmvshcO_gNY'],
+  ['Cell Wall Structure & Function','','https://www.youtube.com/watch?v=cOscaoThrfQ'],
+  ['Endoplasmic Reticulum','','https://www.youtube.com/watch?v=uP79TE0hS1s'],
+  ['ER, Golgi & Lysosomes','','https://www.youtube.com/watch?v=eNJLLlpXA_k'],
+  ['ER & Golgi Bodies','','https://www.youtube.com/watch?v=kBp6xcEFpAc'],
+  ['Ribosomes & Golgi Apparatus','','https://www.youtube.com/watch?v=ywMtek_83kI'],
+  ['Mitochondria','','https://www.youtube.com/watch?v=ANV6-aFlcjY'],
+  ['Plastids','','https://www.youtube.com/watch?v=FJ-CXviot4I']
+ ],exercise:[['Short Questions — AIMS by Asim Ansari','https://www.youtube.com/watch?v=bC1Iu6d_Bug']]},
+ {chapter:4,title:'Molecular Biology',cuts:'4.1 Biological Molecules, 4.2 Types of Bonds in Biology, 4.3 Condensation and Hydrolysis, Fig 4.38 & side box, Fig 4.43 (structure of NAD).',oneshots:[['PW NEET — Biomolecules One Shot','https://www.youtube.com/watch?v=BQjXZQ_grOc']],topics:[
+  ['4.1 Biological Molecules [CUT]','CUT','https://www.youtube.com/watch?v=dEybkWPEw0E','https://www.youtube.com/watch?v=XQy40WPUOvI'],
+  ['4.2 Types of Bonds in Biology [CUT]','CUT'],
+  ['4.3 Condensation & Hydrolysis [CUT]','CUT','https://www.youtube.com/watch?v=9AdW-RSVgQs'],
+  ['Water & Its Properties','','https://www.youtube.com/watch?v=MBIyGB8Pb68'],
+  ['Carbon & Importance of Water','','https://www.youtube.com/watch?v=Uz1ooI8tb1Q'],
+  ['Carbohydrates','','https://www.youtube.com/watch?v=m3aLS5z9bCE'],
+  ['Lipids','','https://www.youtube.com/watch?v=HIxhqHaghtY'],
+  ['Role of Lipids in Life','','https://www.youtube.com/watch?v=zkqoTNJgecs'],
+  ['Proteins (standalone lecture)',''],
+  ['Nucleic Acids — DNA & RNA','','https://www.youtube.com/watch?v=UnL0Vyi87dg']
+ ],exercise:[['Full Exercise — ilmkidunya','https://www.youtube.com/watch?v=bLYDJmbt8rA'],['MCQs — AIMS by Asim Ansari','https://www.youtube.com/watch?v=0g05bjevDXo']]},
+ {chapter:5,title:'Enzymes',cuts:'5.4 Factors affecting the rate of enzyme action.',oneshots:[['Physics Wallah — Enzymes Concept Lecture','https://www.youtube.com/watch?v=omV6Y-mlNqE']],topics:[
+  ['Structure & Properties of Enzymes','','https://www.youtube.com/watch?v=V_Pi3gq434A'],
+  ['Enzymes Introduction','','https://www.youtube.com/watch?v=EE4lu8To93w'],
+  ['Active Site of Enzymes','','https://www.youtube.com/watch?v=Ej-lWhrFBRM'],
+  ['Mechanism of Enzyme Action — Lock & Key / Induced Fit','','https://www.youtube.com/watch?v=Dtf-64yciHs'],
+  ['5.4 Factors Affecting Rate of Enzyme Action [CUT]','CUT'],
+  ['Enzyme Inhibition — Competitive & Non-competitive','','https://www.youtube.com/watch?v=pZ-wzGLC9RU'],
+  ['Enzyme Inhibitors','','https://www.youtube.com/watch?v=UymvOoETIX8']
+ ],exercise:[['Solved Exercise + Notes — New Book 2026','https://www.youtube.com/watch?v=qYSL9csFckI']]},
+ {chapter:6,title:'Bioenergetics',cuts:'ATP (Energy Currency), Role of Photosynthetic Pigments / Chlorophylls / Accessory Pigments, Other Organic Molecules as Fuel, 6.3 Photorespiration.',oneshots:[['PW English Medium — Respiration in Plants One Shot','https://www.youtube.com/watch?v=5DzyC7PLBZQ']],topics:[
+  ['Bioenergetics Introduction','','https://www.youtube.com/watch?v=W4asWqJeUKk'],
+  ['ATP: Energy Currency of Cells [CUT]','CUT'],
+  ['Calvin Cycle / Dark Reactions','','https://www.youtube.com/watch?v=Zi2PojAAjzA','https://www.youtube.com/watch?v=SdCJZLj3DXQ'],
+  ['Respiration & Types','','https://www.youtube.com/watch?v=msGc74tAjfc'],
+  ['Glycolysis, Krebs Cycle & ETC','','https://www.youtube.com/watch?v=7BYWv6kXeI8'],
+  ['Electron Transport Chain & Chemiosmosis','','https://www.youtube.com/watch?v=WPbE6AIgDJs'],
+  ['Electron Transport Chain Live Archive','','https://www.youtube.com/watch?v=aJwD-NNHU_o'],
+  ['6.3 Photorespiration [CUT]','CUT']
+ ],exercise:[['Full Exercise — ilmkidunya','https://www.youtube.com/watch?v=c5J7Fq9Vaic'],['Short Questions — AIMS by Asim Ansari','https://www.youtube.com/watch?v=6Pd5mV1OR5Y']]},
+ {chapter:7,title:'Structural and Computational Biology [ENTIRE CHAPTER CUT]',cuts:'Entire unit deleted (pp. 167–176), including all exercise questions.',oneshots:[
+  ['Yousuf Biology Academy — FBISE Chapter 12 One Shot (equivalent)','https://www.youtube.com/watch?v=rwmH8ebFQjQ'],
+  ['Federal Ka Manjan — FBISE Chapter 12 One Shot (equivalent)','https://www.youtube.com/watch?v=uHYDeIJVeBU']
+ ],topics:[
+  ['Structural & Computational Biology Applications','','https://www.youtube.com/watch?v=cDBz5-6gz8o'],
+  ['X-Ray Crystallography','','https://www.youtube.com/watch?v=baGtXAuJsJ4'],
+  ['Computational Biology & Applications','','https://www.youtube.com/watch?v=lAvaNyI0Qrs'],
+  ['Main Areas & Applications','','https://www.youtube.com/watch?v=8Du9KX0IxhE'],
+  ['Sequence Homology','','https://www.youtube.com/watch?v=NJXXTzDLXVc']
+ ],exercise:[
+  ['MCQs [CUT] — AIMS by Asim Ansari','https://www.youtube.com/watch?v=FQPmshSZ45Y'],
+  ['Short Questions [CUT] — AIMS by Asim Ansari','https://www.youtube.com/watch?v=bOUA3mfaJtE'],
+  ['Exercise MCQs [CUT] — GS Academy','https://www.youtube.com/watch?v=KqE-c0djFUA']
+ ]},
+ {chapter:8,title:'Plant Physiology',cuts:'8.1 Nutrition in Plants, 8.3 Support in Plants, 8.4 Water Potential, Plant Growth Regulators (pp. 192–194).',oneshots:[
+  ['PW NEET — Transport in Plants One Shot','https://www.youtube.com/watch?v=9GsBjJhE8bE'],
+  ['PW English Medium — Transport in Plants','https://www.youtube.com/watch?v=Z_q75bD-HuA'],
+  ['PW English Medium — Plant Growth & Development','https://www.youtube.com/watch?v=bB89Uh5Zhoo'],
+  ['Physics Wallah — Plant Growth & Development','https://www.youtube.com/watch?v=0aOz7MNeyto']
+ ],topics:[
+  ['8.1 Nutrition in Plants [CUT]','CUT','https://www.youtube.com/watch?v=p97oV_htvT8'],
+  ['Transpiration','','https://www.youtube.com/watch?v=89uRDuj0Xm0'],
+  ['Transport of Water & Xylem','','https://www.youtube.com/watch?v=SMQmUFsOdFc','https://www.youtube.com/watch?v=meUjVtTWm1M'],
+  ['Transport of Food & Phloem','','https://www.youtube.com/watch?v=z6uOcoXAqR8'],
+  ['Translocation of Organic Solutes','','https://www.youtube.com/watch?v=AlfGLmKd7Bo'],
+  ['TACT Theory','','https://www.youtube.com/watch?v=B4NJ3EPiKc8'],
+  ['Transport in Plants (2025 Syllabus)','','https://www.youtube.com/watch?v=JdY-ikNmqDc'],
+  ['8.3 Support in Plants [CUT]','CUT','https://www.youtube.com/watch?v=VLazPC0Hxqc'],
+  ['8.4 Water Potential [CUT]','CUT','https://www.youtube.com/watch?v=2eCFwp2mGVM','https://www.youtube.com/watch?v=U9PvK6Vu3VU','https://www.youtube.com/watch?v=fVb7oPOEm8E'],
+  ['Osmoregulation in Plants','','https://www.youtube.com/watch?v=0-CQQan6yPk'],
+  ['Osmotic Adjustment in Plants','','https://www.youtube.com/watch?v=wwa4UObu3Js'],
+  ['Plant Growth Regulators [CUT]','CUT','https://www.youtube.com/watch?v=cnDriOWZjdY','https://www.youtube.com/watch?v=NuKjZP0tTLU'],
+  ['Movements in Plants','','https://www.youtube.com/watch?v=915jBBmw51w'],
+  ['Turgor / Rapid / Sleep Movement','','https://www.youtube.com/watch?v=KZZbrLpoa88']
+ ],exercise:[
+  ['MCQs — AIMS by Asim Ansari','https://www.youtube.com/watch?v=1B357YqsM5c'],
+  ['Short Questions — AIMS by Asim Ansari','https://www.youtube.com/watch?v=dejyjCiTr4Q'],
+  ['Exercise MCQs — GS Academy','https://www.youtube.com/watch?v=rLUvPaTGsss'],
+  ['Inquisitive Questions — Science Teaching Zone','https://www.youtube.com/watch?v=w1ZNUW-lIuQ']
+ ]},
+ {chapter:9,title:'Human Digestive System',cuts:'Storage and Metabolic Role of the Liver (p. 212).',oneshots:[
+  ['PW English Medium — Digestion & Absorption One Shot','https://www.youtube.com/watch?v=mOSFdHBFe3Q'],
+  ['PW / Competition Wallah — Digestion & Absorption','https://www.youtube.com/watch?v=-W_EToy8P_c']
+ ],topics:[
+  ['Digestion in Man','','https://www.youtube.com/watch?v=4M2Cp0fhgeo'],
+  ['Human Digestive System Intro','','https://www.youtube.com/watch?v=9XNbZ2Q9gFY'],
+  ['Human Digestive System Overview','','https://www.youtube.com/watch?v=YeIuR_twL3A'],
+  ['Digestion Part 1 Summary','','https://www.youtube.com/watch?v=_OBIG5F4zi8'],
+  ['Stages of Food Processing','','https://www.youtube.com/watch?v=24GA-NBvsG8'],
+  ['3D Model Explanation','','https://www.youtube.com/watch?v=XyS579c2_HU'],
+  ['Oral Cavity','','https://www.youtube.com/watch?v=1XnWTtEZBxM'],
+  ['Oral Cavity Digestion','','https://www.youtube.com/watch?v=F-52iAoFOiI'],
+  ['Oral Cavity (PTB 2025)','','https://www.youtube.com/watch?v=Szces8aObvY'],
+  ['Pharynx & Oesophagus','','https://www.youtube.com/watch?v=1OGVmz3nLdc'],
+  ['Stomach Structure & Function','','https://www.youtube.com/watch?v=VAvi1ZPwCio'],
+  ['Stomach','','https://www.youtube.com/watch?v=IU3NFB89bKo'],
+  ['Digestion in Stomach','','https://www.youtube.com/watch?v=CtFi6IlRsAU'],
+  ['Small Intestine','','https://www.youtube.com/watch?v=6Wg01ZQAH0g'],
+  ['Digestion in Small Intestine','','https://www.youtube.com/watch?v=AJewWdMk-0k'],
+  ['Large Intestine','','https://www.youtube.com/watch?v=wIxuz6KhoXI','https://www.youtube.com/watch?v=l7VFN_jIqhQ','https://www.youtube.com/watch?v=SNH5e8-1z4c'],
+  ['Digestion in Large Intestine','','https://www.youtube.com/watch?v=zGASyvraROs'],
+  ['Accessory Glands — Pancreas & Liver [PARTIAL CUT]','PARTIAL CUT','https://www.youtube.com/watch?v=MLX-2CtAiiE'],
+  ['Bile & Pancreatic Juice','','https://www.youtube.com/watch?v=_acinADnWpo'],
+  ['Liver & Role in Digestion [PARTIAL CUT]','PARTIAL CUT','https://www.youtube.com/watch?v=1S_enva51WM'],
+  ['Pancreas & Functions','','https://www.youtube.com/watch?v=GodDC0HznoA'],
+  ['Digestive Disorders — Dyspepsia, Ulcer, Obesity','','https://www.youtube.com/watch?v=Rny5VR1wzfE']
+ ],exercise:[
+  ['MCQs — AIMS by Asim Ansari','https://www.youtube.com/watch?v=uOQVOVykQno'],
+  ['Short Questions — AIMS by Asim Ansari','https://www.youtube.com/watch?v=lXBwUGvIbiE'],
+  ['Short Questions — Science Teaching Zone','https://www.youtube.com/watch?v=dkZRAGBGWKg'],
+  ['Inquisitive Questions — Science Teaching Zone','https://www.youtube.com/watch?v=KZg-k9Pe6iU']
+ ]},
+ {chapter:10,title:'Human Respiratory System',cuts:'Properties of the Respiratory Surface (p. 216), 10.2 Transport of Gases (pp. 221–223), Otitis media (p. 226).',oneshots:[
+  ['PW NEET — 31-Min Quick Revision','https://www.youtube.com/watch?v=bDhcqW8dYj8'],
+  ['PW NEET — Ummeed One Shot','https://www.youtube.com/watch?v=ypouC2noR50'],
+  ['PW NEET — Crash Course One Shot','https://www.youtube.com/watch?v=XGOyzVsTLts'],
+  ['PW Arjuna NEET — Full Chapter','https://www.youtube.com/watch?v=dh2ed_ZVtk4']
+ ],topics:[
+  ['Properties of the Respiratory Surface [CUT]','CUT'],
+  ['Respiratory System Anatomy','','https://www.youtube.com/watch?v=Gutx5fUmrzE'],
+  ['Upper Respiratory Tract','','https://www.youtube.com/watch?v=_7FW18AXWzM'],
+  ['Mechanism of Breathing / Ventilation','','https://www.youtube.com/watch?v=OYvNdB0TsK0'],
+  ['Mechanism & Regulation of Breathing','','https://www.youtube.com/watch?v=fXPqVeuom_M'],
+  ['10.2 Transport of Gases [CUT]','CUT','https://www.youtube.com/watch?v=OnF18mA_Mvs'],
+  ['Respiratory Pigments [CUT]','CUT','https://www.youtube.com/watch?v=aTYhhOQCnLk'],
+  ['Respiratory Disorders [PARTIAL CUT: Otitis media]','PARTIAL CUT','https://www.youtube.com/watch?v=FJv1A5mx21g']
+ ],exercise:[
+  ['Full Exercise — ilmkidunya','https://www.youtube.com/watch?v=2IzXYBnqiSI'],
+  ['MCQs — AIMS by Asim Ansari','https://www.youtube.com/watch?v=prtpzlYz4Zk'],
+  ['Exercise Questions — AIMS by Asim Ansari','https://www.youtube.com/watch?v=ci94uY7O9-4'],
+  ['Solved Long Questions — Science Teaching Zone','https://www.youtube.com/watch?v=jLxOui_zVWQ'],
+  ['Inquisitive Questions — Science Teaching Zone','https://www.youtube.com/watch?v=yUXujLfgIao']
+ ]},
+ {chapter:11,title:'Human Circulatory System',cuts:'11.2 Blood Vessels (pp. 238–242), 11.4 Cardiovascular Disorders (pp. 246–249).',oneshots:[
+  ['PW / Uday — Body Fluids & Circulation','https://www.youtube.com/watch?v=Y6BuLZ5-FDs'],
+  ['PW NEET — Body Fluids & Circulation','https://www.youtube.com/watch?v=zNTcdab8bB4'],
+  ['PW NEET — Human Heart in 1 Shot','https://www.youtube.com/watch?v=wSCLskWuDdc']
+ ],topics:[
+  ['Introduction to Circulatory System','','https://www.youtube.com/watch?v=EX9aeSaIwwU'],
+  ['Structure & Functioning of Heart','','https://www.youtube.com/watch?v=wskvdgCIxsY'],
+  ['Structure of Heart','','https://www.youtube.com/watch?v=XvmIAxKQcBM'],
+  ['Cardiac Cycle','','https://www.youtube.com/watch?v=qengTFXsseg'],
+  ['11.2 Blood Vessels [CUT]','CUT'],
+  ['Lymphatic System','','https://www.youtube.com/watch?v=_MXvg9LreHA'],
+  ['11.4 Cardiovascular Disorders [CUT]','CUT','https://www.youtube.com/watch?v=iHgFeg-aqw8','https://www.youtube.com/watch?v=ZhzOS4CLf0Q']
+ ],exercise:[
+  ['Full Exercise — ilmkidunya','https://www.youtube.com/watch?v=By5IHhlJQSU'],
+  ['Exercise Questions — AIMS by Asim Ansari','https://www.youtube.com/watch?v=2SKQMBY29WY']
+ ]},
+ {chapter:12,title:'Human Skeletal and Muscular Systems',cuts:'Bone Development (pp. 257–258), 12.2 Disorders of Skeletal System (pp. 266–270), Difference between Tetany & Tetanus (p. 277).',oneshots:[['PW English Medium — Locomotion & Movement One Shot','https://www.youtube.com/watch?v=FJKmO2pIAvc']],topics:[
+  ['Axial Skeleton [PARTIAL CUT: Bone Development]','PARTIAL CUT','https://www.youtube.com/watch?v=0Eh0usoBfF4'],
+  ['Human Skeleton','','https://www.youtube.com/watch?v=4ZvleSuEz34'],
+  ['Joints & Types','','https://www.youtube.com/watch?v=5CUP6rp84lw'],
+  ['Skeletal Muscles at Moveable Joints','','https://www.youtube.com/watch?v=DdMDDy7MlZg'],
+  ['Joints & Disorders','','https://www.youtube.com/watch?v=8t-ZTaVnU-o'],
+  ['12.2 Disorders of Skeletal System [CUT]','CUT'],
+  ['Structure of Skeletal Muscles','','https://www.youtube.com/watch?v=vx_pS4ruQrU'],
+  ['Mechanism of Muscle Contraction','','https://www.youtube.com/watch?v=PJEJtdzlLns','https://www.youtube.com/watch?v=IMAL97AER38'],
+  ['Muscle Disorders','','https://www.youtube.com/watch?v=wRJycgcI-kY'],
+  ['Difference between Tetany & Tetanus [CUT]','CUT','https://www.youtube.com/watch?v=A407BPtjc3s']
+ ],exercise:[
+  ['Exercise Questions — AIMS by Asim Ansari','https://www.youtube.com/watch?v=Kc2GKNqPJn0'],
+  ['Important Long & Short Questions — Science Teaching Zone','https://www.youtube.com/watch?v=467WEMLisPE'],
+  ['Important Long Questions — ilmkidunya','https://www.youtube.com/watch?v=5e47V5NmNYI'],
+  ['Important Short Questions — ilmkidunya','https://www.youtube.com/watch?v=LpQEnnD8P4I']
+ ]}
+];
+function renderBiologyVideoLectures() {
+ const level=state.videoLevel||'chapters', key=Number(state.videoChapterKey||1);
+ const ch=BIOLOGY_VIDEO_CATALOG.find(x=>x.chapter===key);
+ const back=(label)=>'<button data-video-back class="inline-flex items-center gap-2 text-sm font-bold px-3 py-2 rounded-lg border" style="border-color:var(--border-soft)">← '+label+'</button>';
+ const shell=(heading,desc,content,backLabel)=>'<section class="max-w-4xl mx-auto space-y-5"><header><div class="flex items-center gap-2"><span class="text-2xl">🎥</span><h1 class="text-2xl font-extrabold ink-primary">'+heading+'</h1></div><p class="text-sm ink-secondary mt-1">'+desc+'</p></header>'+(backLabel?back(backLabel):'')+content+'</section>';
+ if(level==='chapters'){
+  const cards=BIOLOGY_VIDEO_CATALOG.map(x=>'<button type="button" data-video-chapter="'+x.chapter+'" class="cozy-card rounded-xl p-4 text-left flex items-center gap-3 w-full hover:shadow-sm transition"><span class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 font-extrabold flex items-center justify-center">'+x.chapter+'</span><span class="flex-1 min-w-0"><span class="block font-bold ink-primary">Chapter '+x.chapter+': '+esc(x.title)+'</span><span class="block text-xs ink-muted">'+x.topics.length+' topics • '+(x.chapter===7?'Entire chapter deleted':'Smart Syllabus topics and resources')+'</span></span><i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i></button>').join('');
+  return shell('Biology — Chapters','Select a chapter. The subject list has been replaced by its chapters.','<div class="space-y-3">'+cards+'</div>','All subjects');
+ }
+ if(!ch){state.videoLevel='chapters';return renderBiologyVideoLectures();}
+ if(level==='topics'){
+  const rows=ch.topics.map((t,i)=>'<button type="button" data-video-topic="'+i+'" class="cozy-card rounded-xl p-4 text-left flex items-center gap-3 w-full hover:shadow-sm transition"><span class="flex-1 min-w-0"><span class="block text-xs font-extrabold text-slate-500">TOPIC '+(i+1)+'</span><span class="block font-semibold ink-primary text-sm">'+esc(t[0])+'</span>'+(t[1]?'<span class="inline-flex mt-1 text-[10px] font-bold px-2 py-1 rounded-full bg-rose-100 text-rose-700">'+esc(t[1])+'</span>':'')+'</span><i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i></button>').join('');
+  const resources='<button type="button" data-video-topic="@oneshot" class="cozy-card rounded-xl p-4 text-left font-bold w-full">🎬 Full chapter one shots</button><button type="button" data-video-topic="@exercise" class="cozy-card rounded-xl p-4 text-left font-bold w-full">📝 Chapter exercise & practice</button>';
+  return shell('Chapter '+key+': '+esc(ch.title),'Select a topic. The chapter list has been replaced by its topics.',(ch.cuts?'<div class="rounded-xl p-3 text-xs bg-rose-50 text-rose-800"><b>PECTAA Smart Syllabus cuts:</b> '+esc(ch.cuts)+'</div>':'')+'<div class="space-y-2">'+rows+resources+'</div>','Chapters');
+ }
+ if(level==='videos'){
+  let title='',urls=[],isResource=false,cut='';
+  if(state.videoTopicKey==='@oneshot'){title='Full chapter one shots';urls=ch.oneshots;isResource=true;}
+  else if(state.videoTopicKey==='@exercise'){title='Chapter exercise & practice';urls=ch.exercise;isResource=true;}
+  else {const t=ch.topics[Number(state.videoTopicKey)];if(!t){state.videoLevel='topics';return renderBiologyVideoLectures();}title=t[0];cut=t[1];urls=t.slice(2).filter(Boolean).map((u,i)=>['Lecture '+(i+1),u]);}
+  const cards=urls.length?urls.map((x,i)=>physicsVideoCard(x[0],x[1],isResource?(state.videoTopicKey==='@oneshot'?'Full chapter lecture':'Exercise / exam practice'):'Biology topic lecture')).join(''):'<p class="text-sm ink-muted">No direct video was supplied for this topic. Use Find more videos below.</p>';
+  const q=encodeURIComponent('Class 11 Biology PECTAA Punjab Board Chapter '+key+' '+ch.title+' '+title);
+  const content='<div class="space-y-3">'+(cut?'<p class="text-xs text-rose-700">'+esc(cut)+' — marked as deleted or partly deleted in the supplied Smart Syllabus notes.</p>':'')+cards+'<a class="inline-flex text-xs font-bold px-3 py-2 rounded-lg border" style="border-color:var(--border-soft);color:var(--accent-primary)" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query='+q+'">🔎 Find more videos ↗</a></div>';
+  return shell(esc(title),'Biology • Chapter '+key+': '+esc(ch.title)+' • Video resources and search.',content,'Topics');
+ }
+ state.videoLevel='chapters';return renderBiologyVideoLectures();
+}
+
 const PHYSICS_VIDEO_CATALOG = [
  {chapter:1,title:'Measurements',pages:'1–18',oneshot:'https://www.youtube.com/watch?v=BRrUPS84vyY',exercise:[
   ['PGC Numericals Part 1','https://www.youtube.com/watch?v=fc-gkK3p87U'],
@@ -4556,6 +4785,8 @@ function physicsVideoCard(title, url, label) {
   '<span class="min-w-0 flex-1 self-center"><span class="block text-[10px] uppercase tracking-wide font-bold text-slate-500">' + esc(label || 'YouTube lecture') + '</span><span class="block text-sm font-semibold ink-primary leading-snug">' + esc(title) + '</span><span class="block text-xs mt-1" style="color:var(--accent-primary)">Watch on YouTube ↗</span></span></a>';
 }
 function renderPhysicsVideoLectures() {
+ const selectedId = state.videoSubjectId || '';
+ if(selectedId==='biology') return renderBiologyVideoLectures();
  const level = state.videoLevel || (state.videoSubjectId ? 'chapters' : 'subjects');
  const selectedId = state.videoSubjectId || '';
  const sub = SUBJECT_MAP[selectedId] || SUBJECTS.find(x=>x.id===selectedId);
