@@ -4582,6 +4582,182 @@ function renderBiologyVideoLectures() {
  state.videoLevel='chapters';return renderBiologyVideoLectures();
 }
 
+
+const COMPUTER_VIDEO_CATALOG = [
+ {unit:1,title:'Introduction to Software Development',cuts:'Cut: 1.5 Graphical Representation of Software Systems. Exercise cuts: MCQ 7; Short Qs 5–6; Long Qs 1, 3, 4.',videos:[
+ ['SDLC Stages','Software Development | SDLC Stages | 11th Computer - Chapter 1 - Lec 1','AcademicsWithAB','kXF5EWCsEWc'],
+ ['SDLC Intro (New Book 2025)','11th Class Computer Ch 1 | Software Development, Introduction to Software Development Life Cycle','ilmkidunyaofficial','j1ZQt_uhCt8'],
+ ['Software Development Methodologies','11th Class Computer Chapter 1 | Software Development Methodologies | 11th Computer New Book 2025','ilmkidunyaofficial','WgZQEnSHLKc'],
+ ['Agile Methodology','Agile Methodology - 11th Class Computer Science','flarecollege','Qq27S9DaJVc'],
+ ['Introduction to Software Development','Introduction to Software Development | Lecture 01 | 1st Year Computer Science | Punjab Board 2025','CSwithSirIqbal','ll51i-MWi44'],
+ ['SDLC Requirements','Software Development Life Cycle (SDLC) - Requirements | Lecture-2 | Computer Science Class 11','CSwithSirIqbal','jjjgPbQqVuo'],
+ ['SDLC Design & Development','SDLC Design & Development Phases | Lecture 03 | Chapter 01 | Class 11 Computer Science','CSwithSirIqbal','vruoPidwLa8'],
+ ['SDLC Testing, Deployment & Maintenance','SDLC - Testing, Deployment & Maintenance | Lec-04 | Ch-01 | Computer Science Class 11','CSwithSirIqbal','dtDmW81gF7A'],
+ ['Project Planning & Management','11th Class Computer Chapter 1 | Project Planning and Management | Class 11th Computer New Book 2025','ilmkidunyaofficial','OlchYDLYfvo'],
+ ['Project Planning & Management (Alt)','Project Planning and Management | Chapter 1 | First Year Computer | 11th Class New Book','MoosaLearningHub','nR375mXcGR8'],
+ ['Version Control','Standalone Class 11 PECTAA video not found','—',''],
+ ['Exercise Long Questions (skip cut LQs 1, 3, 4)','Chapter 1 Solved Exercise Long Questions | 11th Computer - Chapter 1 - Lec 15','AcademicsWithAB','h_w8bzjiKkQ'],
+ ['Important Short Questions','Chapter 1 – Important Short Questions | 11th Computer Science | FA-IT ICS Part 1','AcademicsWithAB','poaeDG1nk3Y'],
+ ['Test Discussion','11th Computer Chapter 1 Test Discussions | Test 1','AcademicsWithAB','YmuhImGwYGM'],
+ ['Full Exercise Solution','Class 11 Computer Chapter 1 Exercise Solution | Introduction to Software Development | new book 2025','DecipheredWithIrfan','HRbVUiAAybI'],
+ ['Solved Exercise (Alt)','11th computer science |chapter 1 |introduction to software development solved exercise','educationforallforum7684','w7dz8NmwhQI'],
+ ['Important Exam Questions','11th class Computer new book 2025 | PCTB | chapter 1 important Question exams 2025','APNAMAKTAB','eCYsNM7L3Ik'],
+ ['Full Chapter One Shot','Not found','—','']
+ ]},
+ {unit:2,title:'Python Programming',cuts:'Cut: 2.8 Object-Oriented Programming; 2.9 Advanced Python Concepts; 2.10 Testing and Debugging (pp. 35–38). Exercise cut: MCQ 6.',videos:[
+ ['Introduction to Python','Introduction to Python | Chapter 2: Python Programming | Computer Class 11 | Lec-02','CSwithSirIqbal','aBIysb-ddp4'],
+ ['Introduction to Python (Alt)','Introduction to Python | 11th Class Computer Science Chapter 2 Python Programming | Qais Ali Khan','QaisAliKhan1','29_G6asO8qo'],
+ ['Variable Naming Rules','Rules to name a Variable | 11th Computer - Ch 2 - Lec 3','AcademicsWithAB','m1lEuiX3I2I'],
+ ['Control Structures (New Book)','11th Class Computer Chapter 2 | Control Structures | Class 11th Computer New Book 2025','ilmkidunyaofficial','40CKEwm4gyc'],
+ ['if / elif / else','if elif else Statement in Python | 11th Computer Chapter 2 - Lec 15','AcademicsWithAB','rY5MCFkRgFc'],
+ ['while Loop','while Loop in Python | Looping Constructs | 11th Computer - Ch 2 - Lec 17A','AcademicsWithAB','UJoLbhTmxSI'],
+ ['for Loop','for Loop in Python | 11th Computer - Chapter 2 - Lec 17B','AcademicsWithAB','iFfaZot2v2g'],
+ ['Loops (while & for)','Loops in Python (while, for loop) | Lecture 11 | ICS 1st Year Computer Science | Punjab Board 2025','CSwithSirIqbal','Zpqvtx3JjMI'],
+ ['Functions & Modules','Functions and Modules in Python | 11th Computer Chapter 2 - Lec 19','AcademicsWithAB','3YvaSudExVo'],
+ ['Modules & Built-in Data Structures','11th Class Computer Chapter 2 | Python Modules and Built in Data Structures | 11th New Book 2025','ilmkidunyaofficial','0i4ojRFiXoE'],
+ ['Built-in Data Structures','11th Class Computer Chapter 2 | Built in Data Structures | Class 11th Computer New Book 2025','ilmkidunyaofficial','FN_EMn8JVQw'],
+ ['Lists in Python','Lists in Python | List Data Structure | 11th Computer - Chapter 2 - Lec 22','AcademicsWithAB','rtE1jb2Lijs'],
+ ['Lists in Python (Alt)','Lists in Python – Data Structures | Lecture 14 | ICS 1st Year | Computer Science | New Syllabus','CSwithSirIqbal','Xdq4Xro9Lyo'],
+ ['Tuples in Python','Tuples in Python | 11th Computer - Ch 2 - Lec 23','AcademicsWithAB','3sGI9iAbn_Q'],
+ ['Tuples Indexing & Slicing','Tuples in Python – Indexing & Slicing Explained | Lecture 15 | ICS 1st Year | Punjab Board 2025','CSwithSirIqbal','yDSgY_z0Osw'],
+ ['Indexing & Slicing Activity','Python Indexing & Slicing Operations | Class Activity | Class 11 Computer Science | New Book 2025','CSwithSirIqbal','mVyNtVOXKPY'],
+ ['Max Value in List Activity','Python Function to Find Maximum Value in List | Class Activity | Class 11 Computer Science','CSwithSirIqbal','4dhkd5vYWAw'],
+ ['File Handling','File Handling in Python | Lecture 19 | Computer Science Class 11 | New Book 2025','CSwithSirIqbal','LE_kNbFUw48'],
+ ['Concept: Complete Python','Python Tutorial For Beginners in Hindi | Complete Python Course','CodeWithHarry','UrsmFxEIp5k'],
+ ['Concept: Strings & Conditionals','Lecture 2 : Strings & Conditional Statements | Python Full Course','shradhaKD','lIId8IDP6TU'],
+ ['Concept: Dictionary & Set','Lecture 4 : Dictionary & Set in Python | Python Full Course','shradhaKD','078tYSD7K8E'],
+ ['Concept: Loops','Lecture 5 : Loops in Python | While & For Loops | Python Full Course','shradhaKD','S73thl0AyFU'],
+ ['Concept: Functions','Lecture 6 : Functions & Recursion in Python | Python Full Course','shradhaKD','OvTH-7ESoRA'],
+ ['Concept: Dictionaries','Dictionaries in Python | Python Tutorial - Day #33','CodeWithHarry','j2G68uQtOwM'],
+ ['Concept: File I/O','File IO in Python | Python Tutorial - Day #49','CodeWithHarry','eDBPlcWYses'],
+ ['Exercise Long Questions','Exercise Long Questions | Class 11 Computer - Chapter 2 - Lec 31','AcademicsWithAB','lskvt191kz8'],
+ ['Exercise Long Questions (Alt)','11th Class Computer Chapter 2 Long Questions | Punjab Board 2025','AcademicsWithAB','1FVqTgp6kAU'],
+ ['Exercise Short Questions','Short Questions | 11th Computer New Book Chapter 2 | Computer Class 11 chapter 2 Exercise | Qais Ali','QaisAliKhan1','jUfWh3bkC50'],
+ ['Solved Exercises','11th Computer Science | Unit 2: Python Programming (2025-2026 New Book) | Solved Exercises','educationforallforum7684','BlJA2b3g0N0'],
+ ['Exercise (PECTAA 2026)','Lecture 17: Exercise: Unit 2: Python Programming: Class 11 Computer Science: PECTAA 2026','syedsafdarhussainshah','IyKFQPWIIbo']
+ ]},
+ {unit:3,title:'Algorithms and Problem Solving',cuts:'Cut: 3.3.3 Complexity Classes (P, NP, NP-hard, NP-complete), pp. 45–46. Exercise cuts: Short Qs 5 & 8; Long Q 1(a, c); MCQs 2–4.',videos:[
+ ['Full Explanation (New Book 2026)','Class 11 Computer Science Chapter 3 | Algorithms and Problem Solving Full Explanation New Book 2026','1stYearTopperPB','vuPjTMOJepI'],
+ ['Computational Problem','Understanding Computational Problem Class 11 Computer Science Chapter 3 Urdu Hindi Lecture 2025','Handle truncated','v-Bhfkc3E0s'],
+ ['Types of Computational Problems','Types of Computational Problems | 1st Year Computer Science Chapter 3 | Class 11 Algorithms','CSwithSirIqbal','p4yITleqXEw'],
+ ['Well-defined vs Ill-defined','Well Defined vs Ill-Defined Problems | 1st Year Computer Science | Lec-3','CSwithSirIqbal','Ez46dK9pO0M'],
+ ['What is an Algorithm?','What is an Algorithm? | 1st Year Computer Science | Punjab Board 2025','CSwithSirIqbal','oP4sjvlZoaY'],
+ ['Generate and Test','Generate and Test Method | Algorithm for Problem Solving | 11th Computer Ch 3 Lec 2','AcademicsWithAB','pcU1St94U3A'],
+ ['Generate and Test (Alt)','Generate and Test Algorithm Explained | Computer Science Class 11','CSwithSirIqbal','nEot4_UE6zQ'],
+ ['Big O Notation','Big O Notation | Algorithm Analysis | 11th Computer - Chapter 3 - Lec 6','AcademicsWithAB','MGpvNIH2E50'],
+ ['Greedy Algorithm','Greedy Algorithm | 11th Computer - Chapter 3 - Lec 8','AcademicsWithAB','gQUFbWcVUS0'],
+ ['Binary Search','Binary Search | Searching Algorithms | 11th Computer - Chapter 3 - Lec 14','AcademicsWithAB','XTzuRYzAGz8'],
+ ['Concept: Time & Space Complexity','Time and Space Complexity | DSA | Jenny’s Lectures','JennysLecturesCSIT','IzGac_ZANqg'],
+ ['Concept: Avoiding TLE','How to avoid TLE | Lecture 25 | Java and DSA Course','JennysLecturesCSIT','ptoPN1TCJ9Q'],
+ ['Concept: DAA One Shot','DAA One Shot Revision | Design and Analysis of Algorithms | Master Theorem, Knapsack, Dijkstra','CodingYugYugOfBharat','cmvsBAEP324'],
+ ['Exercise MCQs & Short Questions (skip cut Qs)','Exercise MCQs Short Questions | 11th Computer - Chapter 3 - Lec 17','AcademicsWithAB','7IGXOyb-mSw'],
+ ['Exercise Long Questions (skip cut parts)','11th Computer | Chapter 3 Exercise Long Questions Discussion | Lecture 18','AcademicsWithAB','a7rIF8u0M8A'],
+ ['Important Long Questions (2026)','11th Computer Chapter 3 Important Long Questions 2026 | Board Exams 2026','AcademicsWithAB','cnS5w3bvXTI'],
+ ['Chapters 3 & 4 Important MCQs/SQs','11th Computer | Chapter 3 & 4 Most Important MCQs & Short Questions - 2026 Exams','AcademicsWithAB','i_Ovemm73-4'],
+ ['Long Questions (Alt)','Long questions | chapter 3 | 11th Computer Science | Algorithms and problem solving','QaisAliKhan1','agjQbXSGY1o'],
+ ['Solved Unit 3 Overview','11th standard computer science | Algorithm & Problem Solving | Computer Science 2025–2026','educationforallforum7684','-tctPDh-OPM'],
+ ['Exercise Solution','11th Class Computer Science – Chapter 3 Exercise Solution','Handle not shown','68tOMnaxgFc']
+ ]},
+ {unit:4,title:'Computational Structures',cuts:'Topics retained in full. Exercise cut: Long Question 1 (p. 55).',videos:[
+ ['Lists / Arrays','Lists | Computational Data Structure | 11th Computer - Chapter 4 - Lec 1','AcademicsWithAB','3_H4vEoEqPs'],
+ ['Lists / Arrays (Alt)','Class 11 Computer Science Chapter 4 Lecture 1','Handle not shown','1mOLvGer2xk'],
+ ['Stacks (Push/Pop)','Stacks | Computational Data Structure | 11th Computer - Ch 4 - Lec 2','AcademicsWithAB','9h_nix4C0aI'],
+ ['Stacks & Queues (New Book)','11th Class Computer Chapter 4 | Stacks, Queue Operations | Class 11th Computer New Book 2025','ilmkidunyaofficial','3OYNnEHeHVc'],
+ ['Queues (Enqueue/Dequeue)','Queue Data Structure | Queues | 11th Computer - Chapter 4 - Lec 3','AcademicsWithAB','ZJF_29sA0FU'],
+ ['Trees','Trees | Tree Data Structure | 11th Computer - Ch 4 - Lec 4','AcademicsWithAB','4t3fgnyExt8'],
+ ['Trees & Graphs (New Book)','11th Class Computer Chapter 4 | Trees, Introduction to Graphs | Class 11th Computer New Book 2025','ilmkidunyaofficial','jowBFArQM4k'],
+ ['Graphs','Graphs | Graph Data Structures | 11th Computer - Ch 4 - Lec 5','AcademicsWithAB','aPdO4LaWexY'],
+ ['Graphs (Alt)','Introduction to Graphs | Types of Graphs Explained | 1st Year Computer Science Chapter 4','CSwithSirIqbal','Le79RbQMX3s'],
+ ['Exercise MCQs & Short Questions','Solved Exercise Chapter 4 Mcqs Short Qs | 11th Computer - Ch 4 - Lec 6','AcademicsWithAB','M7anm5cT0Co'],
+ ['Exercise MCQs (Alt)','Exercise Complete Solved MCQs with Easy Explanation | New 1st Year Computer Book 2025 | Ch 4','LearnWithAkbarAhmed','bqsKDymyO38'],
+ ['Exercise Long Questions (skip cut LQ 1)','11th Computer Chapter 4 Exercise Long Questions Solved','AcademicsWithAB','MG61M2RUzGA'],
+ ['Exercise Long Questions (Alt)','Complete Solved Exercise Long Questions | Computational Structures | New Computer Book 1st Year','LearnWithAkbarAhmed','aAzoQhnpWko'],
+ ['Full Exercise (Alt)','11th Class Computer Chapter 4 | Exercise | Class 11th Computer New Book 2025','ilmkidunyaofficial','DISQ36gpIiw'],
+ ['Solved Exercise (Alt)','11th Computer Science | Chapter 4 | Exercise Solved','Handle not shown','z8FGzlIdbfg'],
+ ['Important Long Questions (2026)','11th Computer - Chapter 4 Long Questions | Important Questions 2026 Exams','AcademicsWithAB','RUE3_4xnqSE'],
+ ['Concept: Stack','Lec-30: Introduction to Stack | PUSH and POP operations | Data Structure','GateSmashers','HRDHgKrYHgU'],
+ ['Concept: Queue','Lec-46: Introduction to Queue Data structure with real life example | Data Structure','GateSmashers','YMzZTTO2MpE']
+ ]},
+ {unit:5,title:'Data Analytics',cuts:'Cut: 5.3 Building Statistical Models; 5.4.1.5 Boxplots (pp. 74–79, 82). Exercise cuts: MCQs 1, 4, 5, 7, 8; Short Qs 1–2; Long Qs 1–2.',videos:[
+ ['Mean / Median / Mode','Measures of Central Tendency | Data Analytics | 11th Computer - Chapter 5 - Lec 1','AcademicsWithAB','SxQ8K7XFcTE'],
+ ['Basic Statistical Concepts (5.1)','11th Class Computer Chapter 5 | Basic Statistical Concepts (5.1) | Class 11th Comp New Book 2025','ilmkidunyaofficial','QnQZqLigoN4'],
+ ['Variance / Standard Deviation','Variance, Standard Deviation | Data Analytics | Chapter 5','Handle not shown','Tcl1i9sgK9s'],
+ ['Measures of Dispersion (Alt)','Data Analytics | Measure of Dispersion | 11th Class New PTB Computer Book 2025','LearnWithAkbarAhmed','xVX2guG3W-c'],
+ ['Probability','Introduction to Probability | 11th Computer - Chapter 5 - Lec 3','AcademicsWithAB','3i8mNfWwbwA'],
+ ['Data Collection Methods','Data Collection Methods | 11th Computer - Chapter 5 - Lec 4','AcademicsWithAB','Zp6svCGhjak'],
+ ['Data Collection & Preparation (5.2)','11th Class Computer Chapter 5 | Data Collection and Preparation (5.2) | Class 11th New Book 2025','ilmkidunyaofficial','1MIPViiCnU0'],
+ ['Data Visualization Intro (skip cut boxplots)','Introduction to Data Visualization | 11th Computer - Chapter 5 - Lec 12','AcademicsWithAB','CgjZ3k2LV0Y'],
+ ['Data Visualization Tools','Tools for Data Visualization | 11th Computer - Chapter 5 - Lec 13','AcademicsWithAB','qb3k_IYQ-Kc'],
+ ['Data Visualization (Intro + Tools)','11th Class Computer Chapter 5 | Introduction to Data Visualization, Tools for Data Visualization','ilmkidunyaofficial','AbsuI4AVhLE'],
+ ['Data Visualization Tools (Alt)','Tools for Data Visualization | Data Analytics Unit 5 | 1st Year Computer Science','LearnWithAkbarAhmed','mu42p20q7UM'],
+ ['Exercise MCQs + Short Questions (skip cut Qs)','11th Computer - Chapter 5 | Solved Exercise (MCQs + Short Questions) | Lec 14','AcademicsWithAB','Xm_fnZERhvY'],
+ ['Exercise Long Questions (skip LQ 1–2)','Exercise Long Questions Discussion | 11th Computer - Chapter 5 - Lec 16','AcademicsWithAB','gIL9Tz_AQKQ'],
+ ['Exercise Long Questions (Alt, skip LQ 1–2)','Chapter 5 - Data Analytics | ICS 1st Year Computer Book | Long Questions Solved','LearnWithAkbarAhmed','g-S9-esM8wc'],
+ ['Important Long Questions (2026)','1st Year Computer Chapter 5 Important Long Questions 2026 | Class 11 Computer Ch 5 Guess Paper','csstudywithyasir','Gk0O1_FEcSU'],
+ ['5.3 Statistical Models — CUT / reference only','11th Class Computer Chapter 5 | Building Statistical Models (5.3) | Class 11th Comp New Book 2025','ilmkidunyaofficial','LvGt0NkM8DU']
+ ]},
+ {unit:6,title:'Emerging Technologies',cuts:'Cut: 6.4 Introduction to Blockchain Technology; 6.5 Applications and Implications of Blockchain (pp. 92–97). Exercise cuts: MCQs 3, 5, 8; Short Qs 1–2; Long Q 4.',videos:[
+ ['Overview of Emerging Technologies (6.1)','11th Class Computer Chapter 6 | Definition and Overview of Emerging Technologies (6.1) | Book 2025','ilmkidunyaofficial','TVGQHrTZILI'],
+ ['Overview of Emerging Technologies (Alt)','Emerging technology | chapter 6 lecture 1 | class 11th computer 2025 | full explanation','emaanchaudry2824','-mrr4UXj-kU'],
+ ['Cloud Computing Overview','Cloud Computing | 11th Computer - Chapter 6 - Lec 2','AcademicsWithAB','w3Z6X6pXSU4'],
+ ['Cloud Computing (6.2)','11th Class Computer Chapter 6 | Cloud Computing (6.2) | Class 11th Computer Book 2025','ilmkidunyaofficial','XHcy6S2WnuE'],
+ ['Cloud Services (IaaS, PaaS, SaaS)','Types of Cloud Services | IaaS PaaS SaaS | 11th Computer - Chapter 6 - Lec 3','AcademicsWithAB','AX31JWpuitU'],
+ ['Cloud Applications & Implications','Applications and Implications of Cloud Computing | 11th Computer - Ch 6 - Lec 5+6','AcademicsWithAB','zPLq7-OaWcA'],
+ ['Serverless, Edge Computing & Future Trends (skip blockchain)','Future trends and Innovations | Evolving technologies | 11th Computer - Ch 6 - Lec 11','AcademicsWithAB','GHXiDz3BAYI'],
+ ['Exercise MCQs & Short Questions (skip cut Qs)','11th Computer | Exercise Solved MCQs and Short Qs | Chapter 6 - Lec 12','AcademicsWithAB','G61qHW1ba64'],
+ ['Exercise Short Questions','11th Class Computer Chapter 6 Short Questions | Emerging Technologies | Easy Notes | Punjab Board 2025','EasyComputersWithAbdullah','xNsXuL_GLzo'],
+ ['Concept: IaaS, PaaS, SaaS','Lec-9 : Cloud Computing Services Models - SaaS, PaaS and IaaS explained in Hindi','GateSmashers','lsvpvCU6Oxs'],
+ ['Concept: Cloud Services (Alt)','What is IaaS, PaaS and SaaS in Cloud | Cloud Services | Types of Cloud','TechnicalGuftgu','f5XJBqHc-Ic']
+ ]},
+ {unit:7,title:'Legal and Ethical Aspects of Computing Systems',cuts:'Cut: 7.3 The Digital Divide and its Impacts (pp. 106–108). Exercise cuts: MCQ 5; Short Q 3; Long Q 2.',videos:[
+ ['Terms of Use / Privacy Policies','Understanding Terms of Use | 11th Computer - Chapter 7 - Lec 1','AcademicsWithAB','1hdGMt112HE'],
+ ['Common Clauses & Conditions','Common Clauses and Conditions | Terms of Use | 11th Computer - Ch 7 - Lec 2','AcademicsWithAB','-hggMV8D94s'],
+ ['Terms of Use (Alt)','Legal and Ethical Aspects of Computing Systems | Terms of Use Explained | 1st Year CS | Chapter 7','LearnWithAkbarAhmed','v_C73JfganU'],
+ ['Legal Ramifications & Personal Rights','Legal Ramifications, Ethical Considerations, Personal Rights | 11th Computer - Ch 7','AcademicsWithAB','ddoH49NAUBI'],
+ ['Common Clauses & IP Rights (Alt)','Common Clauses & Conditions | Legal & Ethical Aspects of Computing | ICS 1st Year Lecture 2','LearnWithAkbarAhmed','D7ArUPT2RCQ'],
+ ['Privacy & Security Threats','Privacy and Security Threats | 11th Computer - Chapter 7 - Lec 4','AcademicsWithAB','IpYLCbXcCxQ'],
+ ['Security Threats & Phishing vs Pharming (Alt)','Security Threats in Computer | Spam, Spyware, Cookies, Phishing & Pharming','LearnWithAkbarAhmed','LASJ1H3hVLk'],
+ ['Security Threats & Prevention (Alt)','Types of Security Threats | Chapter 7 | 11th Class Computer Science Punjab Board 2026','RCollege7172','rp7z1JAxKv4'],
+ ['Digital Citizenship & Ethics','Digital Citizenship and Ethical Considerations | 11th Computer - Ch 7 - Lec 8','AcademicsWithAB','LflgDtYEyXs'],
+ ['7.3 Digital Divide Impacts — CUT / reference only','Impacts of Digital Divide | 1st Year Computer - Chapter 7 - Lec 6','AcademicsWithAB','9RKhnE_St2Q'],
+ ['Unit 7 Exercise (New Book 2025)','11th Class Computer Chapter 7 | Exercise | New Book 2025','ilmkidunyaofficial','3btDgohu57U'],
+ ['Solved Short Questions (skip cut SQ 3)','11th Computer - Chapter 7 Short Questions Answers | Solved Exercise','AcademicsWithAB','I2Y41tZD650'],
+ ['Solved Long Questions (skip cut LQ 2)','11th Computer Science | Solved Long Questions Chapter 7 - Lec 10','AcademicsWithAB','s4g1yNpoEW4'],
+ ['Important MCQs, SQs & LQs (2026)','Class 11 Computer Chapter 7 Important MCQs Short & Long Questions | Exams 2026','AcademicsWithAB','frlhQK1GAos'],
+ ['Full Chapter One Shot','1st Year Computer Science – Chapter 7 One Shot | Legal and Ethical Aspects of Computing System','LastHopeStudy','iQLPVFkehqk']
+ ]},
+ {unit:8,title:'Online Research and Digital Literacy',cuts:'All topics and exercise questions retained in full.',videos:[
+ ['Introduction to Online Research & Digital Literacy','Online Research and Digital Literacy | 11th Computer - Chapter 8 - Lec 1','AcademicsWithAB','aMWfw_GN6xs'],
+ ['Introduction (Alt)','Online Research and Digital Literacy | 1st Year Computer Science | Ch-08 | Lec 01','CSwithSirIqbal','9LcE1sm04Gc'],
+ ['Digital Literacy Explained','Digital Literacy Explained | 1st Year Computer Science | Lecture 02 | Chapter 8','CSwithSirIqbal','N2XMqitBgYo'],
+ ['Utilizing Digital Resources / Search Techniques','Utilizing Digital Resources | 11th Computer - Chapter 8 - Lec 2','AcademicsWithAB','sqNjNw7tg-4'],
+ ['Research Ethics (Plagiarism & Citations)','Research Ethics | 11th Computer - Chapter 8 - Lec 3','AcademicsWithAB','1AwmiRra6V8'],
+ ['Research Ethics (Alt)','Ch8 lec3 Research Ethics | Chapter 8 11th Computer | Qais Ali Khan','QaisAliKhan1','r6as57LcSUc'],
+ ['Intellectual Property','Understanding Intellectual Property | 11th Computer - Chapter 8 - Lec 4','AcademicsWithAB','cyWF_MPHF6Q'],
+ ['Intellectual Property (Alt)','Understanding intellectual property | chapter 8 lecture 6 | class 11th computer new book 2025','emaanchaudry2824','FcreykIK9RA'],
+ ['Unit 8 Exercise (New Book 2025)','11th Class Computer Chapter 8 | Exercise | New Book 2025','ilmkidunyaofficial','2K_l1Fi5bw4'],
+ ['Unit 8 Solved MCQs','1st Year Computer Science Ch#8 | Solved MCQs with Explanation | Online Research & Digital Literacy','LearnWithAkbarAhmed','ouiKoF8kqLQ'],
+ ['Unit 8 Solved Short Questions','1st Year Computer Science Ch 8 | Solved Short Questions | Online Research & Digital Literacy','LearnWithAkbarAhmed','z42Qcb5nDhs'],
+ ['Unit 8 Solved Long Questions','1st Year Computer Science Ch 8 | Solved Long Questions | Online Research & Digital Literacy','LearnWithAkbarAhmed','30Nh-u77ZLU'],
+ ['Important Short Questions','11th Computer Chapter 8 Important Short Questions | Most Expected Questions','AcademicsWithAB','DtvJeRTzyJ0'],
+ ['Full Chapter One Shot (Federal Board NBF Chapter 7 only)','Computer Science Class 11 Chapter 7 Book 2026 | One Shot | Digital Literacy | Federal Board NBF','FederalKaManjan','hLLSPa1H55M']
+ ]},
+ {unit:9,title:'Entrepreneurship in Digital Age',cuts:'Cut: 9.5 Financial Concepts for Business (pp. 133–135). Exercise cuts: MCQ 8; Short Q 7.',videos:[
+ ['Design Thinking & Business Solutions (9.1)','Design Thinking and Business Solutions | 11th Computer - Chapter 9 - Lec 1','AcademicsWithAB','NfawG_zz9wc'],
+ ['Design Thinking (New Book 2025)','11th Class Computer Chapter 9 | Design Thinking and Business Solutions (9.1) | New Book 2025','ilmkidunyaofficial','ihKEgaQSK_U'],
+ ['Design Thinking: 5 Stages (Alt)','Design Thinking & Business Solutions | 1st Year Computer Chapter 9 | 5 Key Stages Explained in Urdu','LearnWithAkbarAhmed','_wKGHfPwjv4'],
+ ['Creating a Business Plan / Model (9.2)','Creating a Business Plan | 11th Computer - Chapter 9 - Lec 2','AcademicsWithAB','vN9PxH2gxKI'],
+ ['Creating a Business Plan (New Book 2025)','11th Class Computer Chapter 9 | Creating a Business Plan (9.2) | New Book 2025','ilmkidunyaofficial','gXHs58vHhPw'],
+ ['Collecting Market Insights / Research (9.3)','11th Class Computer Chapter 9 | Collecting Market Insights (9.3) | New Book 2025','ilmkidunyaofficial','WUMOyXPkfjk'],
+ ['Analyzing Market Data','Analyzing Market Data | 11th Computer Science - Chapter 9 - Lec 4','AcademicsWithAB','ALxHVSV8w30'],
+ ['Business Pitch','Business Pitch | 11th Computer Science & Entrepreneurship | Chapter 9 - Lec 5','AcademicsWithAB','X26tq_x4Ad8'],
+ ['Unit 9 Exercise (New Book 2025)','11th Class Computer Chapter 9 | Exercise | New Book 2025','ilmkidunyaofficial','f8BYbZ_ksdA'],
+ ['Exercise MCQs & Short Questions (skip cut MCQ 8, SQ 7)','11th Computer - Chapter 9 Exercise MCQs and Short Questions Explained | Lec 11','AcademicsWithAB','FnKH5YuH7qs'],
+ ['Full Exercise / Long Questions','Class 11 Computer Chapter 9 | Long Questions | Full Exercise Solution - Lec 12','AcademicsWithAB','Xbn4IwFTN-4'],
+ ['Full Chapter One Shot (Federal Board NBF Chapter 8 only)','FBISE | Comp Part 1 | Entrepreneurship in Digital Age | Lecture 1 | Sir Taha Naveed','Nearpeerofficial','Oi9VH2npbXY']
+ ]}
+];
+
 const VIDEO_LECTURE_SUBJECT_IDS = ['physics','chemistry','biology','math','cs'];
 
 const PHYSICS_VIDEO_CATALOG = [
@@ -4841,11 +5017,40 @@ function renderChemistryVideoLectures(level, chapterKey, topicIndex) {
  return shell(esc(v[0]),'Chapter '+ch.chapter+': '+esc(ch.title)+' • '+esc(v[3]),'<div class="space-y-3">'+content+'</div>','Topics');
 }
 
+
+function renderComputerVideoLectures(level, chapterKey, topicIndex) {
+ const unit = COMPUTER_VIDEO_CATALOG.find(x=>String(x.unit)===String(chapterKey));
+ const back = label=>'<button data-video-back class="inline-flex items-center gap-2 text-sm font-bold px-3 py-2 rounded-lg border" style="border-color:var(--border-soft)">← '+label+'</button>';
+ const shell=(h,d,c,b)=>'<section class="max-w-4xl mx-auto space-y-5"><header><div class="flex items-center gap-2"><span class="text-2xl">🎥</span><h1 class="text-2xl font-extrabold ink-primary">'+h+'</h1></div><p class="text-sm ink-secondary mt-1">'+d+'</p></header>'+(b?back(b):'')+c+'</section>';
+ if(level==='chapters') {
+  const cards=COMPUTER_VIDEO_CATALOG.map(x=>'<button data-video-chapter="'+x.unit+'" class="cozy-card rounded-xl p-4 text-left flex items-center gap-3 w-full"><span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center">'+x.unit+'</span><span class="flex-1 min-w-0"><span class="block font-bold ink-primary">Unit '+x.unit+': '+esc(x.title)+'</span><span class="block text-xs ink-muted">'+x.videos.length+' video resources</span></span><i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i></button>').join('');
+  return shell('Computer Science — Units','PECTAA 2025–26 • Class 11 Computer Science & Entrepreneurship. Select a unit.','<div class="space-y-3">'+cards+'</div>','All subjects');
+ }
+ if(!unit) return shell('Computer Science','Select a unit to view its resources.','<p class="text-sm ink-muted">No unit selected.</p>','Units');
+ if(level==='topics') {
+  const cards=unit.videos.map((v,i)=>'<button data-video-topic="'+i+'" class="cozy-card rounded-xl p-3 text-left flex items-center gap-3 w-full"><span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">'+(i+1)+'</span><span class="flex-1 min-w-0"><span class="block text-sm font-semibold ink-primary">'+esc(v[0])+'</span><span class="block text-xs ink-muted">'+esc(v[2])+'</span></span><i data-lucide="chevron-right" class="w-4 h-4 ink-muted"></i></button>').join('');
+  return shell('Unit '+unit.unit+': '+esc(unit.title),esc(unit.cuts)+' Select a resource to open its video.','<div class="space-y-3">'+cards+'</div>','Units');
+ }
+ if(level==='videos') {
+  const v=unit.videos[Number(topicIndex)];
+  if(!v){state.videoLevel='topics';return renderComputerVideoLectures('topics',chapterKey,'');}
+  const isMissing=!v[3];
+  const isCut=/CUT|reference only/i.test(v[0]);
+  const url=isMissing?'':'https://www.youtube.com/watch?v='+v[3];
+  const search=encodeURIComponent('Class 11 Computer Science PECTAA 2025-26 Unit '+unit.unit+' '+unit.title+' '+v[0]);
+  const video=isMissing?'<p class="text-sm font-semibold text-amber-700">Not found — no direct video link was supplied for this item.</p>':'<a target="_blank" rel="noopener noreferrer" href="'+url+'" class="flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white" style="background:var(--accent-primary)">▶ Open video on YouTube ↗</a><p class="text-xs ink-muted break-all">'+url+'</p>';
+  const content='<div class="cozy-card rounded-2xl p-4 space-y-3">'+(isCut?'<p class="text-xs font-bold text-rose-700">Smart Syllabus: excluded / reference only. Study only if needed for background.</p>':'')+'<div><div class="text-xs font-bold uppercase ink-muted">Selected resource</div><h2 class="text-lg font-extrabold ink-primary mt-1">'+esc(v[0])+'</h2><p class="text-sm ink-secondary mt-1">'+esc(v[1])+'</p><p class="text-xs ink-muted mt-1">Channel: '+esc(v[2])+'</p></div>'+video+'<a class="inline-flex text-xs font-bold px-3 py-2 rounded-lg border" style="border-color:var(--border-soft);color:var(--accent-primary)" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query='+search+'">🔎 Find more Computer videos ↗</a></div>';
+  return shell(esc(v[0]),'Unit '+unit.unit+': '+esc(unit.title)+' • Video resource',content,'Topics');
+ }
+ return renderComputerVideoLectures('chapters',chapterKey,'');
+}
+
 function renderPhysicsVideoLectures() {
  const level = state.videoLevel || (state.videoSubjectId ? 'chapters' : 'subjects');
  const selectedId = state.videoSubjectId || '';
  if(selectedId==='biology') return renderBiologyVideoLectures();
  if(selectedId==='chemistry') return renderChemistryVideoLectures(level,state.videoChapterKey,state.videoTopicKey);
+ if(selectedId==='cs') return renderComputerVideoLectures(level,state.videoChapterKey,state.videoTopicKey);
  const sub = SUBJECT_MAP[selectedId] || SUBJECTS.find(x=>x.id===selectedId);
  const backButton = (label) => '<button data-video-back class="inline-flex items-center gap-2 text-sm font-bold px-3 py-2 rounded-lg border" style="border-color:var(--border-soft)">← '+label+'</button>';
  const shell = (heading, description, content, backLabel) => '<section class="max-w-4xl mx-auto space-y-5"><header><div class="flex items-center gap-2"><span class="text-2xl">🎥</span><h1 class="text-2xl font-extrabold ink-primary">'+heading+'</h1></div><p class="text-sm ink-secondary mt-1">'+description+'</p></header>'+(backLabel?backButton(backLabel):'')+content+'</section>';
