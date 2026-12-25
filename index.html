@@ -4420,11 +4420,10 @@ function physicsVideoCard(title, url, label) {
 function renderPhysicsVideoLectures() {
  const chapters = PHYSICS_VIDEO_CATALOG.map(ch => {
   const topics = ch.topics.map(t => {
-   const code=t[0], title=t[1], cut=t[2], links=t.slice(3,6).filter(Boolean), concept=t[6], extras=t.slice(7).filter(Boolean);
+   const code=t[0], title=t[1], cut=t[2], links=t.slice(3,6), concept=t[6], extras=t.slice(7).filter(Boolean);
    const syllabusQuery=encodeURIComponent('Class 11 Physics PECTAA Punjab Board ' + ch.title + ' ' + code + ' ' + title + ' lecture');
    const conceptQuery=encodeURIComponent(title + ' physics concept explanation lecture');
-   const allSyllabus=links.map((url,i)=>physicsVideoCard(['PGC','Physics Inside Out','Atif Ahmad Official'][['https://www.youtube.com/watch?v='+physicsVideoId(url)].length-1] || 'Syllabus lecture',url,'Syllabus lecture')).join('');
-   const labelled=links.map((url,i)=>physicsVideoCard(['PGC','Physics Inside Out','Atif Ahmad Official'][i] || 'Syllabus lecture',url,'Syllabus lecture')).join('');
+   const labelled=links.map((url,i)=>url ? physicsVideoCard(['PGC','Physics Inside Out','Atif Ahmad Official'][i],url,'Syllabus lecture') : '').join('');
    const conceptCards=(concept ? physicsVideoCard('Concept explanation: '+title,concept,'Concept lecture • Physics Wallah') : '') + (code === '3.3' ? '' : extras.map((u,i)=>physicsVideoCard('Additional concept part '+(i+1),u,'Concept lecture • Physics Wallah')).join('')); const extraSyllabusCards = code === '3.3' ? extras.map((u,i)=>physicsVideoCard('Additional Atif Ahmad Official lesson '+(i+1),u,'Additional syllabus lesson')).join('') : '';
    const badge=cut ? '<span class="inline-flex text-[10px] font-bold px-2 py-1 rounded-full bg-rose-100 text-rose-700">'+esc(cut)+'</span>' : '';
    return '<article class="cozy-card rounded-2xl p-3 sm:p-4 space-y-3"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-extrabold text-slate-500">'+esc(code)+'</span><h3 class="font-bold ink-primary text-sm flex-1">'+esc(title)+'</h3>'+badge+'</div>' +
